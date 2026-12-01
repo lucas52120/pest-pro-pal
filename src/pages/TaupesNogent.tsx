@@ -1,107 +1,133 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Building2, Droplets, Factory, FileText, FlaskConical, Flower2, Footprints, Home, Landmark, Radio, Route, Sprout, Trees, Wine } from "lucide-react";
+import heroImage from "@/assets/taupinieres.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Nogent (52) : piégeage de taupes | Devis gratuit";
-const DESCRIPTION = "Chaque matin, de nouvelles taupinières à Nogent ? Un taupier s'en occupe, sans produit chimique, 7j/7. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-nogent";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous dans les jardins de Nogent-le-Bas ?", answer: "Oui, les jardins de Nogent-le-Bas et de Nogent-le-Haut sont desservis. Indiquez l’adresse, l’accès au terrain et les zones où de nouvelles taupinières apparaissent." },
-  { question: "Une taupinière correspond-elle à une taupe ?", answer: "Non. Un même animal peut produire plusieurs monticules. Le diagnostic recherche les galeries actives ; le nombre de taupinières ne permet pas de compter directement les animaux." },
-  { question: "Le piégeage utilise-t-il des produits chimiques ?", answer: "La méthode proposée repose sur des pièges mécaniques dans les galeries, sans traitement chimique du sol. Les consignes de protection et d’accès restent nécessaires autour des dispositifs." },
-  { question: "Faut-il aplatir les monticules avant la visite ?", answer: "Photographiez-les et notez les zones récentes avant toute remise à niveau. Évitez de remuer l’ensemble du réseau ; les traces visibles aident à organiser le repérage." },
-  { question: "Pouvez-vous garantir un jardin sans taupes pour toujours ?", answer: "Non, un terrain ouvert peut être recolonisé. Le devis précise la prestation et le suivi retenus, sans promettre une absence définitive de nouvelles taupes." },
-];
-
-const TaupesNogent = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Nogent (52800) : piégeage des taupes", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Nogent", "address": { "@type": "PostalAddress", "postalCode": "52800", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Nogent", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Nogent"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Nogent (52800) : piégeage des taupes"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES DANS VOTRE JARDIN À NOGENT ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre apparaissent sur votre pelouse à Nogent (52800) ? Avant de prévoir un piégeage, il faut vérifier l’activité des galeries et distinguer les taupes d’autres animaux fouisseurs. GF Nuisibles propose un service de taupier pour les jardins et terrains de Nogent, à Nogent-le-Haut comme à Nogent-le-Bas. La méthode repose sur le repérage du réseau actif, pas sur le nombre de taupinières visibles à un instant donné."}
-        expertise={"Une taupe se nourrit principalement d’invertébrés présents dans le sol : une plante abîmée ne suffit donc pas à l’identifier comme responsable. Le diagnostic tient compte des traces, de l’état de la pelouse et des zones récemment remuées. Les pièges mécaniques sont installés dans les galeries identifiées, sans traitement chimique du terrain. Leur emplacement doit être protégé et les consignes respectées, notamment en présence d’enfants ou d’animaux."}
-        method={"Le repérage recherche les galeries utilisées et distingue les anciennes taupinières des signes récents. Le devis précise le périmètre de travail et le suivi retenu. Les pièges sont posés aux endroits adaptés, puis contrôlés selon l’organisation convenue. La remise en état de la pelouse est envisagée après l’évaluation de l’activité. Une capture ne garantit pas qu’aucun nouvel animal n’entrera ultérieurement sur un terrain ouvert."}
-        localContext={{ title: "Jardins du plateau et de la vallée : observer votre terrain à Nogent", content: <>
-<p>{"Nogent-le-Haut se situe sur un plateau et Nogent-le-Bas dans la vallée de la Traire. Pour un jardin dans l’un ou l’autre secteur, précisez la pente, les accès et l’état du sol lors de vos observations. La topographie locale situe la demande, mais ne permet pas de prévoir le nombre de taupes sur votre propriété."}</p>
-<p>{"Les abords de la Côte Gueudin et les secteurs autour de l’église Saint-Germain sont des repères pour décrire une adresse et ses espaces extérieurs. Ils ne sont pas présentés comme des lieux infestés ou déjà traités. Seuls les indices observés dans votre jardin orientent le diagnostic."}</p>
-<p>{"Une pelouse attenante à une maison, un jardin potager et un espace extérieur professionnel ont des usages différents. À Nogent, signalez les zones de passage, les jeux d’enfants, les clôtures et les éventuels réseaux enterrés connus avant d’organiser le piégeage."}</p>
-<p>Pour retrouver ces repères, consultez la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://villedenogent52.fr/ma-ville/presentation-de-la-ville" target="_blank" rel="noopener noreferrer">présentation de Nogent par la mairie</a> et son <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://villedenogent52.fr/mes-activites/circuit-du-patrimoine" target="_blank" rel="noopener noreferrer">circuit du patrimoine</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs desservis à Nogent (52800)", intro: "Précisez votre rue, le type de bien et les accès. Ces secteurs situent les demandes et ne sont pas présentés comme infestés. Nogent désigne ici la commune de Haute-Marne, et non Nogent-sur-Marne ou Nogent-le-Rotrou.", items: ["Nogent-le-Haut", "Nogent-le-Bas et vallée de la Traire", "Centre, place Charles-de-Gaulle et musée de la Coutellerie", "Secteur de l’église Saint-Jean", "Secteur de l’église Saint-Germain", "Zone industrielle de Nogent"] }}
-        extraSections={[
-          { title: "Taupinières récentes ou anciennes : préparer le repérage", content: <>
-<p>{"Photographiez les monticules et notez les endroits où de la terre fraîche apparaît. Leur répartition aide à comprendre l’activité, mais plusieurs taupinières peuvent provenir d’un même animal. Évitez de bouleverser tout le réseau avant la visite, car cela rend la lecture des galeries plus difficile."}</p>
-<p>{"Si vous avez essayé un répulsif ou déplacé la terre, signalez-le. Les ultrasons et les recettes domestiques n’offrent pas une protection certaine. N’introduisez pas de produits ménagers, de carburant ni de fumigènes dans les galeries : ces pratiques exposent les occupants et le terrain à des risques inutiles."}</p>
-          </> },
-          { title: "Piégeage, suivi et remise en état de la pelouse", content: <>
-<p>{"La surface du jardin ne suffit pas à fixer le périmètre : les galeries actives, l’accessibilité et l’usage des lieux comptent également. Le devis indique les modalités de pose et de contrôle. Ne déplacez pas les dispositifs et respectez les consignes d’accès aux zones concernées."}</p>
-<p>{"Après le suivi, la terre des monticules peut servir à remettre la pelouse à niveau selon son état. Une nouvelle taupinière plus tard demande une nouvelle observation plutôt qu’une promesse d’exclusion définitive. Les conditions d’un éventuel suivi supplémentaire doivent être explicitées avant la prestation."}</p>
-          </> },
-          { title: "Votre service à Nogent et dans les villes du secteur", content: <>
-<p>Découvrez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">page sur les taupes en Haute-Marne</Link> pour connaître les méthodes et les prestations. Pour votre adresse à Nogent, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Pour une adresse dans une autre commune, consultez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-langres">Taupier à Langres</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chaumont">Taupier à Chaumont</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chalindrey">Taupier à Chalindrey</Link>. Elles présentent les prestations dans ces villes, distinctes de Nogent. Retrouvez également notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link> pour situer votre demande.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Nogent", items: [
-          { label: "Taupier à Langres", to: "/taupes-langres" },
-          { label: "Taupier à Chaumont", to: "/taupes-chaumont" },
-          { label: "Taupier à Chalindrey", to: "/taupes-chalindrey" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Nogent", to: "/deratisation-nogent" },
-          { label: "Guêpes et frelons à Nogent", to: "/guepes-frelons-nogent" },
-          { label: "Dépigeonnisation à Nogent", to: "/depigeonnisation-nogent" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Nogent : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Nogent",
+  postalCode: "52800",
+  region: "Haute-Marne",
+  slug: "/taupes-nogent",
+  title: "Taupier à Nogent (52) : piégeage de taupes | Devis gratuit",
+  description:
+    "Chaque matin, de nouvelles taupinières à Nogent ? Un taupier s'en occupe, sans produit chimique, 7j/7. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Potagers, pelouses et prés",
+    text: "Chaque matin, de nouveaux monticules dans le potager ou la pelouse ? Je piège la taupe dans sa galerie, sans aucun produit.",
+    highlight: "Aucun produit chimique près de vos légumes",
+    signsLabel: "Le test du talon : savoir si une galerie sert encore",
+    image: heroImage,
+    imageAlt: "Taupinière de terre noire au milieu d'une pelouse couverte de feuilles",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["jc", "rigny", "soucelier"],
+  why: {
+    title: "Pourquoi les taupes s'installent-elles dans les jardins de Nogent ?",
+    intro: "Entre le haut et le bas de Nogent, beaucoup de maisons ont un grand potager. Une terre travaillée et amendée attire les vers, et donc les taupes.",
+    items: [
+      { icon: Sprout, title: "Des potagers bien soignés", text: "une terre riche en compost, pleine de vers de terre." },
+      { icon: Droplets, title: "Des arrosages réguliers", text: "un sol souple tout l'été, facile à creuser." },
+      { icon: Trees, title: "Les prés autour", text: "vers Odival, Donnemarie ou Essey-les-Eaux, les taupes arrivent des champs." },
+      { icon: Home, title: "Les lotissements récents", text: "des pelouses neuves sur une terre encore légère." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes dans un potager ?",
+    intro: "Dans un potager, pas question de verser n'importe quoi dans le sol. Le piégeage mécanique ne laisse aucun produit près de vos légumes.",
+    steps: [
+      { title: "Je trouve la bonne galerie", text: "Je cherche les passages qui longent les bordures et les allées, là où la taupe circule tous les jours." },
+      { title: "Je piège entre les rangs", text: "Sans abîmer vos plantations : le piège va dans la galerie, la terre est remise en place." },
+      { title: "Je contrôle et je range", text: "Je relève les pièges à chaque passage et je reprends tout quand la terre ne bouge plus." },
+    ],
+    after: (
+      <>
+        Tous les conseils pour un jardin sans taupinières sont sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Du haut au bas de Nogent et dans les villages autour, voici où je piège le plus.",
+    items: [
+      { icon: Home, title: "Nogent-le-Haut", text: "maisons avec grands jardins et potagers." },
+      { icon: Landmark, title: "Nogent-le-Bas", text: "jardins plus petits, souvent clos de murs." },
+      { icon: Building2, title: "Les lotissements", text: "pelouses récentes et haies encore jeunes." },
+      { icon: Factory, title: "La zone industrielle", text: "pelouses et talus autour des bâtiments." },
+      { icon: Trees, title: "Odival, Donnemarie, Essey-les-Eaux", text: "vergers, prés et terrains en bord de village." },
+      { icon: Route, title: "Les bords de route", text: "talus enherbés qui servent de couloirs aux taupes." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface du jardin, de l'étendue des galeries et du nombre de contrôles. Un potager de quelques mètres carrés demande moins de travail qu'un grand terrain.",
+      "Je viens voir, puis vous avez un devis gratuit avec le prix exact et les passages prévus.",
+    ],
+    aside: { icon: FileText, title: "Avant de semer ?", text: "Appelez quelques semaines avant les semis : un potager traité tôt, ce sont des rangs qui restent droits." },
+  },
+  local: [
+    {
+      kind: "list",
+      target: true,
+      title: "Le test du talon : savoir si une galerie sert encore",
+      intro: "Un geste simple pour savoir si la taupe est toujours là, avant de m'appeler.",
+      items: [
+        { title: "Repérez une galerie", text: "un petit bourrelet sous l'herbe, entre deux taupinières." },
+        { title: "Écrasez-la du talon", text: "sur une longueur de pied, sans creuser." },
+        { title: "Revenez le lendemain", text: "si le bourrelet est soulevé de nouveau, la galerie est active." },
+        { title: "Notez l'endroit", text: "c'est exactement là que je poserai un piège." },
+      ],
+      aside: { icon: Footprints, title: "Pas de changement ?", text: "La galerie est sans doute abandonnée. Faites le test ailleurs, près des monticules les plus frais." },
+    },
+    {
+      kind: "text",
+      title: "Potagers et jardins familiaux : protéger les semis",
+      paragraphs: [
+        "La taupe ne mange pas vos légumes, mais ses galeries soulèvent les semis et dessèchent les racines. Dans un potager, quelques jours suffisent pour perdre un rang de carottes ou de salades.",
+        "Le plus efficace est d'intervenir avant les semis de printemps. Les pièges sont posés dans les allées et les bordures, sans retourner vos planches de culture.",
+      ],
+    },
+    {
+      kind: "cards",
+      title: "Ce qui n'éloigne pas vraiment les taupes",
+      intro: "Beaucoup de remèdes circulent. Voici ceux qu'on me décrit le plus souvent, et pourquoi ils déçoivent.",
+      items: [
+        { icon: Radio, title: "Les appareils à ultrasons", text: "la taupe s'y habitue vite ou creuse un peu plus loin." },
+        { icon: Wine, title: "Les bouteilles plantées", text: "le bruit du vent ne la dérange pas sous terre." },
+        { icon: Flower2, title: "Les plantes répulsives", text: "au mieux, elles déplacent la taupe de quelques mètres." },
+        { icon: FlaskConical, title: "Les produits versés", text: "essence, javel ou naphtaline polluent votre terre sans régler le problème." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Nogent ?",
+    text: "Dites-moi si c'est le potager, la pelouse ou un pré : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Nogent ?", answer: "Le devis est gratuit. Le prix dépend de la surface, des galeries et du nombre de contrôles, et vous le connaissez avant que je commence." },
+    { question: "Le piégeage est-il sans risque pour mon potager ?", answer: "Oui : aucun produit n'est utilisé. Les pièges vont dans les galeries, et la terre est remise en place autour." },
+    { question: "Les taupes mangent-elles les légumes ?", answer: "Non, elles mangent des vers et des larves. Mais leurs galeries soulèvent les semis et dessèchent les racines." },
+    { question: "Quand faut-il traiter un potager ?", answer: "Idéalement avant les semis de printemps. Plus tôt la taupe est attrapée, moins il y a de dégâts." },
+    { question: "Intervenez-vous autour de Nogent ?", answer: "Oui : Odival, Donnemarie, Essey-les-Eaux, Is-en-Bassigny, Biesles, Mandres-la-Côte et les autres villages du secteur. Mon numéro : 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "De Nogent au Bassigny, je piège dans tout le secteur.",
+    links: [
+      { label: "Taupier Langres", to: "/taupes-langres" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+      { label: "Taupier Bourbonne-les-Bains", to: "/taupes-bourbonne-les-bains" },
+      { label: "Taupier Chalindrey", to: "/taupes-chalindrey" },
+    ],
+    also: "Aussi à Nogent :",
+    note: (
+      <>
+        Des légumes rongés par en dessous ? C'est un campagnol, pas une taupe : voyez la{" "}<Link to="/deratisation-nogent" className={textLink}>dératisation à Nogent</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesNogent = () => <RodentTownPage town={town} />;
 
 export default TaupesNogent;

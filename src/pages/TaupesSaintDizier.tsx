@@ -1,107 +1,137 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Building2, Factory, FileText, Home, Landmark, Sprout, Trees, Trophy, Users, Waves } from "lucide-react";
+import heroImage from "@/assets/taupinieres-ligne.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Saint-Dizier (52) : piégeage de taupes";
-const DESCRIPTION = "Encore des taupinières sur votre pelouse à Saint-Dizier ? Confiez-les à un piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-saint-dizier";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous dans les jardins de Gigny et de Marnaval ?", answer: "Oui, ces secteurs de Saint-Dizier sont desservis, comme La Noue, le Vert-Bois et les autres adresses de la commune. Précisez la surface du terrain, l’accès et la localisation des monticules." },
-  { question: "Plusieurs taupinières signifient-elles plusieurs taupes ?", answer: "Pas nécessairement. Un même animal peut produire plusieurs monticules dans son réseau. Le repérage des galeries actives est plus utile qu’un simple comptage pour préparer le piégeage." },
-  { question: "Les pièges présentent-ils un risque pour les animaux ?", answer: "Les dispositifs mécaniques ne doivent pas être manipulés. Signalez vos animaux et respectez les zones et les consignes indiquées. L’absence de produit chimique ne signifie pas qu’aucune précaution n’est nécessaire." },
-  { question: "Faut-il remettre la pelouse à plat avant la visite ?", answer: "Évitez de remanier toutes les galeries avant le diagnostic. Les déblais frais et les traces visibles facilitent le repérage. Demandez les consignes adaptées à votre parcelle lors de la prise de contact." },
-  { question: "Le jardin restera-t-il définitivement sans taupes ?", answer: "Une recolonisation reste possible depuis les terrains voisins. Le devis précise le périmètre et les contrôles de l’intervention, sans garantie d’absence définitive sur une parcelle ouverte." },
-];
-
-const TaupesSaintDizier = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Saint-Dizier (52100) : jardins et pelouses", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Saint-Dizier", "address": { "@type": "PostalAddress", "postalCode": "52100", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Saint-Dizier", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Saint-Dizier"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Saint-Dizier (52100) : jardins et pelouses"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"TAUPINIÈRES DANS VOTRE JARDIN À SAINT-DIZIER ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"De nouveaux monticules de terre apparaissent sur votre pelouse à Saint-Dizier ? GF Nuisibles propose un service de taupier à Saint-Dizier (52100), basé sur le repérage des galeries actives et le piégeage mécanique. Le nombre de tas de terre ne correspond pas au nombre d’animaux : une taupe peut utiliser plusieurs passages. L’examen du terrain permet de distinguer les traces anciennes d’une activité récente avant de poser des dispositifs."}
-        expertise={"Depuis Montsaon, nous desservons les jardins privés et les terrains professionnels du secteur bragard. L’accès, la surface et les usages de la parcelle sont pris en compte. Les pièges mécaniques ne nécessitent pas de produit chimique, mais doivent rester hors de manipulation : les enfants et les animaux sont tenus à l’écart des zones indiquées. La méthode et le suivi sont définis pour le terrain, pas d’après son quartier seul."}
-        method={"Le repérage recherche les galeries fréquentées et les points adaptés à la pose. Le devis précise le périmètre et les contrôles nécessaires. Les dispositifs sont installés dans le réseau identifié et suivis selon le protocole convenu. Les consignes indiquent les zones à ne pas remanier pendant le passage et les indices à surveiller ensuite ; une parcelle ouverte peut être recolonisée depuis un terrain voisin."}
-        localContext={{ title: "Jardins de Gigny, de La Noue et de Marnaval : examiner la parcelle", content: <>
-<p>{"Pour un jardin à Gigny, à La Noue, à Marnaval ou au Vert-Bois, indiquez si les déblais concernent une pelouse, un verger ou un potager. Les limites de propriété, les plantations et les zones de passage déterminent le repérage. Une proximité avec la Marne ou le canal ne permet pas à elle seule d’expliquer les dégâts ni d’identifier l’animal."}</p>
-<p>{"Le centre de Saint-Dizier, son château et l’église Notre-Dame sont des repères pour situer la commune ; le lac du Der appartient à un territoire voisin, pas à un quartier de Saint-Dizier. Aucun de ces lieux n’est cité comme référence d’intervention. Pour un espace partagé, signalez la fréquentation et les autorisations d’accès avant d’organiser la pose."}</p>
-<p>{"Pour une demande dans une commune distincte, comme Bettancourt-la-Ferrée ou Chancenay, précisez bien l’adresse du terrain plutôt que de la présenter comme un quartier de Saint-Dizier. La zone et le créneau sont confirmés lors de l’appel."}</p>
-<p>Pour situer les repères patrimoniaux, consultez le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.lacduder.com/offres/au-fil-des-rues-de-saint-dizier-saint-dizier-fr-5122370/" target="_blank" rel="noopener noreferrer">parcours de Saint-Dizier présenté par l’office de tourisme du lac du Der</a> et les <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://reveler.saint-dizier.fr/les-lieux/" target="_blank" rel="noopener noreferrer">lieux présentés par la Ville de Saint-Dizier</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs desservis à Saint-Dizier (52100)", intro: "Indiquez votre rue, le type de bien et les accès. Bettancourt-la-Ferrée et Chancenay sont des communes voisines, distinctes de Saint-Dizier ; les quartiers cités ne sont pas présentés comme infestés.", items: ["Centre-ville, église Notre-Dame et château", "Vert-Bois", "La Noue", "Gigny", "Marnaval", "Secteur gare, Marne et canal"] }}
-        extraSections={[
-          { title: "Taupe ou campagnol : décrire les dégâts avant de traiter", content: <>
-<p>{"La taupe se nourrit notamment de vers de terre et d’invertébrés. Des racines rongées peuvent orienter vers un campagnol ou un autre animal ; les galeries et les déblais apportent des indices complémentaires. Décrivez les monticules, les végétaux touchés et l’évolution du problème plutôt que de conclure sur un seul signe."}</p>
-<p>{"Ne versez pas de carburant, de produits ménagers ou de mélanges improvisés dans les galeries. Ces pratiques peuvent contaminer le sol et exposer les personnes ou les animaux sans régler le problème. Évitez de bouleverser l’ensemble du réseau avant la visite, ce qui complique le repérage."}</p>
-          </> },
-          { title: "Préparer le rendez-vous du taupier à Saint-Dizier", content: <>
-<p>{"Précisez la surface approximative et les zones où de la terre fraîche apparaît. Des photos prises depuis le jardin peuvent aider. Signalez les réseaux enterrés connus, l’arrosage, les animaux et les espaces utilisés par les enfants. L’accès au terrain doit être convenu pour permettre les contrôles prévus."}</p>
-<p>{"Le prix dépend de la surface, de la dispersion des passages et du suivi. Le diagnostic et le devis sont gratuits ; demandez quels contrôles sont inclus et quelles traces observer après l’intervention. Une absence définitive de taupes ne peut pas être promise sur un jardin ouvert aux parcelles voisines."}</p>
-          </> },
-          { title: "Votre service à Saint-Dizier et dans le nord de la Haute-Marne", content: <>
-<p>Découvrez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">page Taupier Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Saint-Dizier, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez votre diagnostic et votre devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Vous êtes dans une autre commune du secteur ? Retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-wassy">Taupier à Wassy</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-joinville">Taupier à Joinville</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-montier-en-der">Taupier à Montier-en-Der</Link>. Consultez également notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link>.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Saint-Dizier", items: [
-          { label: "Taupier à Wassy", to: "/taupes-wassy" },
-          { label: "Taupier à Joinville", to: "/taupes-joinville" },
-          { label: "Taupier à Montier-en-Der", to: "/taupes-montier-en-der" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Saint-Dizier", to: "/deratisation-saint-dizier" },
-          { label: "Guêpes et frelons à Saint-Dizier", to: "/guepes-frelons-saint-dizier" },
-          { label: "Dépigeonnisation à Saint-Dizier", to: "/depigeonnisation-saint-dizier" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Saint-Dizier : appelez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Saint-Dizier",
+  postalCode: "52100",
+  region: "Haute-Marne",
+  slug: "/taupes-saint-dizier",
+  title: "Taupier à Saint-Dizier (52) : piégeage de taupes",
+  description:
+    "Encore des taupinières sur votre pelouse à Saint-Dizier ? Confiez-les à un piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Pavillons, lotissements et terrains publics",
+    text: "La pelouse refaite au printemps est déjà criblée de taupinières ? Je trouve les galeries qui servent et je piège, sans produit chimique.",
+    highlight: "Piégeur agréé, pièges posés et retirés par moi",
+    signsLabel: "Une ou plusieurs taupes ? Ce que disent les monticules",
+    image: heroImage,
+    imageAlt: "Une rangée de taupinières de terre fraîche sur une pelouse",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["coustillet", "bromann", "mathieu"],
+  why: {
+    title: "Pourquoi tant de taupes dans les jardins bragards ?",
+    intro: "Saint-Dizier est entourée de prairies et traversée par la Marne. Les taupes y trouvent un sol riche, et passent facilement d'un jardin à l'autre.",
+    items: [
+      { icon: Waves, title: "La vallée de la Marne", text: "des terres alluviales profondes, faciles à creuser." },
+      { icon: Home, title: "Des jardins qui se touchent", text: "en lotissement, une galerie traverse souvent plusieurs terrains." },
+      { icon: Sprout, title: "Des pelouses arrosées", text: "un gazon entretenu attire les vers, donc les taupes." },
+      { icon: Trees, title: "Les espaces verts", text: "talus, bords de route et parcs servent de réserve." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Saint-Dizier ?",
+    intro: "Reboucher ou ratisser chaque matin ne change rien : la taupe continue sous la surface. Il faut l'attraper dans la galerie qu'elle utilise.",
+    steps: [
+      { title: "Je cherche le passage principal", text: "Souvent le long d'une clôture, d'une bordure ou d'une allée, là où la taupe circule chaque jour." },
+      { title: "Je piège sans produit", text: "Des pièges mécaniques posés dans la galerie, réglés et signalés, loin des enfants." },
+      { title: "Je suis l'activité", text: "À chaque contrôle, je regarde si de la terre fraîche réapparaît, et je déplace les pièges si besoin." },
+    ],
+    after: (
+      <>
+        Comprendre comment vit une taupe aide à ne pas perdre de temps : voyez la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Du centre aux lotissements récents, voici où je piège le plus à Saint-Dizier.",
+    items: [
+      { icon: Home, title: "La Noue et Gigny", text: "pavillons avec grandes pelouses et potagers." },
+      { icon: Building2, title: "Le Vert-Bois", text: "espaces verts entre les immeubles, entretenus par le bailleur." },
+      { icon: Factory, title: "Marnaval et le Clos-Mortier", text: "jardins de maisons anciennes et terrains en bord de Marne." },
+      { icon: Landmark, title: "Le centre-ville", text: "jardins clos derrière les maisons de ville." },
+      { icon: Trophy, title: "Stades et terrains de sport", text: "un sol bosselé qui gêne le jeu et peut faire tomber." },
+      { icon: Trees, title: "Les villages autour", text: "Bettancourt, Chancenay, Valcourt : grands terrains et vergers." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Il n'y a pas de prix unique : tout dépend de la surface, du nombre de galeries actives et des contrôles nécessaires.",
+      "Après avoir vu le terrain, je vous donne le prix et le nombre de passages prévus. Rien ne se fait avant votre accord.",
+    ],
+    aside: { icon: FileText, title: "Plusieurs voisins concernés ?", text: "Prévenez-moi : on peut organiser les passages le même jour, et chacun reçoit son devis." },
+  },
+  local: [
+    {
+      kind: "levels",
+      target: true,
+      title: "Une ou plusieurs taupes ? Ce que disent les monticules",
+      intro: "Le nombre de taupinières ne dit pas grand-chose. Leur disposition, si.",
+      items: [
+        { title: "Un petit groupe", text: "Quelques monticules au même endroit : souvent une taupe qui explore. C'est le moment d'agir." },
+        { title: "Une ligne qui avance", text: "Des taupinières alignées vers une haie ou une allée : une galerie de passage, idéale pour piéger." },
+        { title: "Partout dans le terrain", text: "Un réseau installé, parfois plusieurs taupes : il faudra plus de pièges et de contrôles." },
+      ],
+      columns: "lg:grid-cols-3",
+    },
+    {
+      kind: "text",
+      title: "Lotissements : quand la taupe passe chez le voisin",
+      paragraphs: [
+        "Dans un lotissement, les galeries ignorent les clôtures. Une taupe attrapée chez vous peut être remplacée par celle du jardin d'à côté.",
+        "Si vos voisins ont aussi des taupinières, le mieux est de traiter les terrains en même temps. Parlez-en avec eux : un seul déplacement, et moins de risque de retour.",
+      ],
+      aside: { icon: Users, title: "Un syndic ou un bailleur ?", text: "Pour les espaces verts d'une résidence, je fais un devis global et je signale les zones piégées aux résidents." },
+    },
+    {
+      kind: "list",
+      title: "Stades, écoles, espaces verts : les terrains publics",
+      intro: "Sur un terrain ouvert au public, une taupinière est aussi un risque de chute.",
+      items: [
+        { title: "Les horaires", text: "je pose les pièges quand le terrain est fermé ou peu fréquenté." },
+        { title: "La sécurité", text: "chaque zone piégée est signalée, loin des passages." },
+        { title: "Les documents", text: "un devis pour engager la dépense, et une facture déposée sur Chorus Pro." },
+      ],
+      aside: { icon: Landmark, title: "Une commune ?", text: (
+        <>
+          Voyez aussi la page{" "}<Link to="/deratisation-collectivites" className={textLink}>dératisation pour les communes</Link>.
+        </>
+      ) },
+    },
+  ],
+  call: {
+    title: "Des taupes à Saint-Dizier ?",
+    text: "Dites-moi le quartier et la surface du terrain : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Quel est le prix d'un taupier à Saint-Dizier ?", answer: "Il dépend de la surface, des galeries actives et du nombre de contrôles. Le devis est gratuit et vous donne le prix exact, avant le premier piège." },
+    { question: "Les taupes de mon voisin vont-elles revenir chez moi ?", answer: "C'est possible : les galeries passent sous les clôtures. Traiter les terrains voisins en même temps limite ce risque." },
+    { question: "Faut-il reboucher les taupinières ?", answer: "Pas avant ma visite : les monticules frais me montrent où passe la taupe. Vous pourrez étaler la terre ensuite." },
+    { question: "Intervenez-vous sur les terrains de sport ?", answer: "Oui, pour les communes et les clubs. Je pose les pièges hors des heures d'utilisation et je signale chaque zone." },
+    { question: "Intervenez-vous autour de Saint-Dizier ?", answer: "Oui : Bettancourt-la-Ferrée, Chancenay, Valcourt, Hallignicourt, Perthes, Eurville-Bienville, Chamouilley, Roches-sur-Marne et tout le nord haut-marnais. Appelez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Depuis Chaumont, je viens dans tout le nord de la Haute-Marne.",
+    links: [
+      { label: "Taupier Joinville", to: "/taupes-joinville" },
+      { label: "Taupier Wassy", to: "/taupes-wassy" },
+      { label: "Taupier Montier-en-Der", to: "/taupes-montier-en-der" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+    ],
+    also: "Aussi à Saint-Dizier :",
+    note: (
+      <>
+        Des racines ou des bulbes mangés ? C'est sûrement un campagnol : voyez la{" "}<Link to="/deratisation-saint-dizier" className={textLink}>dératisation à Saint-Dizier</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesSaintDizier = () => <RodentTownPage town={town} />;
 
 export default TaupesSaintDizier;

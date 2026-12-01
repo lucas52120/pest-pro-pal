@@ -1,107 +1,134 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { CalendarDays, Castle, Church, Droplets, FileText, Home, Landmark, Sprout, Trees } from "lucide-react";
+import heroImage from "@/assets/taupe-hero.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Arc-en-Barrois (52) : piégeage de taupes";
-const DESCRIPTION = "Votre jardin d'Arc-en-Barrois est plein de taupinières ? Un taupier local s'en charge, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-arc-en-barrois";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous comme taupier à Arc-en-Barrois ?", answer: "Oui, décrivez la surface, les zones actives et les accès à votre terrain. Le diagnostic prépare le piégeage et le suivi adaptés à votre situation." },
-  { question: "Les taupes mangent-elles les racines ?", answer: "Les taupes sont insectivores. Des racines consommées peuvent orienter vers un autre animal. Le diagnostic distingue les traces et évite de choisir une méthode sur une identification incertaine." },
-  { question: "Combien de taupes correspondent à mes taupinières ?", answer: "On ne peut pas déduire le nombre d'animaux du seul nombre de monticules. L'activité des galeries et l'évolution des traces sont examinées sur le terrain." },
-  { question: "Faut-il aplatir toutes les taupinières avant votre venue ?", answer: "Gardez si possible des repères sur les zones récemment actives et suivez les instructions données avant la visite. Modifier toutes les galeries peut compliquer le repérage." },
-  { question: "Quel est le tarif du piégeage à Arc-en-Barrois ?", answer: "Le prix dépend du terrain, de l'activité, des accès et du suivi retenu. Le diagnostic et le devis gratuits précisent le périmètre et les prestations avant votre accord." },
-];
-
-const TaupesArcEnBarrois = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Arc-en-Barrois (52210) : taupes et galeries actives", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Arc-en-Barrois", "containedInPlace": { "@type": "AdministrativeArea", "name": "Haute-Marne" }, "address": { "@type": "PostalAddress", "postalCode": "52210", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Arc-en-Barrois", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Arc-en-Barrois"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Arc-en-Barrois (52210) : taupes et galeries actives"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE TERRAIN À ARC-EN-BARROIS ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre réapparaissent après la tonte ou traversent une pelouse à Arc-en-Barrois ? GF Nuisibles propose un service de taupier à Arc-en-Barrois (52210), commune entourée de prairies et de forêts au sein du Parc national de forêts. L'intervention commence par le repérage des galeries actives et l'examen des zones utilisées du terrain. Une succession de taupinières ne permet pas de compter les animaux. La surface, l'activité observée et les contraintes du jardin orientent le piégeage et le suivi, plutôt qu'un traitement uniforme de toute la parcelle."}
-        expertise={"La taupe est insectivore ; elle ne mange pas directement les racines comme peut le faire un rongeur. Ses galeries et monticules peuvent néanmoins gêner la tonte et l'usage d'une pelouse ou d'un jardin en lisière de forêt. Une identification est utile lorsque des dégâts concernent aussi les végétaux. Nous examinons les galeries, les zones de passage et l'évolution des traces. Signalez les enfants, les animaux, les installations enterrées et les secteurs à préserver pour préparer un emplacement adapté des dispositifs."}
-        method={"Le diagnostic recherche les galeries fréquentées et distingue les monticules anciens des zones récemment actives. Des pièges professionnels sont placés selon la configuration constatée. Les contrôles et les ajustements sont organisés dans le cadre de la prestation retenue. Le devis précise le périmètre et le suivi ; le nombre de monticules ne fixe pas à lui seul un prix ou un nombre de passages. Les consignes visent à éviter toute manipulation des dispositifs par les occupants."}
-        localContext={{ title: "Jardins du centre-bourg et terrains proches de l'Aujon à Arc-en-Barrois", content: <>
-            <p>{"Dans le centre-bourg d'Arc-en-Barrois, les jardins et cours végétalisées autour de l'église Saint-Martin peuvent présenter des accès étroits. Décrivez le passage jusqu'à votre terrain et les zones où la terre fraîche réapparaît, sans présumer que tous les jardins voisins sont touchés."}</p>
-            <p>{"Pour une parcelle près de l'Aujon ou du jardin des gardes, l'humidité et la praticabilité du sol sont à décrire lors de la demande. La proximité du cours d'eau n'établit pas la présence de taupes : seules les observations et l'inspection permettent d'identifier les galeries utiles au piégeage."}</p>
-            <p>{"En direction du parc à l'anglaise du château et de la forêt domaniale, précisez l'usage de votre terrain : pelouse privée, espace de passage ou parcelle agricole. Ces repères situent Arc-en-Barrois et ne constituent pas des références clients."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun monument n'est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.arc-en-barrois.com/patrimoine-remarquable" target="_blank" rel="noopener noreferrer">site de la mairie d'Arc-en-Barrois</a> et dans la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.bienvenue-hautemarne.fr/villes-cites-caractere/arc-en-barrois/" target="_blank" rel="noopener noreferrer">présentation d'Arc-en-Barrois par Haute-Marne Attractivité</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Arc-en-Barrois (52210)", intro: "Arc-en-Barrois est une petite cité de caractère, siège du Parc national de forêts. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre-bourg d'Arc-en-Barrois", "Secteur de l'église Saint-Martin", "Abords de la Maison Renaissance", "Abords du château et du parc à l'anglaise", "Bords de l'Aujon", "Direction de la forêt domaniale"] }}
-        extraSections={[
-          { title: "Repérer l'activité sans détruire tous les indices", content: <>
-            <p>{"Avant la visite, notez les zones où des monticules de terre fraîche apparaissent et leur évolution. Une photographie d'ensemble du jardin aide à situer l'activité. Évitez de retourner tout le sol ou de modifier les galeries avant le diagnostic : les indices de circulation deviennent moins lisibles."}</p>
-            <p>{"Ne versez ni carburant ni produit ménager dans les galeries et n'utilisez pas de fumigation improvisée. Si des racines sont consommées ou si les dégâts diffèrent de simples taupinières, signalez-le pour ne pas confondre taupes et rongeurs."}</p>
-          </> },
-          { title: "Organisation du piégeage et suivi du jardin", content: <>
-            <p>{"Indiquez les zones fréquentées par les enfants et les animaux, les passages de tonte et les équipements enterrés connus. Les dispositifs doivent rester hors de manipulation. Respectez les indications sur les espaces à éviter et ne déplacez pas les pièges pour faciliter une tonte."}</p>
-            <p>{"La réapparition de monticules dans une autre partie du terrain, notamment en lisière de forêt, doit être signalée pour orienter le contrôle. Le suivi est adapté à l'activité et aux accès : une capture ne constitue pas une garantie d'absence définitive sur une parcelle ouverte. Les prestations sont précisées dans le devis."}</p>
-          </> },
-          { title: "Votre service à Arc-en-Barrois et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Arc-en-Barrois, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chateauvillain">Taupier à Châteauvillain</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chaumont">Taupier à Chaumont</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-langres">Taupier à Langres</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour d'Arc-en-Barrois", items: [
-          { label: "Taupier à Châteauvillain", to: "/taupes-chateauvillain" },
-          { label: "Taupier à Chaumont", to: "/taupes-chaumont" },
-          { label: "Taupier à Langres", to: "/taupes-langres" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Arc-en-Barrois", to: "/deratisation-arc-en-barrois" },
-          { label: "Guêpes et frelons à Arc-en-Barrois", to: "/guepes-frelons-arc-en-barrois" },
-          { label: "Dépigeonnage en Haute-Marne", to: "/depigeonnage" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Arc-en-Barrois : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Arc-en-Barrois",
+  postalCode: "52210",
+  region: "Haute-Marne",
+  slug: "/taupes-arc-en-barrois",
+  title: "Taupier à Arc-en-Barrois (52) : piégeage de taupes",
+  description:
+    "Votre jardin d'Arc-en-Barrois est plein de taupinières ? Un taupier local s'en charge, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Bourg, Aujon et forêt domaniale",
+    text: "Vous revenez au printemps et le jardin est criblé de taupinières ? Je piège la taupe, même quand vous n'êtes pas là.",
+    highlight: "Intervention possible en votre absence",
+    signsLabel: "Résidence secondaire : retrouver un jardin net",
+    image: heroImage,
+    imageAlt: "Taupe en gros plan, pelage noir et grandes pattes roses",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["mathieu", "muller", "rigny"],
+  why: {
+    title: "Pourquoi les taupes s'installent-elles à Arc-en-Barrois ?",
+    intro: "Au cœur de la forêt d'Arc et dans la vallée de l'Aujon, les jardins sont entourés de nature. Beaucoup de maisons ne sont occupées qu'une partie de l'année.",
+    items: [
+      { icon: Trees, title: "La forêt domaniale", text: "une immense réserve, juste au bout des jardins." },
+      { icon: Droplets, title: "Les bords de l'Aujon", text: "des sols frais où les vers abondent." },
+      { icon: Home, title: "Des maisons secondaires", text: "personne pour voir les premiers monticules pendant l'hiver." },
+      { icon: Sprout, title: "Des prés en bordure", text: "autour de Cour-l'Évêque, Giey et Aubepierre." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Arc-en-Barrois ?",
+    intro: "Que vous soyez sur place ou non, la méthode reste la même : piéger dans la galerie active, contrôler, et tout retirer à la fin.",
+    steps: [
+      { title: "Je fais le point sur le terrain", text: "Je cherche les galeries actives, même si les monticules datent de plusieurs semaines." },
+      { title: "Je pose les pièges", text: "Des pièges mécaniques, sans produit, signalés pour ceux qui passent dans le jardin." },
+      { title: "Je vous tiens au courant", text: "Après chaque contrôle, je vous dis où en est le piégeage, puis je retire tout le matériel." },
+    ],
+    after: (
+      <>
+        Les saisons et les habitudes des taupes sont détaillées sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Du bourg à la lisière de la forêt, voici où je piège le plus.",
+    items: [
+      { icon: Church, title: "Le bourg, près de l'église Saint-Martin", text: "jardins de maisons anciennes." },
+      { icon: Landmark, title: "Autour de la Maison Renaissance", text: "petits jardins et cours du centre." },
+      { icon: Castle, title: "Le château et son parc", text: "grandes pelouses et allées." },
+      { icon: Droplets, title: "Les bords de l'Aujon", text: "jardins humides et prés en bord de rivière." },
+      { icon: Trees, title: "La lisière de la forêt domaniale", text: "maisons isolées et terrains en bordure de bois." },
+      { icon: Home, title: "Cour-l'Évêque, Giey, Aubepierre", text: "jardins de village et vergers." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du nombre de galeries actives et des contrôles prévus.",
+      "Je vous envoie le devis après la visite, même à distance, avec le prix exact et le nombre de passages.",
+    ],
+    aside: { icon: FileText, title: "Vous n'êtes pas sur place ?", text: "Le devis et le suivi se font par téléphone ou par message." },
+  },
+  local: [
+    {
+      kind: "list",
+      target: true,
+      title: "Résidence secondaire : retrouver un jardin net",
+      intro: "Vous arrivez pour la saison et le jardin est retourné ? Voici comment je m'organise à distance.",
+      items: [
+        { title: "Prévenez-moi avant", text: "quelques semaines avant votre arrivée, c'est l'idéal." },
+        { title: "Laissez un accès", text: "portail ouvert ou clé chez un voisin." },
+        { title: "Je pose et je contrôle", text: "sans vous attendre, en suivant le calendrier prévu." },
+        { title: "Je vous fais un point", text: "après chaque passage, et je retire tout à la fin." },
+      ],
+      aside: { icon: CalendarDays, title: "Dites-moi vos dates", text: "Je cale le piégeage pour que tout soit retiré à votre arrivée." },
+    },
+    {
+      kind: "text",
+      title: "En bordure de forêt : piéger chez vous, surveiller la lisière",
+      paragraphs: [
+        "Avec la forêt domaniale tout autour, de nouvelles taupes peuvent toujours arriver. Le but est d'attraper vite celles qui s'installent dans votre jardin.",
+        "Je ne pose qu'à l'intérieur de votre terrain. Après le piégeage, surveillez surtout le côté du bois : c'est par là que reviennent les taupes.",
+      ],
+      aside: { icon: Trees, title: "Un grand terrain boisé ?", text: "On définit ensemble la zone à protéger : pelouse, potager, abords de la maison." },
+    },
+    {
+      kind: "levels",
+      title: "À quel moment intervenir à Arc-en-Barrois ?",
+      intro: "Selon vos séjours, certaines périodes sont plus efficaces.",
+      items: [
+        { title: "Fin d'hiver", text: "les monticules de l'hiver montrent bien les galeries : bon moment pour piéger." },
+        { title: "Printemps", text: "avant votre arrivée, pour un jardin net à l'ouverture." },
+        { title: "Été", text: "les taupes descendent quand il fait sec : on traite ce qui remonte." },
+        { title: "Automne", text: "avant de fermer la maison, pour ne pas retrouver un réseau au printemps." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Arc-en-Barrois ?",
+    text: "Dites-moi quand le jardin est libre et comment y accéder : je m'occupe du reste.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Arc-en-Barrois ?", answer: "C'est sur devis gratuit, selon la surface, les galeries et le nombre de contrôles. Je peux vous l'envoyer à distance." },
+    { question: "Pouvez-vous intervenir sans que je sois là ?", answer: "Oui, avec un accès au jardin. Je vous fais un point après chaque contrôle." },
+    { question: "La forêt va-t-elle ramener des taupes ?", answer: "C'est possible. En surveillant la lisière et en appelant dès les premiers monticules, ça reste un petit problème." },
+    { question: "Quand piéger dans une résidence secondaire ?", answer: "Idéalement à la fin de l'hiver ou au début du printemps, pour que tout soit retiré à votre arrivée." },
+    { question: "Intervenez-vous autour d'Arc-en-Barrois ?", answer: "Oui : Cour-l'Évêque, Coupray, Aubepierre-sur-Aube, Dancevoir, Giey-sur-Aujon, Saint-Loup-sur-Aujon, Bugnières, Richebourg, Leffonds et Ternat. Composez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "De la forêt d'Arc à Chaumont, je piège dans tout le secteur.",
+    links: [
+      { label: "Taupier Châteauvillain", to: "/taupes-chateauvillain" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+      { label: "Taupier Langres", to: "/taupes-langres" },
+      { label: "Taupier Semoutiers-Montsaon", to: "/taupes-semoutiers-montsaon" },
+    ],
+    also: "Aussi à Arc-en-Barrois :",
+    note: (
+      <>
+        Des souris dans la maison fermée ? Voyez la{" "}<Link to="/deratisation-arc-en-barrois" className={textLink}>dératisation à Arc-en-Barrois</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesArcEnBarrois = () => <RodentTownPage town={town} />;
 
 export default TaupesArcEnBarrois;

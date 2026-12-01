@@ -119,7 +119,7 @@ const CityServicePage = ({
         <div className="container-narrow relative z-10 px-4">
           <Breadcrumbs items={breadcrumbs} />
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -140,7 +140,7 @@ const CityServicePage = ({
       <section className="section-padding pb-0">
         <div className="container-narrow text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
@@ -166,7 +166,7 @@ const CityServicePage = ({
             ].map((block, i) => (
               <motion.div
                 key={block.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -180,7 +180,7 @@ const CityServicePage = ({
 
             {localImage && (
               <motion.figure
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -203,7 +203,7 @@ const CityServicePage = ({
             {extraSections?.map((section, i) => (
               <motion.div
                 key={section.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -219,7 +219,7 @@ const CityServicePage = ({
 
             {localContext && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -235,7 +235,7 @@ const CityServicePage = ({
 
             {neighborhoods && neighborhoods.items.length > 0 && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -259,7 +259,7 @@ const CityServicePage = ({
 
             {pricing && pricing.items.length > 0 && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -292,7 +292,7 @@ const CityServicePage = ({
 
             {reviews && reviews.items.length > 0 && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -322,7 +322,7 @@ const CityServicePage = ({
             {nearbyCities && nearbyCities.items.length > 0 && (
               <motion.nav
                 aria-label="Villes proches"
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -349,7 +349,7 @@ const CityServicePage = ({
 
             {faqItems && faqItems.length > 0 && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -375,7 +375,7 @@ const CityServicePage = ({
             )}
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -387,7 +387,7 @@ const CityServicePage = ({
             {relatedLinks && relatedLinks.length > 0 && (
               <motion.nav
                 aria-label="Pages liées"
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -414,7 +414,7 @@ const CityServicePage = ({
 
           {/* Sidebar */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}

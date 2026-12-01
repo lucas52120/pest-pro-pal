@@ -1,107 +1,133 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Church, Droplets, Fence, FileText, Home, Landmark, Trees, Waves, Wrench } from "lucide-react";
+import heroImage from "@/assets/taupe-hero.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Montier-en-Der (52) : piégeage de taupes";
-const DESCRIPTION = "Taupes à Montier-en-Der ? Vos pièges ne donnent rien ? Appelez un piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-montier-en-der";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous comme taupier à Montier-en-Der ?", answer: "Oui, décrivez la surface, les zones actives et les accès à votre terrain. Le diagnostic prépare le piégeage et le suivi adaptés à votre situation." },
-  { question: "Les taupes mangent-elles les racines ?", answer: "Les taupes sont insectivores. Des racines consommées peuvent orienter vers un autre animal. Le diagnostic distingue les traces et évite de choisir une méthode sur une identification incertaine." },
-  { question: "Combien de taupes correspondent à mes taupinières ?", answer: "On ne peut pas déduire le nombre d’animaux du seul nombre de monticules. L’activité des galeries et l’évolution des traces sont examinées sur le terrain." },
-  { question: "Faut-il aplatir toutes les taupinières avant votre venue ?", answer: "Gardez si possible des repères sur les zones récemment actives et suivez les instructions données avant la visite. Modifier toutes les galeries peut compliquer le repérage." },
-  { question: "Quel est le tarif du piégeage à Montier-en-Der ?", answer: "Le prix dépend du terrain, de l’activité, des accès et du suivi retenu. Le diagnostic et le devis gratuits précisent le périmètre et les prestations avant votre accord." },
-];
-
-const TaupesMontierEnDer = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Montier-en-Der (52220) : taupes et galeries actives", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Montier-en-Der", "containedInPlace": { "@type": "AdministrativeArea", "name": "La Porte du Der" }, "address": { "@type": "PostalAddress", "postalCode": "52220", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Montier-en-Der", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Montier-en-Der"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Montier-en-Der (52220) : taupes et galeries actives"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE TERRAIN À MONTIER-EN-DER ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre réapparaissent après la tonte ou traversent une pelouse à Montier-en-Der ? GF Nuisibles propose un service de taupier à Montier-en-Der (52220), commune déléguée de La Porte du Der. L’intervention commence par le repérage des galeries actives et l’examen des zones utilisées du terrain. Une succession de taupinières ne permet pas de compter les animaux. La surface, l’activité observée et les contraintes du jardin orientent le piégeage et le suivi, plutôt qu’un traitement uniforme de toute la parcelle."}
-        expertise={"La taupe est insectivore ; elle ne mange pas directement les racines comme peut le faire un rongeur. Ses galeries et monticules peuvent néanmoins gêner la tonte et l’usage d’une pelouse. Une identification est utile lorsque des dégâts concernent aussi les végétaux. Nous examinons les galeries, les zones de passage et l’évolution des traces. Signalez les enfants, les animaux, les installations enterrées et les secteurs à préserver pour préparer un emplacement adapté des dispositifs."}
-        method={"Le diagnostic recherche les galeries fréquentées et distingue les monticules anciens des zones récemment actives. Des pièges professionnels sont placés selon la configuration constatée. Les contrôles et les ajustements sont organisés dans le cadre de la prestation retenue. Le devis précise le périmètre et le suivi ; le nombre de monticules ne fixe pas à lui seul un prix ou un nombre de passages. Les consignes visent à éviter toute manipulation des dispositifs par les occupants."}
-        localContext={{ title: "Jardins de Montier-en-Der et terrains proches de la Voire", content: <>
-            <p>{"Dans le centre de Montier-en-Der, les jardins et cours végétalisées autour des secteurs de l’abbatiale et de la halle au blé peuvent présenter des accès étroits. Décrivez le passage jusqu’à votre terrain et les zones où la terre fraîche réapparaît, sans présumer que tous les jardins voisins sont touchés."}</p>
-            <p>{"Pour une parcelle près de la Voire, l’humidité et la praticabilité du sol sont à décrire lors de la demande. La proximité du cours d’eau n’établit pas la présence de taupes : seules les observations et l’inspection permettent d’identifier les galeries utiles au piégeage."}</p>
-            <p>{"En direction du haras et de l’hippodrome de la Crouée, précisez l’usage de votre terrain : pelouse privée, espace de passage ou parcelle avec animaux. Ces équipements sont des repères de Montier-en-Der et ne constituent pas des références clients."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun monument n’est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.laporteduder.fr/tourisme-decouverte-patrimoine/montier-en-der" target="_blank" rel="noopener noreferrer">site de la mairie de La Porte du Der</a> et dans la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.lacduder.com/decouvrir-explorer/nos-incontournables/montier-en-der/" target="_blank" rel="noopener noreferrer">présentation de Montier-en-Der par l’office de tourisme du lac du Der</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Montier-en-Der (52220)", intro: "Montier-en-Der est une commune déléguée de La Porte du Der. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre de Montier-en-Der", "Secteur de l’abbatiale Saint-Pierre-et-Saint-Paul", "Secteur du haras", "Abords de la halle au blé", "Abords de la Voire", "Direction de l’hippodrome de la Crouée"] }}
-        extraSections={[
-          { title: "Repérer l’activité sans détruire tous les indices", content: <>
-            <p>{"Avant la visite, notez les zones où des monticules de terre fraîche apparaissent et leur évolution. Une photographie d’ensemble du jardin aide à situer l’activité. Évitez de retourner tout le sol ou de modifier les galeries avant le diagnostic : les indices de circulation deviennent moins lisibles."}</p>
-            <p>{"Ne versez ni carburant ni produit ménager dans les galeries et n’utilisez pas de fumigation improvisée. Si des racines sont consommées ou si les dégâts diffèrent de simples taupinières, signalez-le pour ne pas confondre taupes et rongeurs."}</p>
-          </> },
-          { title: "Organisation du piégeage et suivi du jardin", content: <>
-            <p>{"Indiquez les zones fréquentées par les enfants et les animaux, les passages de tonte et les équipements enterrés connus. Les dispositifs doivent rester hors de manipulation. Respectez les indications sur les espaces à éviter et ne déplacez pas les pièges pour faciliter une tonte."}</p>
-            <p>{"La réapparition de monticules dans une autre partie du terrain doit être signalée pour orienter le contrôle. Le suivi est adapté à l’activité et aux accès : une capture ne constitue pas une garantie d’absence définitive sur une parcelle ouverte. Les prestations sont précisées dans le devis."}</p>
-          </> },
-          { title: "Votre service à Montier-en-Der et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Montier-en-Der, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-wassy">Taupier à Wassy</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-saint-dizier">Taupier à Saint-Dizier</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-joinville">Taupier à Joinville</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Montier-en-Der", items: [
-          { label: "Taupier à Wassy", to: "/taupes-wassy" },
-          { label: "Taupier à Saint-Dizier", to: "/taupes-saint-dizier" },
-          { label: "Taupier à Joinville", to: "/taupes-joinville" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Montier-en-Der", to: "/deratisation-montier-en-der" },
-          { label: "Guêpes et frelons à Montier-en-Der", to: "/guepes-frelons-montier-en-der" },
-          { label: "Dépigeonnisation à Montier-en-Der", to: "/depigeonnisation-montier-en-der" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Montier-en-Der : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Montier-en-Der",
+  postalCode: "52220",
+  region: "Haute-Marne",
+  slug: "/taupes-montier-en-der",
+  title: "Taupier à Montier-en-Der (52) : piégeage de taupes",
+  description:
+    "Taupes à Montier-en-Der ? Vos pièges ne donnent rien ? Appelez un piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Prés, haras et jardins du Der",
+    text: "Vous avez déjà posé des pièges, sans résultat ? Le placement fait tout. Je trouve la bonne galerie et je piège, sans produit chimique.",
+    highlight: "Le bon piège, au bon endroit",
+    signsLabel: "Vos pièges ne prennent rien ? Les erreurs courantes",
+    image: heroImage,
+    imageAlt: "Taupe en gros plan, pelage noir et grandes pattes roses",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["mathieu", "fontanive", "coustillet"],
+  why: {
+    title: "Pourquoi le Der attire-t-il autant les taupes ?",
+    intro: "Terres humides, prés, étangs et grands terrains : le pays du Der est un paradis pour les taupes, des jardins du bourg jusqu'au lac.",
+    items: [
+      { icon: Droplets, title: "Des sols humides", text: "argileux et frais, autour de la Voire et des étangs." },
+      { icon: Fence, title: "Des prés partout", text: "prairies, pâtures et prés à chevaux sans fin." },
+      { icon: Trees, title: "Des haies et des bois", text: "qui relient les terrains et servent de refuges." },
+      { icon: Home, title: "Des maisons secondaires", text: "vers le lac, des jardins où personne ne voit la taupe s'installer." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Montier-en-Der ?",
+    intro: "Un piège posé au hasard ne prend rien, même bien réglé. Ce qui compte, c'est la galerie choisie et la façon de le poser.",
+    steps: [
+      { title: "Je choisis la bonne galerie", text: "Celle qui est active et que la taupe emprunte tous les jours, pas une galerie de chasse abandonnée." },
+      { title: "Je pose sans laisser de trace", text: "Le piège est mis en place proprement, sans odeur, et la lumière ne passe pas dans la galerie." },
+      { title: "Je contrôle et je déplace", text: "Si un piège ne prend rien, je comprends pourquoi et je le change de place." },
+    ],
+    after: (
+      <>
+        Plus d'informations sur le comportement des taupes sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "De l'abbatiale au lac du Der, voici où je piège le plus.",
+    items: [
+      { icon: Church, title: "Autour de l'abbatiale", text: "jardins de bourg, pelouses et cours." },
+      { icon: Landmark, title: "La halle au blé et le centre", text: "jardins clos derrière les maisons." },
+      { icon: Fence, title: "Le secteur du haras", text: "prés et paddocks, où les taupinières gênent les chevaux." },
+      { icon: Droplets, title: "Les abords de la Voire", text: "jardins humides et prés en bord de rivière." },
+      { icon: Home, title: "Robert-Magny", text: "maisons de village et grands terrains." },
+      { icon: Waves, title: "Vers le lac du Der", text: "chalets, gîtes et résidences de week-end." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, de l'étendue des galeries et du nombre de contrôles. Un jardin de bourg et un paddock ne demandent pas le même travail.",
+      "Le déplacement dans le Der est annoncé dès votre appel. Après la visite, vous avez le prix exact par écrit.",
+    ],
+    aside: { icon: FileText, title: "Le Der, c'est loin ?", text: "Un peu : c'est pour ça que je regroupe les passages et que tout est annoncé avant." },
+  },
+  local: [
+    {
+      kind: "list",
+      target: true,
+      title: "Vos pièges ne prennent rien ? Les erreurs courantes",
+      intro: "Beaucoup m'appellent après avoir essayé eux-mêmes. Voici ce qui coince le plus souvent.",
+      items: [
+        { title: "Une galerie morte", text: "le piège est dans une galerie que la taupe n'utilise plus." },
+        { title: "Une odeur", text: "des mains, de l'huile ou d'un piège neuf : la taupe contourne." },
+        { title: "De la lumière", text: "une galerie mal refermée : la taupe rebouche et évite le passage." },
+        { title: "Un mauvais réglage", text: "le piège se déclenche trop tard ou se bloque dans la terre." },
+      ],
+      aside: { icon: Wrench, title: "Vous avez vos propres pièges ?", text: "Retirez-les avant mon passage : deux personnes qui piègent en même temps se gênent." },
+    },
+    {
+      kind: "text",
+      title: "Haras et prés à chevaux : attention aux galeries",
+      paragraphs: [
+        "Dans un paddock, une galerie qui s'effondre sous le sabot peut faire trébucher un cheval. Les taupinières abîment aussi l'herbe et salissent le foin à la fauche.",
+        "Je pose les pièges quand les chevaux sont dans un autre pré, et je vous indique combien de temps garder la zone libre. Les pièges sont dans la galerie, signalés, sans aucun produit.",
+      ],
+      aside: { icon: Fence, title: "Plusieurs paddocks ?", text: "On les traite les uns après les autres, en faisant tourner les chevaux." },
+    },
+    {
+      kind: "list",
+      title: "Résidences secondaires près du lac : à faire avant de revenir",
+      intro: "Vous arrivez au printemps et le jardin est retourné ? Voici comment s'organiser à distance.",
+      items: [
+        { title: "Prévenez-moi tôt", text: "un passage avant votre arrivée, c'est un jardin propre à l'ouverture." },
+        { title: "Laissez un accès", text: "un portail ouvert ou une clé chez un voisin suffit." },
+        { title: "Je vous tiens au courant", text: "après chaque contrôle, je vous dis où en est le piégeage." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes dans le Der ?",
+    text: "Dites-moi si c'est un jardin, un pré ou un paddock : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Montier-en-Der ?", answer: "Sur devis gratuit. Le prix dépend de la surface, des galeries et des contrôles, et le déplacement est annoncé au téléphone." },
+    { question: "Pourquoi mes pièges ne prennent-ils rien ?", answer: "Le plus souvent, la galerie n'est plus utilisée, ou le piège a gardé une odeur. Le choix du passage compte plus que le modèle de piège." },
+    { question: "Les pièges sont-ils dangereux pour les chevaux ?", answer: "Ils sont dans la galerie, sous terre, et signalés. Je vous dis combien de temps garder le pré libre." },
+    { question: "Pouvez-vous intervenir sans que je sois là ?", answer: "Oui, si j'ai accès au jardin. Je vous préviens après chaque contrôle." },
+    { question: "Intervenez-vous autour de Montier-en-Der ?", answer: "Oui : Planrupt, Frampas, Ceffonds, Thilleux, Sommevoire, Rives Dervoises, Voillecomte, Éclaron-Braucourt-Sainte-Livière et les villages autour. Appelez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Je viens depuis Chaumont dans tout le nord-ouest du département.",
+    links: [
+      { label: "Taupier Wassy", to: "/taupes-wassy" },
+      { label: "Taupier Saint-Dizier", to: "/taupes-saint-dizier" },
+      { label: "Taupier Joinville", to: "/taupes-joinville" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+    ],
+    also: "Aussi à Montier-en-Der :",
+    note: (
+      <>
+        Des rongeurs dans la grange plutôt que des taupes au pré ? Voyez la{" "}<Link to="/deratisation-montier-en-der" className={textLink}>dératisation à Montier-en-Der</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesMontierEnDer = () => <RodentTownPage town={town} />;
 
 export default TaupesMontierEnDer;

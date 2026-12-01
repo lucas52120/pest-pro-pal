@@ -1,106 +1,133 @@
-import { Bird } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-depigeonnage.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Building, Castle, Church, Fence, FileText, Home, Landmark, SprayCan, Trees, Waves } from "lucide-react";
+import heroImage from "@/assets/pigeons-rebord.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Entreprise de dépigeonnage à Joinville (52) | Devis gratuit";
-const DESCRIPTION = "Marre de nettoyer les fientes de pigeons à Joinville ? On protège balcons et toitures, sans leur faire de mal. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/depigeonnisation-joinville";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Peut-on protéger une façade dans la vieille ville de Joinville ?", answer: "Le diagnostic étudie les supports et les fixations. Le statut du bâtiment et les autorisations à obtenir sont vérifiés avant les travaux, notamment en présence de contraintes patrimoniales." },
-  { question: "Filets ou picots : quelle solution pour mon balcon ?", answer: "Le choix dépend du volume, des rebords et des zones utilisées par les oiseaux. Un filet ferme un accès à un espace ; les picots limitent le perchage sur certains supports." },
-  { question: "Que faire si des oiseaux sont déjà dans le comble ?", answer: "Signalez-le avant toute fermeture. L’évaluation doit tenir compte de leur présence, des éventuels nids et des précautions nécessaires pour ne pas emprisonner les oiseaux." },
-  { question: "Le nettoyage des fientes fait-il partie du devis ?", answer: "Seulement si cette opération est prévue. Les surfaces, les volumes, les accès et les mesures de protection sont évalués avant de définir la prestation." },
-  { question: "Quel entretien après une dépigeonnisation ?", answer: "Contrôlez les protections selon les consignes données et signalez toute fixation déplacée ou ouverture. Le devis et les recommandations précisent le périmètre protégé et les conditions de suivi." },
-];
-
-const DepigeonnisationJoinville = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Dépigeonnisation à Joinville (52300) : balcons et toitures", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Joinville", "address": { "@type": "PostalAddress", "postalCode": "52300", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Dépigeonnisation", "item": "https://gf-nuisibles.fr/depigeonnage" },
-        { "@type": "ListItem", "position": 3, "name": "Joinville", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Joinville"
-        department="Haute-Marne (52)"
-        serviceTitle={"Dépigeonnisation à Joinville (52300) : balcons et toitures"}
-        icon={<Bird className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES PIGEONS SUR VOTRE BÂTIMENT À JOINVILLE ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Un balcon utilisé comme abri, des fientes sur un rebord ou des oiseaux entrant sous une toiture à Joinville demandent une étude des accès. GF Nuisibles propose une dépigeonnisation à Joinville (52300) pour protéger les logements et les locaux professionnels. L’objectif est de limiter l’accès aux zones utilisées par les pigeons avec une solution adaptée au support. La pose d’un dispositif doit tenir compte des oiseaux présents, de l’entretien et de l’usage du bâtiment."}
-        expertise={"Filets, picots et fils tendus répondent à des besoins distincts. Un filet protège un volume, tandis qu’un système de limitation du perchage peut convenir à certains rebords. Le choix dépend des points de fixation, de la largeur du support et des accès voisins. Les méthodes non létales doivent être mises en place sans emprisonner les oiseaux. Sur une façade en copropriété ou soumise à des contraintes patrimoniales, les autorisations nécessaires sont vérifiées avant d’engager les travaux."}
-        method={"Le diagnostic repère les zones de perchage, les ouvertures et la présence éventuelle de nids. Le devis indique les protections proposées, les moyens d’accès et les éventuelles opérations de nettoyage. La pose recherche une fermeture cohérente des passages retenus, sans laisser d’oiseau enfermé. Les contrôles des fixations et l’entretien sont expliqués : une protection abîmée ou déplacée peut laisser un nouvel accès, même après une installation initialement adaptée."}
-        localContext={{ title: "Façades de Joinville : intégrer les contraintes patrimoniales", content: <>
-<p>{"La vieille ville de Joinville possède un patrimoine que situent l’Auditoire de Justice et l’église Notre-Dame. Pour votre façade, décrivez les rebords, les balcons et les points de fixation disponibles. Le statut d’un bâtiment et les accords à obtenir doivent être vérifiés ; aucun monument cité n’est présenté comme infesté ou comme client."}</p>
-<p>{"Le long du quai des Peceaux et du quai des Mailles, précisez l’accès à la façade depuis la rue, la cour ou le logement. Les possibilités de travail en hauteur et les zones de passage influencent l’organisation de la pose. La proximité de l’eau ne suffit pas à choisir un dispositif anti-pigeons."}</p>
-<p>{"Le pont du Poncelot et le château du Grand Jardin sont des repères locaux pour situer une adresse. La protection envisagée concerne votre bien et ses accès réels, sans prétendre intervenir sur ces sites patrimoniaux. Signalez les éventuels travaux, ouvertures ou équipements à préserver sur votre bâtiment."}</p>
-<p>Pour retrouver ces repères, consultez la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.bienvenue-hautemarne.fr/villes-cites-caractere/joinville/" target="_blank" rel="noopener noreferrer">présentation de Joinville par Haute-Marne Attractivité</a> et le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://tourisme-joinville.com/" target="_blank" rel="noopener noreferrer">site de l’office de tourisme de Joinville</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs desservis à Joinville (52300)", intro: "Précisez votre rue, le type de bien et les accès disponibles. Les noms ci-dessous sont des secteurs et des repères de Joinville en Haute-Marne, et non des lieux présumés infestés. Ils ne désignent pas Joinville-le-Pont.", items: ["Vieille ville et centre historique", "Secteur de l’église Notre-Dame et de l’Auditoire de Justice", "Quai des Peceaux", "Quai des Mailles et pont du Poncelot", "Secteur du château du Grand Jardin", "Abords de la colline de l’ancien château"] }}
-        extraSections={[
-          { title: "Quelle protection pour un balcon, une corniche ou un comble ?", content: <>
-<p>{"Un filet peut empêcher l’accès à un balcon ou à un volume sous réserve de fixations appropriées et d’une pose complète. Les picots ou les fils tendus peuvent décourager le perchage sur certains rebords. Une seule solution n’est pas adaptée à tous les supports ni à tous les usages."}</p>
-<p>{"Avant de fermer un accès au comble, la présence d’oiseaux et de nids doit être évaluée. Les règles applicables et les précautions nécessaires sont prises en compte. Pour une façade commune ou un bâtiment soumis à des contraintes patrimoniales, l’accord du propriétaire, du syndic ou des services compétents peut être requis."}</p>
-          </> },
-          { title: "Nettoyage des fientes et entretien : préciser la prestation", content: <>
-<p>{"Évitez de balayer à sec une accumulation de fientes sans précautions. Limitez l’accès à la zone souillée et demandez les consignes de protection adaptées. Une opération de nettoyage éventuelle dépend des surfaces, des volumes et des moyens d’accès ; elle ne doit pas être supposée incluse automatiquement."}</p>
-<p>{"Pour le devis, transmettez des photos prises depuis un endroit sûr et les dimensions approximatives des supports. Demandez les opérations incluses, les modalités de contrôle et l’entretien des fixations. Aucune garantie d’absence définitive de pigeons ne remplace une description claire du périmètre protégé."}</p>
-          </> },
-          { title: "Votre service à Joinville et dans les villes du secteur", content: <>
-<p>Découvrez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnage">page sur le dépigeonnage en Haute-Marne</Link> pour connaître les méthodes et les prestations. Pour votre adresse à Joinville, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Pour une adresse dans une autre commune, consultez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-wassy">Dépigeonnisation à Wassy</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-saint-dizier">Dépigeonnisation à Saint-Dizier</Link>. Elles présentent les prestations dans ces villes, distinctes de Joinville. Retrouvez également notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link> pour situer votre demande.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Joinville", items: [
-          { label: "Dépigeonnisation à Wassy", to: "/depigeonnisation-wassy" },
-          { label: "Dépigeonnisation à Saint-Dizier", to: "/depigeonnisation-saint-dizier" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Joinville", to: "/deratisation-joinville" },
-          { label: "Guêpes et frelons à Joinville", to: "/guepes-frelons-joinville" },
-          { label: "Taupier à Joinville", to: "/taupes-joinville" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Dépigeonnisation à Joinville : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "pigeons",
+  city: "Joinville",
+  postalCode: "52300",
+  region: "Haute-Marne",
+  slug: "/depigeonnisation-joinville",
+  title: "Entreprise de dépigeonnage à Joinville (52) | Devis gratuit",
+  description:
+    "Marre de nettoyer les fientes de pigeons à Joinville ? On protège balcons et toitures, sans leur faire de mal. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Centre ancien, quais et maisons",
+    text: "Des pigeons sur les corniches ou dans le grenier ? À Joinville, je protège les façades anciennes et les maisons au bord de la Marne, sans tuer les oiseaux.",
+    highlight: "Des fixations qui respectent les vieilles façades",
+    signsLabel: "Balcon, corniche ou grenier : la bonne protection",
+    image: heroImage,
+    imageAlt: "Deux pigeons posés sur le rebord d'une fenêtre ancienne",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["rigny", "coustillet", "fontanive"],
+  why: {
+    title: "Pourquoi tant de pigeons à Joinville ?",
+    intro: "Une petite ville ancienne, entre la colline et la Marne : beaucoup de recoins et peu de dérangement.",
+    items: [
+      { icon: Landmark, title: "Des façades anciennes", text: "corniches, appuis et pierres sculptées." },
+      { icon: Waves, title: "La Marne et les quais", text: "de l'eau et des berges calmes." },
+      { icon: Home, title: "Des greniers", text: "toits anciens et lucarnes qui laissent passer." },
+      { icon: Trees, title: "La colline du château", text: "des arbres et des murs pour se percher." },
+    ],
+  },
+  how: {
+    title: "Comment protéger une corniche ou un grenier ?",
+    intro: "Selon l'endroit, je ne pose pas la même chose. Mais dans tous les cas, je regarde d'abord.",
+    steps: [
+      { title: "Je vérifie s'il y a des nids", text: "Avant de fermer un grenier, je m'assure qu'aucun oiseau, œuf ou jeune n'est dedans." },
+      { title: "Je protège les rebords", text: "Pics ou fils tendus sur les corniches et les appuis de fenêtre." },
+      { title: "Je ferme les entrées", text: "Grillage ou filet sur les lucarnes et les trous du toit, une fois le grenier vide." },
+    ],
+    after: (
+      <>
+        Une question sur les méthodes ? Tout est sur la page{" "}<Link to="/depigeonnage" className={textLink}>dépigeonnage</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Voici les endroits de Joinville où les pigeons posent le plus de soucis.",
+    items: [
+      { icon: Church, title: "Autour de l'église Notre-Dame et de l'Auditoire", text: "façades anciennes et corniches." },
+      { icon: Waves, title: "Le quai des Peceaux", text: "maisons au bord de l'eau, toits et gouttières." },
+      { icon: Building, title: "Le quai des Mailles et le pont du Poncelot", text: "rebords, balcons et avancées de toit." },
+      { icon: Castle, title: "Autour du château du Grand Jardin", text: "murs, toits et dépendances." },
+      { icon: Trees, title: "Le pied de la colline", text: "maisons adossées, greniers et granges." },
+      { icon: Home, title: "Les quartiers récents", text: "pavillons, cheminées et panneaux solaires." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du dispositif, de la hauteur et de l'accès. Une maison de ville serrée entre deux autres peut demander plus de matériel.",
+      "Vous recevez un devis gratuit avant toute pose. Le nettoyage du grenier est chiffré à part, si vous le souhaitez.",
+    ],
+    aside: { icon: FileText, title: "Un devis clair", text: "Ce qui est posé, où, et pour quel prix." },
+  },
+  local: [
+    {
+      kind: "cards",
+      target: true,
+      title: "Balcon, corniche ou grenier : la bonne protection",
+      intro: "Trois cas, trois réponses. Aucune ne tue les pigeons.",
+      items: [
+        { icon: Fence, title: "Le balcon", text: "un filet qui ferme le balcon, ou des pics sur la rambarde." },
+        { icon: Landmark, title: "La corniche", text: "des pics ou des fils tendus, de couleur discrète." },
+        { icon: Home, title: "Le grenier", text: "on ferme lucarnes et trous, une fois sûr qu'il est vide." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Un grenier plein de fientes : attention",
+      paragraphs: [
+        "Quand des pigeons vivent dans un grenier depuis longtemps, les fientes s'accumulent sur le plancher et les poutres. Elles pèsent, elles sentent et elles abîment le bois.",
+        "N'y montez pas sans masque et ne balayez pas à sec : la poussière peut rendre malade. Humidifiez d'abord, ou faites appel à un professionnel.",
+      ],
+      aside: { icon: SprayCan, title: "Nettoyage du grenier", text: "Sur demande : enlèvement des fientes et des nids vides, puis désinfection." },
+    },
+    {
+      kind: "list",
+      title: "Maison au bord de l'eau : les points à surveiller",
+      intro: "Près de la Marne, certains endroits attirent plus les pigeons.",
+      items: [
+        { title: "Les gouttières", text: "bouchées par les fientes et les plumes, elles débordent." },
+        { title: "Les avancées de toit", text: "un abri parfait contre la pluie." },
+        { title: "Les dépendances", text: "garages et granges souvent ouverts." },
+        { title: "Les volets toujours ouverts", text: "un perchoir tout trouvé au-dessus des fenêtres." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des pigeons à Joinville ?",
+    text: "Grenier, corniche ou balcon : décrivez-moi l'endroit, et je vous dis ce que je peux poser.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Quel est le prix d'un dépigeonnage à Joinville ?", answer: "Il dépend de la surface, du dispositif, de la hauteur et de l'accès. Le devis est gratuit et donne le prix exact avant la pose." },
+    { question: "Vous intervenez bien à Joinville en Haute-Marne ?", answer: "Oui, à Joinville (52300), au bord de la Marne. Pas à Joinville-le-Pont, en région parisienne." },
+    { question: "Comment savoir si des pigeons nichent dans mon grenier ?", answer: "Roucoulements, allées et venues par une lucarne, brindilles et fientes sur le rebord. Dans le doute, je viens voir." },
+    { question: "Peut-on poser des pics sur une façade ancienne ?", answer: "Souvent oui, avec des fixations adaptées. Si la façade a des règles particulières, je vous le dis avant." },
+    { question: "Le nettoyage est-il compris ?", answer: "Seulement s'il est prévu au devis. Je vous le propose si le grenier ou le balcon est très sale." },
+    { question: "Intervenez-vous autour de Joinville ?", answer: "Oui : Thonnance-lès-Joinville, Vecqueville, Rupt, Suzannecourt, Fronville, Gudmont-Villiers, Donjeux, Froncles et toute la vallée. Joignable 7j/7, de 7h à 23h, au 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Je me déplace à Joinville et dans toute la vallée de la Marne.",
+    links: [
+      { label: "Dépigeonnage Saint-Dizier", to: "/depigeonnisation-saint-dizier" },
+      { label: "Dépigeonnage Wassy", to: "/depigeonnisation-wassy" },
+      { label: "Dépigeonnage Chaumont", to: "/depigeonnisation-chaumont" },
+      { label: "Dépigeonnage Montier-en-Der", to: "/depigeonnisation-montier-en-der" },
+    ],
+    also: "Un autre nuisible à Joinville ?",
+    note: (
+      <>
+        Des guêpes sous le toit ? Voyez la page{" "}<Link to="/guepes-frelons-joinville" className={textLink}>nid de guêpes à Joinville</Link>.
+      </>
+    ),
+  },
 };
+
+const DepigeonnisationJoinville = () => <RodentTownPage town={town} />;
 
 export default DepigeonnisationJoinville;

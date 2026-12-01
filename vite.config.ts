@@ -124,7 +124,8 @@ function prerenderSsgPlugin(): Plugin {
       fs.rmSync(ssrOutDir, { recursive: true, force: true });
       console.log(`✅ SSG: prerendered ${count}/${routes.length} static HTML pages`);
       if (failed.length) {
-        console.warn(`⚠️  SSG: ${failed.length} route(s) rendered without server HTML: ${failed.join(", ")}`);
+        // Never publish a page without its content: stop the build instead.
+        throw new Error(`SSG: ${failed.length} route(s) rendered without server HTML: ${failed.join(", ")}`);
       }
     },
   };

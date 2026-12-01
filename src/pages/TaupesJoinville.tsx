@@ -1,107 +1,145 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Castle, Droplets, FileText, Home, Landmark, Mountain, Sprout, Trees, Waves } from "lucide-react";
+import heroImage from "@/assets/taupe-hero.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Joinville (52) : piégeage de taupes";
-const DESCRIPTION = "Des taupes dans votre jardin à Joinville ? Laissez faire un piégeur agréé : pièges mécaniques, aucun produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-joinville";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous dans les jardins de Joinville ?", answer: "Oui, les jardins et terrains de Joinville peuvent faire l’objet d’un diagnostic. Précisez l’adresse, les accès et les zones où de nouvelles taupinières apparaissent." },
-  { question: "Le nombre de taupinières indique-t-il le nombre de taupes ?", answer: "Non. Un même animal peut produire plusieurs monticules. La recherche des galeries actives est plus utile que le comptage des tas de terre." },
-  { question: "Utilisez-vous des produits chimiques dans le jardin ?", answer: "La méthode proposée repose sur des pièges mécaniques dans les galeries, sans traitement chimique du sol. Les consignes d’accès et de protection restent nécessaires." },
-  { question: "Faut-il aplatir les taupinières avant votre visite ?", answer: "Photographiez les traces et repérez les zones récentes avant une remise à niveau. Évitez de bouleverser le réseau, car les indices visibles aident à organiser l’inspection." },
-  { question: "Une intervention empêche-t-elle tout retour des taupes ?", answer: "Non. Un terrain ouvert peut être recolonisé. Le devis précise la prestation et le suivi, sans garantir l’absence définitive de nouvelles taupes." },
-];
-
-const TaupesJoinville = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Joinville (52300) : piégeage des taupes", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Joinville", "address": { "@type": "PostalAddress", "postalCode": "52300", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Joinville", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Joinville"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Joinville (52300) : piégeage des taupes"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE PELOUSE À JOINVILLE ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"De nouveaux monticules de terre apparaissent dans votre jardin à Joinville ? GF Nuisibles propose un service de taupier à Joinville (52300), en Haute-Marne, fondé sur le repérage des galeries actives. Avant de poser des pièges, il faut distinguer les traces récentes des anciennes et vérifier qu’elles correspondent à des taupes. Le nombre de taupinières ne permet pas de compter les animaux : un même individu peut déplacer de la terre à plusieurs endroits de son réseau."}
-        expertise={"La taupe se nourrit principalement d’invertébrés du sol. Des racines consommées ou une plante abîmée ne suffisent donc pas à l’identifier comme responsable. Le diagnostic porte sur les indices visibles, la disposition des galeries et l’usage du terrain. La méthode proposée utilise des pièges mécaniques sans traitement chimique du sol. Leur installation doit rester protégée ; les enfants, les animaux et les usagers du jardin doivent respecter les consignes autour des dispositifs."}
-        method={"Le repérage recherche les portions du réseau utilisées et évalue le périmètre de travail. Le devis décrit la pose et le suivi retenus selon l’activité observée et l’accès au terrain. Les pièges sont placés dans les galeries adaptées puis contrôlés selon l’organisation convenue. La remise à niveau de la pelouse se prévoit après le suivi. Un terrain ouvert peut être recolonisé : le piégeage ne doit pas être présenté comme une exclusion définitive de nouvelles taupes."}
-        localContext={{ title: "Vallée de la Marne et jardins de Joinville : examiner le sol réel", content: <>
-<p>{"Joinville s’inscrit dans la vallée de la Marne, avec une vieille ville et une colline portant le site de l’ancien château. Pour votre jardin, indiquez la pente, les zones récemment travaillées et l’accès aux parcelles. La géographie locale ne permet pas de prévoir l’activité souterraine sur un terrain particulier."}</p>
-<p>{"Le quai des Peceaux et le secteur du château du Grand Jardin permettent de situer une demande dans Joinville. Les jardins du monument ne sont pas présentés comme infestés ni comme des interventions de GF Nuisibles. Le diagnostic concerne uniquement les traces observées sur votre propriété."}</p>
-<p>{"Dans un jardin attenant à une maison comme sur un espace extérieur professionnel, précisez les passages fréquentés, les jeux d’enfants et les animaux présents. Signalez les réseaux enterrés connus et les zones dont l’accès est limité. Ces informations servent à organiser le repérage et à protéger les dispositifs."}</p>
-<p>Pour retrouver ces repères, consultez la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.bienvenue-hautemarne.fr/villes-cites-caractere/joinville/" target="_blank" rel="noopener noreferrer">présentation de Joinville par Haute-Marne Attractivité</a> et le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://tourisme-joinville.com/" target="_blank" rel="noopener noreferrer">site de l’office de tourisme de Joinville</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs desservis à Joinville (52300)", intro: "Précisez votre rue, le type de bien et les accès disponibles. Les noms ci-dessous sont des secteurs et des repères de Joinville en Haute-Marne, et non des lieux présumés infestés. Ils ne désignent pas Joinville-le-Pont.", items: ["Vieille ville et centre historique", "Secteur de l’église Notre-Dame et de l’Auditoire de Justice", "Quai des Peceaux", "Quai des Mailles et pont du Poncelot", "Secteur du château du Grand Jardin", "Abords de la colline de l’ancien château"] }}
-        extraSections={[
-          { title: "Que noter avant la visite du taupier ?", content: <>
-<p>{"Photographiez les monticules et notez les endroits où de la terre fraîche apparaît. Des taupinières anciennes peuvent rester visibles après une période sans nouvelle activité ; leur seule présence ne prouve pas qu’une galerie est encore utilisée. Évitez de remuer tout le réseau avant l’inspection."}</p>
-<p>{"Signalez les opérations déjà tentées, le déplacement de la terre et les produits appliqués. Les ultrasons et les recettes domestiques ne constituent pas une protection certaine. N’introduisez pas de carburant, de produits ménagers ou de fumigènes dans les galeries : ces pratiques créent des risques inutiles pour les occupants et le terrain."}</p>
-          </> },
-          { title: "Définir le suivi et remettre le jardin en état", content: <>
-<p>{"La surface seule ne détermine pas la prestation : la répartition des galeries, l’activité récente et les accès comptent également. Le devis précise le périmètre, les modalités de contrôle et les consignes. Ne déplacez pas les pièges et gardez les enfants et les animaux à distance des emplacements concernés."}</p>
-<p>{"Après le suivi, la terre des monticules peut être répartie pour remettre la pelouse à niveau selon son état. Si de nouvelles taupinières apparaissent ultérieurement, une nouvelle observation permet de distinguer activité persistante et recolonisation. Demandez les conditions d’un éventuel suivi supplémentaire plutôt qu’une promesse de résultat permanent."}</p>
-          </> },
-          { title: "Votre service à Joinville et dans les villes du secteur", content: <>
-<p>Découvrez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour connaître les méthodes et les prestations. Pour votre adresse à Joinville, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Pour une adresse dans une autre commune, consultez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-wassy">Taupier à Wassy</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-froncles">Taupier à Froncles</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-saint-dizier">Taupier à Saint-Dizier</Link>. Elles présentent les prestations dans ces villes, distinctes de Joinville. Retrouvez également notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link> pour situer votre demande.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Joinville", items: [
-          { label: "Taupier à Wassy", to: "/taupes-wassy" },
-          { label: "Taupier à Froncles", to: "/taupes-froncles" },
-          { label: "Taupier à Saint-Dizier", to: "/taupes-saint-dizier" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Joinville", to: "/deratisation-joinville" },
-          { label: "Guêpes et frelons à Joinville", to: "/guepes-frelons-joinville" },
-          { label: "Dépigeonnisation à Joinville", to: "/depigeonnisation-joinville" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Joinville : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Joinville",
+  postalCode: "52300",
+  region: "Haute-Marne",
+  slug: "/taupes-joinville",
+  title: "Taupier à Joinville (52) : piégeage de taupes",
+  description:
+    "Des taupes dans votre jardin à Joinville ? Laissez faire un piégeur agréé : pièges mécaniques, aucun produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Vallée de la Marne et villages",
+    text: "Des monticules dans la pelouse, des fruitiers qui penchent ? Je vérifie d'abord quel animal est en cause, puis je piège la taupe, sans produit.",
+    highlight: "Le bon diagnostic avant le premier piège",
+    signsLabel: "Taupe ou rat taupier ? Les différences",
+    image: heroImage,
+    imageAlt: "Taupe en gros plan, pelage noir et grandes pattes roses",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["muller", "yerli", "fontanive"],
+  why: {
+    title: "Pourquoi les taupes adorent-elles la vallée de Joinville ?",
+    intro: "Les crues ont laissé au fond de la vallée une terre fine et profonde. Les taupes y creusent sans effort, des bords de Marne jusqu'aux jardins de la ville.",
+    items: [
+      { icon: Waves, title: "Des terres de vallée", text: "fines, profondes et humides : le sol idéal pour une taupe." },
+      { icon: Trees, title: "Des parcs et des vergers", text: "de grands espaces verts où une galerie peut s'étendre." },
+      { icon: Home, title: "Des jardins en enfilade", text: "derrière les maisons de la vieille ville, reliés entre eux." },
+      { icon: Sprout, title: "Des prés en bordure", text: "vers Vecqueville et Thonnance, d'où arrivent les taupes." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Joinville ?",
+    intro: "Avant de piéger, je vérifie que c'est bien une taupe. Dans les vergers de la vallée, le rat taupier fait des dégâts qui se ressemblent, mais qui ne se traitent pas pareil.",
+    steps: [
+      { title: "Je vérifie l'animal", text: "Forme des monticules, trous ouverts ou non, racines rongées : je confirme qu'il s'agit d'une taupe." },
+      { title: "Je piège dans la galerie active", text: "Des pièges mécaniques posés aux passages, sans aucun produit dans le sol." },
+      { title: "Je contrôle jusqu'au bout", text: "Je relève les pièges à chaque passage, puis je reprends tout le matériel." },
+    ],
+    after: (
+      <>
+        Le cycle de vie des taupes et les erreurs à éviter sont détaillés sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "De la vieille ville aux villages de la vallée, voici où je piège le plus.",
+    items: [
+      { icon: Landmark, title: "La vieille ville", text: "jardins clos derrière les maisons, souvent en terrasse." },
+      { icon: Waves, title: "Les quais de la Marne", text: "terrains humides et pelouses au bord de l'eau." },
+      { icon: Castle, title: "Vers le château du Grand Jardin", text: "grandes pelouses et parcs arborés du quartier." },
+      { icon: Mountain, title: "Au pied de la colline du château", text: "talus et jardins en pente." },
+      { icon: Home, title: "Les quartiers pavillonnaires", text: "pelouses et potagers de maisons récentes." },
+      { icon: Trees, title: "Vecqueville, Thonnance, Suzannecourt", text: "vergers, prés et jardins de village." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du nombre de galeries et des contrôles nécessaires. Un jardin de ville et un grand verger ne demandent pas le même temps.",
+      "Je viens voir, je vous dis s'il s'agit bien d'une taupe, puis vous recevez le prix exact avant de décider.",
+    ],
+    aside: { icon: FileText, title: "Devis gratuit", text: "Prix connu avant, aucune surprise. Le déplacement est annoncé à l'appel." },
+  },
+  local: [
+    {
+      kind: "compare",
+      target: true,
+      title: "Taupe ou rat taupier : les différences",
+      intro: "Dans les vergers de la vallée, les deux se croisent. Les confondre fait perdre du temps et de l'argent.",
+      heads: ["La taupe", "Le rat taupier"],
+      rows: [
+        { label: "Les monticules", left: "Ronds, en dôme, de terre fine, sans trou.", right: "Plus plats, irréguliers, souvent étalés en longueur." },
+        { label: "Ce qu'il mange", left: "Des vers et des larves, jamais vos racines.", right: "Les racines des arbres fruitiers, les bulbes, les légumes." },
+        { label: "Le signe qui ne trompe pas", left: "Un gazon soulevé, mais des plantes en bonne santé.", right: "Un jeune arbre qui penche ou se laisse arracher à la main." },
+        { label: "La solution", left: "Le piégeage mécanique dans sa galerie.", right: "Un traitement adapté aux rongeurs." },
+      ],
+      after: (
+        <>
+          Un arbre qui penche, des racines rongées ? Voyez plutôt la{" "}<Link to="/deratisation-joinville" className={textLink}>dératisation à Joinville</Link>.
+        </>
+      ),
+    },
+    {
+      kind: "text",
+      title: "Bords de Marne : des sols où les taupes reviennent",
+      paragraphs: [
+        "Près de la rivière, la terre reste souple même en été. Les taupes y sont actives plus longtemps, et un terrain voisin non traité peut en renvoyer de nouvelles.",
+        "Après le piégeage, gardez un œil sur la terre fraîche. Une taupinière isolée se traite vite ; un réseau installé demande beaucoup plus de temps.",
+      ],
+      aside: { icon: Droplets, title: "Après une crue ?", text: "Les taupes remontent souvent vers les jardins. Appelez dès les premiers monticules." },
+    },
+    {
+      kind: "dos",
+      title: "Pendant le piégeage : ce qu'il faut faire",
+      intro: "Quelques règles simples pour que les pièges fassent leur travail.",
+      yes: [
+        { text: "Laissez les repères en place : ils montrent où sont les pièges." },
+        { text: "Gardez les enfants, les chiens et les chats loin des zones marquées." },
+        { text: "Notez si de la terre fraîche réapparaît ailleurs." },
+        { text: "Appelez-moi si un piège a été dérangé." },
+      ],
+      no: [
+        { text: "Soulever les pièges pour regarder : la taupe sent le dérangement." },
+        { text: "Passer la tondeuse sur les zones piégées." },
+        { text: "Arroser abondamment près des pièges." },
+        { text: "Ajouter vos propres pièges ou produits en même temps." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Joinville ?",
+    text: "Dites-moi ce que vous voyez dans le jardin : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Joinville ?", answer: "C'est sur devis gratuit. Le prix dépend de la surface, des galeries et des contrôles, et vous le connaissez avant toute pose." },
+    { question: "Comment savoir si c'est une taupe ou un rat taupier ?", answer: "La taupe fait des monticules ronds et ne touche pas aux racines. Le rat taupier ronge les racines des fruitiers : un jeune arbre qui penche est un signe fort." },
+    { question: "Les taupes reviennent-elles après une crue ?", answer: "Souvent, oui : elles quittent les terres inondées et remontent vers les jardins. Mieux vaut agir dès les premiers monticules." },
+    { question: "Puis-je tondre pendant le piégeage ?", answer: "Oui, en évitant les zones marquées. Les pièges sont dans la galerie, mais la tondeuse peut abîmer les repères." },
+    { question: "Intervenez-vous autour de Joinville ?", answer: "Oui : Thonnance-lès-Joinville, Vecqueville, Rupt, Suzannecourt, Fronville, Gudmont-Villiers, Donjeux, Froncles et toute la vallée. Appelez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Depuis Chaumont, je piège dans toute la vallée de la Marne.",
+    links: [
+      { label: "Taupier Saint-Dizier", to: "/taupes-saint-dizier" },
+      { label: "Taupier Froncles", to: "/taupes-froncles" },
+      { label: "Taupier Wassy", to: "/taupes-wassy" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+    ],
+    also: "Aussi à Joinville :",
+    note: (
+      <>
+        Tout sur les taupes et les autres méthodes à éviter sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesJoinville = () => <RodentTownPage town={town} />;
 
 export default TaupesJoinville;

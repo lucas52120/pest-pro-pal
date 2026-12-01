@@ -242,6 +242,8 @@ const CITY_LINKS = [
   { label: "Dératisation Châteauvillain", to: "/deratisation-chateauvillain" },
   { label: "Dératisation Montier-en-Der", to: "/deratisation-montier-en-der" },
   { label: "Dératisation Semoutiers-Montsaon", to: "/deratisation-semoutiers-montsaon" },
+  { label: "Dératisation Troyes", to: "/deratisation-troyes" },
+  { label: "Dératisation Neufchâteau", to: "/deratisation-neufchateau" },
 ];
 
 const jsonLd = {

@@ -1,106 +1,139 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Church, Droplets, Factory, Fence, FileText, Home, Mountain, Route, Shovel, Sprout, Waves } from "lucide-react";
+import heroImage from "@/assets/taupe-sortie.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Bologne (52) : piégeage de taupes | Devis gratuit";
-const DESCRIPTION = "Des taupinières partout dans votre jardin à Bologne ? On pose les bons pièges au bon endroit, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-bologne";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous comme taupier à Bologne ?", answer: "Oui, décrivez la surface, les zones actives et les accès à votre terrain. Le diagnostic prépare le piégeage et le suivi adaptés à votre situation." },
-  { question: "Les taupes mangent-elles les racines ?", answer: "Les taupes sont insectivores. Des racines consommées peuvent orienter vers un autre animal. Le diagnostic distingue les traces et évite de choisir une méthode sur une identification incertaine." },
-  { question: "Combien de taupes correspondent à mes taupinières ?", answer: "On ne peut pas déduire le nombre d'animaux du seul nombre de monticules. L'activité des galeries et l'évolution des traces sont examinées sur le terrain." },
-  { question: "Faut-il aplatir toutes les taupinières avant votre venue ?", answer: "Gardez si possible des repères sur les zones récemment actives et suivez les instructions données avant la visite. Modifier toutes les galeries peut compliquer le repérage." },
-  { question: "Quel est le tarif du piégeage à Bologne ?", answer: "Le prix dépend du terrain, de l'activité, des accès et du suivi retenu. Le diagnostic et le devis gratuits précisent le périmètre et les prestations avant votre accord." },
-];
-
-const TaupesBologne = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Bologne (52310) : taupes et galeries actives", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Bologne", "containedInPlace": { "@type": "AdministrativeArea", "name": "Communauté d'agglomération de Chaumont" }, "address": { "@type": "PostalAddress", "postalCode": "52310", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Bologne", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Bologne"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Bologne (52310) : taupes et galeries actives"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE TERRAIN À BOLOGNE ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre réapparaissent après la tonte ou traversent une pelouse à Bologne ? GF Nuisibles propose un service de taupier à Bologne (52310), bourg-centre niché dans un méandre de la Marne. L'intervention commence par le repérage des galeries actives et l'examen des zones utilisées du terrain. Une succession de taupinières ne permet pas de compter les animaux. La surface, l'activité observée et les contraintes du jardin orientent le piégeage et le suivi, plutôt qu'un traitement uniforme de toute la parcelle."}
-        expertise={"La taupe est insectivore ; elle ne mange pas directement les racines comme peut le faire un rongeur. Ses galeries et monticules peuvent néanmoins gêner la tonte et l'usage d'une pelouse ou d'un terrain proche des biefs. Une identification est utile lorsque des dégâts concernent aussi les végétaux. Nous examinons les galeries, les zones de passage et l'évolution des traces. Signalez les enfants, les animaux, les installations enterrées et les secteurs à préserver pour préparer un emplacement adapté des dispositifs."}
-        method={"Le diagnostic recherche les galeries fréquentées et distingue les monticules anciens des zones récemment actives. Des pièges professionnels sont placés selon la configuration constatée. Les contrôles et les ajustements sont organisés dans le cadre de la prestation retenue. Le devis précise le périmètre et le suivi ; le nombre de monticules ne fixe pas à lui seul un prix ou un nombre de passages. Les consignes visent à éviter toute manipulation des dispositifs par les occupants."}
-        localContext={{ title: "Jardins de Bologne et terrains proches de la Marne", content: <>
-            <p>{"Dans le centre-bourg de Bologne, les jardins et cours végétalisées autour du secteur de l'église Sainte-Bologne peuvent présenter des accès étroits. Décrivez le passage jusqu'à votre terrain et les zones où la terre fraîche réapparaît, sans présumer que tous les jardins voisins sont touchés."}</p>
-            <p>{"Pour une parcelle près de la Marne, du canal ou d'un bief, l'humidité et la praticabilité du sol sont à décrire lors de la demande. La proximité de l'eau n'établit pas la présence de taupes : seules les observations et l'inspection permettent d'identifier les galeries utiles au piégeage."}</p>
-            <p>{"À Marault et à Roôcourt-la-Côte, communes associées de Bologne, précisez l'usage de votre terrain : pelouse privée, espace de passage ou parcelle agricole. Ces repères situent votre demande et ne constituent pas des références clients."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun monument n'est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.mairie-bologne.fr/patrimoine/" target="_blank" rel="noopener noreferrer">site du patrimoine de la mairie de Bologne</a> et dans la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.agglo-chaumont.fr/mon-agglomeration/presentation/les-communes-adherentes/bologne/" target="_blank" rel="noopener noreferrer">présentation de Bologne par l'agglomération de Chaumont</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Bologne (52310)", intro: "Bologne est un bourg-centre de l'agglomération de Chaumont, avec les communes associées de Marault et de Roôcourt-la-Côte. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre-bourg de Bologne", "Secteur de l'église Sainte-Bologne", "Abords de la Marne et du canal", "Chemin de halage", "Marault", "Roôcourt-la-Côte"] }}
-        extraSections={[
-          { title: "Repérer l'activité sans détruire tous les indices", content: <>
-            <p>{"Avant la visite, notez les zones où des monticules de terre fraîche apparaissent et leur évolution. Une photographie d'ensemble du jardin aide à situer l'activité. Évitez de retourner tout le sol ou de modifier les galeries avant le diagnostic : les indices de circulation deviennent moins lisibles."}</p>
-            <p>{"Ne versez ni carburant ni produit ménager dans les galeries et n'utilisez pas de fumigation improvisée. Si des racines sont consommées ou si les dégâts diffèrent de simples taupinières, signalez-le pour ne pas confondre taupes et rongeurs."}</p>
-          </> },
-          { title: "Organisation du piégeage et suivi du jardin à Bologne", content: <>
-            <p>{"Indiquez les zones fréquentées par les enfants et les animaux, les passages de tonte et les équipements enterrés connus. Les dispositifs doivent rester hors de manipulation. Respectez les indications sur les espaces à éviter et ne déplacez pas les pièges pour faciliter une tonte."}</p>
-            <p>{"La réapparition de monticules dans une autre partie du terrain doit être signalée pour orienter le contrôle. Le suivi est adapté à l'activité et aux accès : une capture ne constitue pas une garantie d'absence définitive sur une parcelle ouverte. Les prestations sont précisées dans le devis."}</p>
-          </> },
-          { title: "Votre service à Bologne et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Bologne, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chaumont">Taupier à Chaumont</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-froncles">Taupier à Froncles</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Bologne", items: [
-          { label: "Taupier à Chaumont", to: "/taupes-chaumont" },
-          { label: "Taupier à Froncles", to: "/taupes-froncles" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Bologne", to: "/deratisation-bologne" },
-          { label: "Guêpes et frelons à Bologne", to: "/guepes-frelons-bologne" },
-          { label: "Dépigeonnage en Haute-Marne", to: "/depigeonnage" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Bologne : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Bologne",
+  postalCode: "52310",
+  region: "Haute-Marne",
+  slug: "/taupes-bologne",
+  title: "Taupier à Bologne (52) : piégeage de taupes | Devis gratuit",
+  description:
+    "Des taupinières partout dans votre jardin à Bologne ? On pose les bons pièges au bon endroit, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Bourg, vallée de la Marne et canal",
+    text: "Votre jardin ressemble à un champ de taupinières ? Je lis le terrain, je pose les pièges au bon endroit, et je ne verse rien dans le sol.",
+    highlight: "Pièges mécaniques, posés et relevés par moi",
+    signsLabel: "Grands jardins de village : où commencer ?",
+    image: heroImage,
+    imageAlt: "Taupe sortant de terre, ses grandes pattes avant bien visibles",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["soucelier", "yerli", "bromann"],
+  why: {
+    title: "Pourquoi autant de taupes autour de Bologne ?",
+    intro: "Entre la Marne, le canal et le Rognon, Bologne est bâtie sur des terres de vallée. Les grands jardins du bourg et des villages font le reste.",
+    items: [
+      { icon: Waves, title: "Une boucle de la Marne", text: "des terres alluviales profondes, faciles à creuser." },
+      { icon: Droplets, title: "Le canal", text: "des berges et un chemin de halage enherbés où les galeries courent." },
+      { icon: Home, title: "De grands jardins", text: "pelouses, vergers et potagers de village, souvent sans clôture." },
+      { icon: Sprout, title: "Des prés tout autour", text: "vers Marault et Roôcourt-la-Côte, les taupes arrivent des champs." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Bologne ?",
+    intro: "Quand il y a des taupinières partout, la tentation est de tout aplatir. Mauvaise idée : ce sont elles qui montrent où poser les pièges.",
+    steps: [
+      { title: "Je cherche les axes", text: "Les monticules alignés trahissent les galeries de passage, souvent vers une haie, un mur ou le canal." },
+      { title: "Je piège les passages", text: "Des pièges mécaniques posés dans ces axes, là où la taupe passe chaque jour." },
+      { title: "Je contrôle et j'ajuste", text: "Je relève, je déplace les pièges qui ne donnent rien, puis je retire tout." },
+    ],
+    after: (
+      <>
+        Le calendrier des taupes et les erreurs à éviter sont sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Du bourg aux villages voisins, voici où je piège le plus.",
+    items: [
+      { icon: Church, title: "Le bourg, près de l'église", text: "jardins de maisons anciennes, souvent en longueur." },
+      { icon: Waves, title: "La boucle de la Marne", text: "jardins et prés en fond de vallée." },
+      { icon: Route, title: "Le canal et le chemin de halage", text: "berges enherbées, terrains en bord d'eau." },
+      { icon: Factory, title: "Le secteur industriel", text: "pelouses et talus autour des bâtiments." },
+      { icon: Home, title: "Marault", text: "maisons de village, vergers et grands terrains." },
+      { icon: Mountain, title: "Roôcourt-la-Côte", text: "jardins en pente et prés sur le coteau." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend surtout de la surface et de l'étendue des galeries. Un grand jardin de village couvert de monticules demande plus de pièges et de contrôles.",
+      "Je regarde le terrain, puis vous avez le prix et le nombre de passages par écrit, avant de vous engager.",
+    ],
+    aside: { icon: FileText, title: "Commencer par l'essentiel", text: "On peut traiter d'abord la pelouse et le potager, puis le verger. C'est vous qui choisissez." },
+  },
+  local: [
+    {
+      kind: "cards",
+      target: true,
+      title: "Grands jardins de village : où commencer ?",
+      intro: "Quand le terrain est grand, je ne pique pas au hasard. Voici mes priorités.",
+      items: [
+        { icon: Shovel, title: "Les monticules du matin", text: "la terre fraîche montre les galeries utilisées la nuit." },
+        { icon: Route, title: "Les alignements", text: "une rangée de taupinières, c'est une galerie de passage." },
+        { icon: Fence, title: "Les bordures", text: "haies, murs et allées : la taupe les longe souvent." },
+        { icon: Sprout, title: "Le potager", text: "les dégâts y sont les plus visibles : je le protège en premier." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Au bord du canal : des berges qui ramènent les taupes",
+      paragraphs: [
+        "Le long du canal et de la Marne, les berges enherbées forment de longs couloirs. Les taupes y circulent et entrent dans les jardins qui les bordent.",
+        "Si votre terrain touche l'eau, surveillez surtout ce côté-là après le piégeage : c'est par là que reviendrait une nouvelle taupe.",
+      ],
+      aside: { icon: Droplets, title: "Un terrain inondable ?", text: "Après une crue, les taupes remontent vers les jardins. Appelez dès les premiers monticules." },
+    },
+    {
+      kind: "dos",
+      title: "Avant ma visite à Bologne",
+      intro: "Trois minutes de préparation me font gagner une heure sur place.",
+      yes: [
+        { text: "Laissez les taupinières de la nuit telles quelles." },
+        { text: "Montrez-moi d'où semblent venir les monticules : haie, pré, berge." },
+        { text: "Signalez les tuyaux, câbles et regards enterrés." },
+        { text: "Gardez les animaux à l'écart le jour de la pose." },
+      ],
+      no: [
+        { text: "Passer le rouleau sur toute la pelouse." },
+        { text: "Inonder les galeries au tuyau d'arrosage." },
+        { text: "Poser des pièges vous-même au même moment." },
+        { text: "Verser des produits dans les trous." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Bologne ?",
+    text: "Dites-moi la taille du terrain et ce qui est le plus touché : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Bologne ?", answer: "Le devis est gratuit. Le prix dépend de la surface, du nombre de galeries actives et des contrôles prévus." },
+    { question: "Mon jardin est couvert de taupinières : y a-t-il plusieurs taupes ?", answer: "Pas forcément : une seule taupe peut faire des dizaines de monticules. C'est la disposition des galeries qui le dit, pas leur nombre." },
+    { question: "Faut-il inonder les galeries ?", answer: "Non : la taupe s'en va un temps, puis revient, et vous abîmez votre terrain. Le piégeage règle vraiment le problème." },
+    { question: "Piégez-vous les terrains au bord du canal ?", answer: "Oui, en tenant compte des berges et des accès. Je signale les zones piégées pour les promeneurs si le terrain est ouvert." },
+    { question: "Intervenez-vous autour de Bologne ?", answer: "Oui : Marault, Roôcourt-la-Côte, Vignory, Viéville, Froncles, Riaucourt, Jonchery et les villages de la vallée. Appelez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Entre Chaumont et Joinville, je piège dans toute la vallée.",
+    links: [
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+      { label: "Taupier Froncles", to: "/taupes-froncles" },
+      { label: "Taupier Joinville", to: "/taupes-joinville" },
+      { label: "Taupier Semoutiers-Montsaon", to: "/taupes-semoutiers-montsaon" },
+    ],
+    also: "Aussi à Bologne :",
+    note: (
+      <>
+        Des légumes rongés dans le potager ? C'est un campagnol : voyez la{" "}<Link to="/deratisation-bologne" className={textLink}>dératisation à Bologne</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesBologne = () => <RodentTownPage town={town} />;
 
 export default TaupesBologne;

@@ -37,7 +37,7 @@ const SLUG = "/deratisation-professionnels";
 const PAGE_URL = `https://gf-nuisibles.fr${SLUG}`;
 const TITLE = "Dératisation professionnels Haute-Marne : contrat annuel";
 const DESCRIPTION =
-  "Restaurants, boulangeries, communes, syndics : contrat de dératisation à l'année en Haute-Marne, 3 à 4 passages, classeur sanitaire HACCP. Sur devis : 07 65 25 67 92.";
+  "Restaurants, communes, syndics, entreprises, fermes : contrat de dératisation à l'année en Haute-Marne, 3 à 4 passages, classeur sanitaire. Devis gratuit.";
 
 /** The short arguments right under the hero. */
 const HIGHLIGHTS: { icon: LucideIcon; title: string; text: string }[] = [

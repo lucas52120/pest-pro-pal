@@ -2,6 +2,7 @@
 // Guarantees: no trailing slash (except root), no www, no legacy /services/* paths,
 // one entry per route that the SSG prerenders to a 200 OK static HTML file.
 
+import { execSync } from "child_process";
 import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
 
@@ -16,21 +17,28 @@ const routes = Array.from(app.matchAll(/<Route\s+path="([^"]+)"/g))
 
 const unique = Array.from(new Set(routes));
 
-const priorityFor = (p: string) => {
-  if (p === "/") return "1.0";
-  if (!p.includes("-")) return "0.9";
-  return /-(chaumont|saint-dizier|langres)$/.test(p) ? "0.8" : "0.7";
+// lastmod: date of the last commit that touched the page's own file (Google ignores priority and changefreq).
+const fileOf = new Map(
+  Array.from(app.matchAll(/import (\w+) from "\.\/pages\/([\w-]+)\.tsx";/g)).map((m) => [m[1], `src/pages/${m[2]}.tsx`]),
+);
+const componentOf = new Map(
+  Array.from(app.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<(\w+)\s*\/>\}/g)).map((m) => [m[1], m[2]]),
+);
+const lastmodOf = (p: string) => {
+  const file = fileOf.get(componentOf.get(p) ?? "");
+  if (!file) return null;
+  try {
+    const date = execSync(`git log -1 --format=%cs -- "${file}"`, { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  } catch {
+    return null;
+  }
 };
 
-const urls = unique.map((p) =>
-  [
-    "  <url>",
-    `    <loc>${BASE_URL}${p}</loc>`,
-    `    <changefreq>${p === "/" ? "weekly" : "monthly"}</changefreq>`,
-    `    <priority>${priorityFor(p)}</priority>`,
-    "  </url>",
-  ].join("\n"),
-);
+const urls = unique.map((p) => {
+  const lastmod = lastmodOf(p);
+  return ["  <url>", `    <loc>${BASE_URL}${p}</loc>`, ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []), "  </url>"].join("\n");
+});
 
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',

@@ -1,106 +1,138 @@
-import { Bird } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-depigeonnage.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Droplets, FileText, Home, MapPin, Store, Train, Utensils, Warehouse, Wheat } from "lucide-react";
+import heroImage from "@/assets/pigeons-rebord.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Entreprise de dépigeonnage à Chalindrey (52) | Devis gratuit";
-const DESCRIPTION = "Vos façades sont tachées par les pigeons à Chalindrey ? On installe filets ou pics, sans leur faire de mal. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/depigeonnisation-chalindrey";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Protégez-vous les balcons à Chalindrey ?", answer: "Oui, après examen des points de pose, des supports et des accès. La solution retenue dépend du balcon et des éventuelles règles de l'immeuble." },
-  { question: "Peut-on poser une protection sur une façade ancienne à Chalindrey ?", answer: "L'adresse permet de situer le bien, mais les contraintes doivent être vérifiées pour la façade concernée. Les autorisations applicables et l'accord du propriétaire ou du syndic sont à anticiper." },
-  { question: "Les picots suffisent-ils toujours ?", answer: "Non. Ils peuvent convenir à certains supports, mais d'autres points de pose ou volumes ouverts peuvent nécessiter une protection différente. Le diagnostic précise le périmètre utile." },
-  { question: "Faut-il nettoyer les fientes avant votre visite ?", answer: "Évitez le balayage et le grattage à sec. Décrivez les dépôts et les surfaces ; les précautions et le nettoyage éventuel sont définis après évaluation." },
-  { question: "Combien coûte une dépigeonnisation à Chalindrey ?", answer: "Le prix dépend des surfaces, de la hauteur, des accès et du dispositif. Le diagnostic et le devis gratuits détaillent les prestations proposées avant votre accord." },
-];
-
-const DepigeonnisationChalindrey = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Dépigeonnisation à Chalindrey (52600) : protection des bâtiments", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Chalindrey", "containedInPlace": { "@type": "AdministrativeArea", "name": "la Communauté de communes des Savoir-Faire" }, "address": { "@type": "PostalAddress", "postalCode": "52600", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Dépigeonnisation", "item": "https://gf-nuisibles.fr/depigeonnage" },
-        { "@type": "ListItem", "position": 3, "name": "Chalindrey", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Chalindrey"
-        department="Haute-Marne (52)"
-        serviceTitle={"Dépigeonnisation à Chalindrey (52600) : protection des bâtiments"}
-        icon={<Bird className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"PIGEONS SUR VOTRE BALCON OU VOTRE TOITURE À CHALINDREY ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des fientes qui reviennent sur un balcon ou des pigeons installés sous une avancée de toit demandent une protection adaptée aux points de pose. GF Nuisibles propose la dépigeonnisation à Chalindrey (52600), au sein de la Communauté de communes des Savoir-Faire, pour les particuliers et les professionnels. L'objectif est de limiter l'accès aux zones concernées en tenant compte du bâtiment, des occupants et de l'entretien. Le choix d'un filet, de picots ou de fils tendus repose sur l'inspection, pas sur une solution identique pour toutes les façades."}
-        expertise={"Une corniche étroite, un balcon ouvert et un volume sous toiture ne présentent pas les mêmes contraintes. Nous examinons les supports, les accès pour la pose et les possibilités d'entretien. Les installations doivent éviter de piéger les oiseaux et respecter les contraintes du bâtiment. Avant toute obturation, il faut vérifier la présence éventuelle de nids ou d'autres espèces. Les démarches nécessaires auprès du propriétaire, du syndic ou pour une façade concernée par des règles patrimoniales doivent être anticipées."}
-        method={"Le diagnostic repère les zones de pose, les entrées et les surfaces souillées. Une proposition précise les dispositifs adaptés, le périmètre à protéger et les moyens d'accès. Le nettoyage éventuel et ses précautions sont définis selon l'état du site ; il ne remplace pas la protection des points de retour. La pose et le contrôle des installations cherchent à maintenir les accès nécessaires à l'entretien. Le devis distingue les prestations retenues et les contraintes de hauteur ou de support."}
-        localContext={{ title: "Quartier de la gare, rotonde SNCF et centre-ville", content: <>
-            <p>{"Chalindrey est un nœud ferroviaire connu pour la gare de Culmont-Chalindrey et son important dépôt. Pour une adresse proche de la gare, des voies ou de la rotonde SNCF, précisez s'il s'agit d'un logement, d'un local professionnel ou d'une dépendance : ces secteurs mêlent souvent habitations, entrepôts et bâtiments techniques aux accès variés."}</p>
-            <p>{"Autour de la mairie, rue de Langres, et dans le centre-bourg, les maisons mitoyennes et les cours intérieures justifient de décrire les accès aux caves, aux greniers et aux espaces partagés avec un voisin."}</p>
-            <p>{"Le bourg s'étend sur le plateau de Langres, dans un environnement plutôt rural autour du noyau urbain lié au rail. Un terrain en lisière du bâti ou proche d'une dépendance agricole peut nécessiter une inspection élargie, sans présumer d'un problème pour l'ensemble du secteur."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun lieu n'est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://ville-chalindrey.fr/" target="_blank" rel="noopener noreferrer">notice de la mairie de Chalindrey</a> et sur la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://fr.wikipedia.org/wiki/Chalindrey" target="_blank" rel="noopener noreferrer">page Wikipédia de Chalindrey</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Chalindrey (52600)", intro: "Chalindrey fait partie de la Communauté de communes des Savoir-Faire. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre-bourg et mairie", "Quartier de la gare de Culmont-Chalindrey", "Secteur de la rotonde SNCF", "Abords de l'avenue Gambetta", "Écarts et hameaux proches du plateau de Langres"] }}
-        extraSections={[
-          { title: "Filets, picots ou fils tendus : choisir selon le support", content: <>
-            <p>{"Un filet peut protéger un volume ouvert lorsque les fixations et la configuration le permettent. Les picots ou fils tendus concernent plutôt certains points de pose. Un dispositif posé sur une seule corniche peut être insuffisant si d'autres appuis restent disponibles tout près."}</p>
-            <p>{"Le diagnostic examine aussi les ouvertures de toiture et les besoins de maintenance. Les protections ne doivent pas bloquer un équipement, un accès technique ou emprisonner des oiseaux. La solution et son entretien sont expliqués avant la prestation."}</p>
-          </> },
-          { title: "Fientes, accès en hauteur et autorisations à Chalindrey", content: <>
-            <p>{"Évitez de gratter ou balayer à sec des fientes accumulées : cela remet des poussières en suspension. Le nettoyage doit être organisé avec des protections adaptées, selon l'importance des dépôts et l'usage des lieux. Ne travaillez pas en hauteur sans moyens sécurisés."}</p>
-            <p>{"Dans un immeuble ou sur une façade soumise à des règles particulières, vérifiez l'accord du propriétaire, du syndic et les démarches applicables. Le devis précise les moyens d'accès, les surfaces et les dispositifs, sans annoncer un coût universel au mètre carré."}</p>
-          </> },
-          { title: "Votre service à Chalindrey et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnage">service dépigeonnisation en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Chalindrey, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-langres">Dépigeonnisation à Langres</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-bourbonne-les-bains">Dépigeonnisation à Bourbonne-les-Bains</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Chalindrey", items: [
-          { label: "Dépigeonnisation à Langres", to: "/depigeonnisation-langres" },
-          { label: "Dépigeonnisation à Bourbonne-les-Bains", to: "/depigeonnisation-bourbonne-les-bains" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Chalindrey", to: "/deratisation-chalindrey" },
-          { label: "Guêpes et frelons à Chalindrey", to: "/guepes-frelons-chalindrey" },
-          { label: "Taupier à Chalindrey", to: "/taupes-chalindrey" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Dépigeonnisation à Chalindrey : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "pigeons",
+  city: "Chalindrey",
+  postalCode: "52600",
+  region: "Haute-Marne",
+  slug: "/depigeonnisation-chalindrey",
+  title: "Entreprise de dépigeonnage à Chalindrey (52) | Devis gratuit",
+  description:
+    "Vos façades sont tachées par les pigeons à Chalindrey ? On installe filets ou pics, sans leur faire de mal. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Gare, maisons et bâtiments",
+    text: "Des pigeons sur les toits près de la gare ou sur votre façade ? À Chalindrey, je protège rebords, balcons et greniers, sans tuer les oiseaux.",
+    highlight: "Une protection adaptée à chaque façade",
+    signsLabel: "Façade tachée : comment l'éviter ?",
+    image: heroImage,
+    imageAlt: "Deux pigeons posés sur le rebord d'une fenêtre ancienne",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["muller", "soucelier", "coustillet"],
+  why: {
+    title: "Pourquoi les pigeons se plaisent-ils à Chalindrey ?",
+    intro: "Une ville de cheminots, avec ses grands bâtiments ferroviaires et ses maisons alignées : les perchoirs ne manquent pas.",
+    items: [
+      { icon: Train, title: "Les bâtiments ferroviaires", text: "grands toits, charpentes et auvents." },
+      { icon: Home, title: "Les maisons alignées", text: "rebords et gouttières à la suite." },
+      { icon: Wheat, title: "Les champs du plateau", text: "du grain tout autour." },
+      { icon: Utensils, title: "Les abords des commerces", text: "miettes et poubelles." },
+    ],
+  },
+  how: {
+    title: "Comment empêcher les pigeons de salir la façade ?",
+    intro: "Les traînées sur une façade viennent toujours d'un rebord au-dessus. C'est lui qu'il faut protéger.",
+    steps: [
+      { title: "Je remonte à la source", text: "Je regarde au-dessus des taches : corniche, appui, gouttière ou avancée de toit." },
+      { title: "Je protège le perchoir", text: "Pics ou fils tendus sur le rebord, pour que les pigeons ne s'y posent plus." },
+      { title: "Je vous conseille pour la suite", text: "Une fois le rebord protégé, ça vaut la peine de nettoyer la façade." },
+    ],
+    after: (
+      <>
+        Toutes les solutions sont sur la page{" "}<Link to="/depigeonnage" className={textLink}>dépigeonnage</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Voici les secteurs de Chalindrey où j'interviens le plus.",
+    items: [
+      { icon: Train, title: "Le quartier de la gare", text: "maisons, toits et auvents autour des voies." },
+      { icon: Warehouse, title: "Le secteur de la rotonde", text: "grands bâtiments et charpentes." },
+      { icon: Store, title: "L'avenue Gambetta", text: "façades, commerces et rebords." },
+      { icon: Home, title: "Les quartiers de maisons", text: "pavillons, cheminées et panneaux solaires." },
+      { icon: MapPin, title: "Culmont, tout à côté", text: "maisons et dépendances." },
+      { icon: Wheat, title: "Les hameaux du plateau", text: "granges et corps de ferme." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du dispositif, de la hauteur et de l'accès. Protéger une corniche demande souvent une échelle ou une nacelle.",
+      "Le devis est gratuit et dit exactement quels rebords seront protégés.",
+    ],
+    aside: { icon: FileText, title: "Un devis précis", text: "La longueur de rebord, le dispositif et le prix." },
+  },
+  local: [
+    {
+      kind: "dos",
+      target: true,
+      title: "Façade tachée : comment l'éviter ?",
+      intro: "Quelques bons réflexes, avant et après la pose.",
+      yes: [
+        { text: "Protéger le rebord d'où tombent les fientes." },
+        { text: "Nettoyer la façade après la pose, pas avant." },
+        { text: "Vérifier les gouttières, souvent bouchées par les plumes." },
+      ],
+      no: [
+        { text: "Repeindre sans avoir protégé le rebord." },
+        { text: "Gratter les fientes à sec." },
+        { text: "Poser des pics sur une partie du rebord seulement." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Les fientes abîment la façade",
+      paragraphs: [
+        "Les fientes sont acides. Avec le temps, elles attaquent l'enduit, la pierre et les peintures, et laissent des traînées difficiles à enlever.",
+        "Elles bouchent aussi les gouttières. L'eau déborde alors le long du mur et l'humidité s'installe.",
+      ],
+      aside: { icon: Droplets, title: "Gouttières bouchées ?", text: "Je vous signale celles qui sont pleines de fientes et de plumes." },
+    },
+    {
+      kind: "list",
+      title: "Maison de cheminot ou bâtiment ancien : les points faibles",
+      intro: "Les mêmes endroits reviennent souvent.",
+      items: [
+        { title: "La corniche", text: "le perchoir préféré des pigeons." },
+        { title: "Les appuis de fenêtre", text: "larges et souvent en pierre." },
+        { title: "Les lucarnes", text: "une entrée facile vers le grenier." },
+        { title: "Les dépendances", text: "garages et ateliers mal fermés." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des pigeons à Chalindrey ?",
+    text: "Envoyez-moi une photo de la façade tachée : je vous dis d'où viennent les fientes et comment les arrêter.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Quel est le prix d'un dépigeonnage à Chalindrey ?", answer: "Il dépend de la longueur à protéger, du dispositif, de la hauteur et de l'accès. Le devis est gratuit." },
+    { question: "Faut-il nettoyer la façade avant la pose ?", answer: "Non, mieux vaut d'abord protéger le rebord. Sinon les pigeons la salissent de nouveau." },
+    { question: "Pouvez-vous protéger un bâtiment près des voies ?", answer: "Pour un bâtiment privé, oui. Pour les installations ferroviaires, c'est à la SNCF de décider." },
+    { question: "Les pics se voient-ils ?", answer: "Ils sont fins et se remarquent peu d'en bas. Les fils tendus sont encore plus discrets." },
+    { question: "Les dispositifs tuent-ils les pigeons ?", answer: "Non. Ils les empêchent de se poser, sans les blesser." },
+    { question: "Intervenez-vous autour de Chalindrey ?", answer: "Oui : Culmont, Torcenay, Le Pailly, Noidant-Chatenoy, Violot, Les Loges, Chaudenay, Saint-Vallier-sur-Marne, Heuilley-le-Grand et tout le secteur. Joignable 7j/7, de 7h à 23h, au 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Je me déplace à Chalindrey et dans tout le sud de la Haute-Marne.",
+    links: [
+      { label: "Dépigeonnage Langres", to: "/depigeonnisation-langres" },
+      { label: "Dépigeonnage Bourbonne-les-Bains", to: "/depigeonnisation-bourbonne-les-bains" },
+      { label: "Dépigeonnage Nogent", to: "/depigeonnisation-nogent" },
+      { label: "Dépigeonnage Chaumont", to: "/depigeonnisation-chaumont" },
+    ],
+    also: "Un autre nuisible à Chalindrey ?",
+    note: (
+      <>
+        Des guêpes sous le toit ? Voyez la page{" "}<Link to="/guepes-frelons-chalindrey" className={textLink}>nid de guêpes à Chalindrey</Link>.
+      </>
+    ),
+  },
 };
+
+const DepigeonnisationChalindrey = () => <RodentTownPage town={town} />;
 
 export default DepigeonnisationChalindrey;

@@ -21,7 +21,7 @@ export const LOCAL_BUSINESS = {
     "Expert local en Haute-Marne pour le traitement des cafards, des blattes et des punaises de lit, la dératisation et le dépigeonnage. Intervention rapide 7j/7.",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "27 rue Principale",
+    streetAddress: "27 Rue Principale à Montsaon",
     addressLocality: "Semoutiers-Montsaon",
     postalCode: "52000",
     addressRegion: "Haute-Marne",

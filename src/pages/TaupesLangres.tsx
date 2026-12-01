@@ -1,99 +1,133 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
+import { Building2, Castle, Droplets, FileText, Footprints, Home, Hotel, Leaf, Mountain, Route, Shovel, Trees, Waves, Worm } from "lucide-react";
+import heroImage from "@/assets/taupe-sortie.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Langres (52) : piégeage de taupes | Devis gratuit";
-const DESCRIPTION = "Marre des taupes dans votre jardin à Langres ? Piégeage par un piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-langres";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Le piégeage des taupes utilise-t-il du poison ?", answer: "GF Nuisibles propose un piégeage mécanique sans produit chimique. Les pièges exigent toutefois des précautions et ne doivent pas être manipulés. Les enfants et les animaux doivent être tenus à l'écart de la zone traitée." },
-  { question: "Le nombre de taupinières indique-t-il le nombre de taupes ?", answer: "Non. Une taupe peut produire plusieurs monticules et toutes les galeries ne sont pas nécessairement utilisées au moment de la visite. Le repérage de l'activité aide à positionner les dispositifs." },
-  { question: "Intervenez-vous dans les jardins de Saint-Gilles et des Franchises ?", answer: "Oui, ces secteurs de Langres sont desservis, comme les Fourches, la Citadelle et les autres secteurs de la commune. Précisez l'adresse et les accès au terrain. L'entreprise est basée à Montsaon." },
-  { question: "Combien de temps faut-il pour traiter un jardin à Langres ?", answer: "La durée et le nombre de contrôles dépendent de l'activité et de la configuration du terrain. Les modalités sont précisées dans le devis ; il n'est pas possible de garantir à distance un délai identique pour chaque jardin." },
-  { question: "Faut-il enlever les taupinières avant la visite ?", answer: "Demandez conseil avant de modifier les zones concernées. Les monticules récents et leur emplacement fournissent des indices utiles. Évitez d'ouvrir les galeries ou de déplacer des pièges existants, et signalez toute tentative de traitement." },
-];
-
-const TaupesLangres = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service",
-        "url": URL,
-        "name": TITLE,
-        "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Langres" }
-      }
-    ]
-  };
-
-  return (
-  <>
-    <Helmet>
-      <title>{TITLE}</title>
-      <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-      <meta property="og:title" content={TITLE} />
-      <meta property="og:description" content={DESCRIPTION} />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={URL} />
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:title" content={TITLE} />
-      <meta name="twitter:description" content={DESCRIPTION} />
-      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-    </Helmet>
-    <CityServicePage
-      breadcrumbs={[{ label: "Accueil", to: "/" }, { label: "Taupier", to: "/taupes" }, { label: "Langres", to: "/taupes-langres" }]}
-      city="Langres"
-      department="Haute-Marne (52)"
-      serviceTitle={"Taupier à Langres (52200) : piégeage des taupes dans vos jardins"}
-      icon={<Target className="h-8 w-8" />}
-      heroImage={heroImage}
-      metaDescription={DESCRIPTION}
-      serviceCallTitle="TAUPES DANS VOTRE JARDIN À LANGRES ?"
-      serviceCallSubtitle="GF NUISIBLES, TAUPIER PROFESSIONNEL EN HAUTE-MARNE !"
-      intro={"Des taupinières apparaissent sur votre pelouse ou dans votre jardin à Langres ? GF Nuisibles propose un service de taupier à Langres (52200), en Haute-Marne. L'inspection recherche les galeries utilisées et délimite la zone à traiter avant de poser des pièges mécaniques. Le nombre de monticules ne suffit pas à déterminer le nombre de taupes ni à choisir l'emplacement des pièges."}
-      expertise={"Depuis Montsaon, GF Nuisibles dessert les jardins et espaces verts du Pays de Langres. Le piégeage mécanique ne nécessite pas de produit chimique. Cela ne supprime pas les précautions : la zone des pièges doit rester inaccessible aux enfants et aux animaux. Le dispositif est choisi selon le terrain et son usage, sans promesse de protection permanente contre toute nouvelle arrivée."}
-      method={"Le repérage des galeries précède la pose des pièges dans les passages retenus. Le suivi permet de contrôler les dispositifs et d'ajuster leur emplacement selon l'activité constatée. Les modalités de passage et de retrait sont définies pour votre terrain. N'ouvrez pas les galeries et ne manipulez pas les pièges pendant la période de traitement."}
-      localContext={{ title: "Jardins de Langres : partir du terrain, pas du seul nombre de taupinières", content: <>
-<p>{"À Saint-Gilles, aux Franchises ou aux Fourches, indiquez si les monticules concernent une pelouse, un potager ou une bordure. Dans le secteur de la Citadelle comme près du centre historique, précisez les accès au jardin et la présence d'espaces partagés. Ces secteurs sont des repères de desserte, et non une affirmation que tous leurs jardins sont concernés."}</p>
-<p>{"La place Diderot, la cathédrale Saint-Mammès et les remparts permettent de situer le centre de Langres, mais ils ne renseignent pas sur l'activité des taupes dans votre parcelle. Pour préparer l'inspection, les informations utiles restent l'emplacement des monticules récents, la surface réellement touchée et les contraintes du terrain. Aucune intervention sur ces monuments n'est revendiquée."}</p>
-</> }}
-      neighborhoods={{ title: "Secteurs desservis à Langres (52200)", intro: "Précisez votre adresse et les accès lors de votre demande. Le diagnostic porte sur votre logement ou votre terrain, sans présumer de la présence de nuisibles dans tout un quartier.", items: ["Centre historique, place Diderot", "Secteur de la cathédrale Saint-Mammès et des remparts", "La Citadelle", "Saint-Gilles", "Les Franchises", "Les Fourches"] }}
-      extraSections={[
-        { title: "Taupe ou autre animal : pourquoi vérifier les indices ?", content: <>
-<p>{"Des monticules de terre peuvent orienter vers une activité de taupes, mais l'observation du terrain et des galeries reste nécessaire. La taupe recherche surtout des invertébrés dans le sol ; des racines rongées peuvent appeler un autre diagnostic. Décrivez les dégâts et fournissez des photos du terrain sans ouvrir les galeries."}</p>
-<p>{"Aplatir les monticules ou poser un répulsif ne permet pas, à lui seul, de confirmer la fin de l'activité. La réapparition de terre fraîche est une information à transmettre au taupier. Avant la visite, indiquez aussi les tentatives précédentes : pièges posés, travaux du sol ou produits utilisés."}</p>
-</> },
-        { title: "Préparer le terrain pour le passage du taupier", content: <>
-<p>{"Repérez les zones récemment modifiées et limitez les passages à proximité. Signalez les réseaux enterrés connus, l'arrosage automatique et les espaces utilisés par les enfants ou les animaux. L'accès au terrain, les portails et les contraintes d'horaires doivent être précisés lors de la prise de rendez-vous."}</p>
-<p>{"Le suivi nécessite de laisser les dispositifs en place et de respecter les consignes de sécurité. La remise en état de la pelouse et le nivellement éventuel des monticules sont à distinguer du piégeage : demandez quelles prestations sont incluses dans le devis avant de prévoir ces travaux."}</p>
-</> },
-        { title: "Prix d’un taupier à Langres et suivi du piégeage", content: <>
-<p>{"La surface concernée, la dispersion des galeries, les accès et le suivi nécessaire influencent le budget. Un grand terrain et un petit jardin ne se traitent pas uniquement en comptant les taupinières. Le diagnostic et le devis sont gratuits ; les modalités d'intervention sont précisées selon les observations."}</p>
-<p>{"Après le retrait des dispositifs, surveillez les signes d'activité nouvelle. Un jardin reste un milieu ouvert : aucune méthode ne garantit qu'une taupe ne pourra jamais revenir. Si de nouveaux monticules apparaissent, notez leur emplacement pour demander une réévaluation, plutôt que de manipuler un ancien piège."}</p>
-</> },
-        { title: "Votre service à Langres et dans les communes voisines", content: <>
-<p>Pour découvrir les méthodes et les prestations, consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">page sur le piégeage des taupes en Haute-Marne</Link>. Pour un rendez-vous à Langres, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez votre diagnostic et votre devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Vous êtes dans une commune voisine ? Retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-nogent">{"Taupier à Nogent"}</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chalindrey">{"Taupier à Chalindrey"}</Link>, ou consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link> pour les autres secteurs desservis.</p>
-</> },
-      ]}
-      nearbyCities={{ title: "Près de Langres : nos pages locales", items: [
-{ label: "Taupier à Nogent", to: "/taupes-nogent" },
-{ label: "Taupier à Chalindrey", to: "/taupes-chalindrey" },
-] }}
-      faqItems={FAQ_ITEMS}
-      cta={"Taupier à Langres : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits adaptés à votre situation."}
-    />
-  </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Langres",
+  postalCode: "52200",
+  region: "Haute-Marne",
+  slug: "/taupes-langres",
+  title: "Taupier à Langres (52) : piégeage de taupes | Devis gratuit",
+  description:
+    "Marre des taupes dans votre jardin à Langres ? Piégeage par un piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Jardins du plateau et des pentes",
+    text: "Des taupinières dans la pelouse ou le long des allées ? Je trouve la galerie qui sert encore et j'y pose mes pièges, sans produit.",
+    highlight: "Pièges mécaniques, aucun produit chimique",
+    signsLabel: "Galerie active ou ancienne ? Les signes qui ne trompent pas",
+    image: heroImage,
+    imageAlt: "Taupe sortant de terre, ses grandes pattes avant bien visibles",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["soucelier", "fontanive", "muller"],
+  why: {
+    title: "Pourquoi les taupes aiment-elles les jardins langrois ?",
+    intro: "Autour de Langres, beaucoup de jardins touchent des prés et des talus. Pour une taupe, c'est une porte d'entrée toute trouvée.",
+    items: [
+      { icon: Worm, title: "Une terre de prairie", text: "profonde et pleine de vers, surtout en bas des pentes." },
+      { icon: Trees, title: "Des talus et des haies", text: "qui relient les jardins entre eux et servent de couloirs." },
+      { icon: Droplets, title: "Des fonds humides", text: "au bord du lac de la Liez et dans les creux, où la terre reste souple." },
+      { icon: Home, title: "Des jardins peu fréquentés", text: "maisons secondaires et gîtes vides une partie de l'année." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Langres ?",
+    intro: "Une taupe n'utilise qu'une partie de ses galeries. Tout l'enjeu est de trouver celle qu'elle emprunte chaque jour, et d'y poser le piège.",
+    steps: [
+      { title: "Je lis le terrain", text: "Terre fraîche, bourrelets sous l'herbe, alignement des monticules : je repère le passage principal." },
+      { title: "Je pose le piège au bon endroit", text: "Un piège mécanique dans la galerie, sans odeur, et une marque pour que personne ne marche dessus." },
+      { title: "Je reviens contrôler", text: "Je relève, je déplace si besoin, puis je reprends tout le matériel quand plus rien ne bouge." },
+    ],
+    after: (
+      <>
+        Des questions sur le comportement des taupes ? Tout est expliqué sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Ville haute, faubourgs ou villages autour : voici où je piège le plus dans le Pays de Langres.",
+    items: [
+      { icon: Castle, title: "La vieille ville", text: "petits jardins clos derrière les maisons, où chaque taupinière se voit." },
+      { icon: Home, title: "Sous-Murs, Brevoines, Saint-Gilles", text: "pavillons et potagers en pente, au pied des remparts." },
+      { icon: Building2, title: "Les Franchises et Les Fourches", text: "pelouses et espaces verts entre les immeubles." },
+      { icon: Waves, title: "Corlée et le lac de la Liez", text: "jardins humides et terrains de loisirs au bord de l'eau." },
+      { icon: Trees, title: "Les villages du Pays de Langres", text: "vergers, prés et grands terrains en bord de village." },
+      { icon: Hotel, title: "Gîtes et chambres d'hôtes", text: "pelouses que les clients voient en premier en arrivant." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du nombre de galeries actives et des contrôles à prévoir. Une pelouse de ville ne se traite pas comme un verger en pente.",
+      "Je vois d'abord le terrain, puis vous avez le prix et le nombre de passages par écrit, avant le premier piège.",
+    ],
+    aside: { icon: FileText, title: "Un devis clair", text: "Gratuit, et précis sur ce qu'il comprend. Le déplacement est annoncé dès l'appel." },
+  },
+  local: [
+    {
+      kind: "cards",
+      target: true,
+      title: "Galerie active ou ancienne : les signes qui ne trompent pas",
+      intro: "Piéger une galerie abandonnée ne sert à rien. Voici ce que je regarde en arrivant.",
+      items: [
+        { icon: Shovel, title: "La terre fraîche", text: "humide et meuble le matin : le monticule date de la nuit." },
+        { icon: Footprints, title: "Le sol qui s'enfonce", text: "sous le pied, en ligne : la galerie passe juste en dessous." },
+        { icon: Leaf, title: "L'herbe qui jaunit", text: "en bande étroite : les racines ne touchent plus la terre." },
+        { icon: Route, title: "Un alignement", text: "plusieurs monticules dans le même axe, vers une haie ou une allée." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Jardins en pente : piéger sur un terrain en escalier",
+      paragraphs: [
+        "Sur les coteaux autour de Langres, la taupe suit souvent le bas des murets et les bords de terrasse, là où la terre est plus profonde.",
+        "Je cherche les galeries au pied de chaque niveau plutôt qu'au milieu de la pelouse. Signalez-moi les murets fragiles et les escaliers de jardin : je les évite.",
+      ],
+      aside: { icon: Mountain, title: "Un terrain difficile d'accès ?", text: "Dites-le-moi au téléphone : je prévois le matériel et le temps qu'il faut." },
+    },
+    {
+      kind: "list",
+      title: "Gîtes et chambres d'hôtes : une pelouse nette pour la saison",
+      intro: "Vos clients voient le jardin avant la chambre. Mieux vaut traiter avant les premières réservations.",
+      items: [
+        { title: "Au printemps", text: "les taupinières se multiplient : c'est le moment de faire le point." },
+        { title: "Entre deux séjours", text: "je pose les pièges quand le jardin est vide." },
+        { title: "Pendant le séjour", text: "les zones piégées sont signalées et à l'écart des passages." },
+        { title: "Après", text: "je retire tout le matériel avant l'arrivée des clients suivants." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Langres ?",
+    text: "Dites-moi la taille du terrain et s'il est en pente : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Langres ?", answer: "C'est sur devis gratuit : le prix dépend de la surface, des galeries actives et du nombre de contrôles. Vous le connaissez avant le premier piège." },
+    { question: "Pourquoi les taupinières reviennent-elles toujours au même endroit ?", answer: "Parce que la galerie principale passe là. Tant que la taupe l'utilise, elle remonte la terre aux mêmes points : c'est justement là qu'on piège." },
+    { question: "Peut-on piéger dans un jardin en pente ?", answer: "Oui. Les galeries suivent souvent le bas des murets et des talus : c'est là que je pose les pièges, sans abîmer les terrasses." },
+    { question: "Les pièges sont-ils dangereux pour mon chien ?", answer: "Ce sont des pièges mécaniques posés dans la galerie et signalés. Gardez simplement votre chien loin des zones marquées pendant le piégeage." },
+    { question: "Intervenez-vous autour de Langres ?", answer: "Oui : Saints-Geosmes, Humes-Jorquenay, Champigny-lès-Langres, Peigney, Saint-Ciergues, Perrancey-les-Vieux-Moulins et tout le Pays de Langres. Appelez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Du plateau de Langres au Bassigny, je piège dans tout le sud de la Haute-Marne.",
+    links: [
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+      { label: "Taupier Chalindrey", to: "/taupes-chalindrey" },
+      { label: "Taupier Nogent", to: "/taupes-nogent" },
+      { label: "Taupier Bourbonne-les-Bains", to: "/taupes-bourbonne-les-bains" },
+    ],
+    also: "Aussi à Langres :",
+    note: (
+      <>
+        Des racines de fruitiers rongées ? C'est plutôt un campagnol : voyez la{" "}<Link to="/deratisation-langres" className={textLink}>dératisation à Langres</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesLangres = () => <RodentTownPage town={town} />;
 
 export default TaupesLangres;

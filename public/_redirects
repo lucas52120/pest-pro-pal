@@ -17,7 +17,14 @@
 /desinsectisation-vitry-le-francois /cafards-blattes 301!
 /desinsectisation-vittel /cafards-blattes 301!
 /desinsectisation-neufchateau /cafards-blattes 301!
-/services/desinsectisation/:city /desinsectisation-:city 301!
+/services/desinsectisation/chaumont /cafards-blattes-chaumont 301!
+/services/desinsectisation/langres /cafards-blattes-langres 301!
+/services/desinsectisation/nogent /cafards-blattes-nogent 301!
+/services/desinsectisation/saint-dizier /cafards-blattes-saint-dizier 301!
+/services/desinsectisation/joinville /cafards-blattes-joinville 301!
+/services/desinsectisation/bourbonne-les-bains /cafards-blattes-bourbonne-les-bains 301!
+/services/desinsectisation/bar-sur-aube /cafards-blattes-bar-sur-aube 301!
+/services/desinsectisation/:city /cafards-blattes 301!
 /deratisation-chalons-en-champagne /deratisation 301
 /depigeonnisation-chalons-en-champagne /depigeonnage 301
 /deratisation-beaune /deratisation 301
@@ -75,4 +82,5 @@
 # Prerendered static HTML files are served first by Netlify,
 # the last rule only applies to paths with no matching file.
 /depigeonnisation /depigeonnage 301!
+/404.html /404.html 404!
 /*    /404.html   404

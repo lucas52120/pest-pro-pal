@@ -55,7 +55,7 @@ const ServicePageLayout = ({
         <div className="container-narrow relative z-10 px-4">
           <Breadcrumbs items={breadcrumbs} />
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -74,7 +74,7 @@ const ServicePageLayout = ({
       <section className="section-padding pb-0">
         <div className="container-narrow text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
@@ -101,7 +101,7 @@ const ServicePageLayout = ({
             ].map((block, i) => (
               <motion.div
                 key={block.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -119,7 +119,7 @@ const ServicePageLayout = ({
             {/* Sidebar Image — now on top */}
             {sidebarImage && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -135,7 +135,7 @@ const ServicePageLayout = ({
 
             {/* Intervention rapide — now below image */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.4 }}

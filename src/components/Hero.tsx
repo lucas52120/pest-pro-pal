@@ -16,7 +16,7 @@ const Hero = ({ season }: { season: Season }) => {
       <div className="container-narrow relative z-10">
         <p className="mb-3 font-heading text-xl font-bold text-accent md:text-2xl">Un nuisible chez vous ?</p>
         <h1 className="mb-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight text-primary-foreground md:text-5xl lg:text-6xl">
-          Votre entreprise <span className="whitespace-nowrap">anti-nuisibles</span> partout en{" "}
+          Dératisation et <span className="whitespace-nowrap">anti-nuisibles</span> partout en{" "}
           <span className="whitespace-nowrap">Haute-Marne</span>
         </h1>
         <p className="mb-6 flex max-w-2xl items-start gap-2 font-heading text-lg font-semibold text-primary-foreground md:text-xl">

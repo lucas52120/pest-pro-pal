@@ -1,106 +1,140 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Factory, Fence, FileText, Home, Landmark, Route, Sprout, Train, Trees, Worm } from "lucide-react";
+import heroImage from "@/assets/taupinieres-ligne.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Chalindrey (52) : piégeage de taupes";
-const DESCRIPTION = "Taupinières à Chalindrey ? Ne perdez plus vos week-ends à les reboucher : un piégeur agréé s'en occupe. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-chalindrey";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous comme taupier à Chalindrey ?", answer: "Oui, décrivez la surface, les zones actives et les accès à votre terrain. Le diagnostic prépare le piégeage et le suivi adaptés à votre situation." },
-  { question: "Les taupes mangent-elles les racines ?", answer: "Les taupes sont insectivores. Des racines consommées peuvent orienter vers un autre animal. Le diagnostic distingue les traces et évite de choisir une méthode sur une identification incertaine." },
-  { question: "Combien de taupes correspondent à mes taupinières ?", answer: "On ne peut pas déduire le nombre d'animaux du seul nombre de monticules. L'activité des galeries et l'évolution des traces sont examinées sur le terrain." },
-  { question: "Faut-il aplatir toutes les taupinières avant votre venue ?", answer: "Gardez si possible des repères sur les zones récemment actives et suivez les instructions données avant la visite. Modifier toutes les galeries peut compliquer le repérage." },
-  { question: "Quel est le tarif du piégeage à Chalindrey ?", answer: "Le prix dépend du terrain, de l'activité, des accès et du suivi retenu. Le diagnostic et le devis gratuits précisent le périmètre et les prestations avant votre accord." },
-];
-
-const TaupesChalindrey = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Chalindrey (52600)", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Chalindrey", "containedInPlace": { "@type": "AdministrativeArea", "name": "la Communauté de communes des Savoir-Faire" }, "address": { "@type": "PostalAddress", "postalCode": "52600", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Chalindrey", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Chalindrey"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Chalindrey (52600)"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE TERRAIN À CHALINDREY ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre réapparaissent après la tonte ou traversent une pelouse à Chalindrey ? GF Nuisibles propose un service de taupier à Chalindrey (52600), au sein de la Communauté de communes des Savoir-Faire. L'intervention commence par le repérage des galeries actives et l'examen des zones utilisées du terrain. Une succession de taupinières ne permet pas de compter les animaux. La surface, l'activité observée et les contraintes du jardin orientent le piégeage et le suivi, plutôt qu'un traitement uniforme de toute la parcelle."}
-        expertise={"La taupe est insectivore ; elle ne mange pas directement les racines comme peut le faire un rongeur. Ses galeries et monticules peuvent néanmoins gêner la tonte et l'usage d'une pelouse. Une identification est utile lorsque des dégâts concernent aussi les végétaux. Nous examinons les galeries, les zones de passage et l'évolution des traces. Signalez les enfants, les animaux, les installations enterrées et les secteurs à préserver pour préparer un emplacement adapté des dispositifs."}
-        method={"Le diagnostic recherche les galeries fréquentées et distingue les monticules anciens des zones récemment actives. Des pièges professionnels sont placés selon la configuration constatée. Les contrôles et les ajustements sont organisés dans le cadre de la prestation retenue. Le devis précise le périmètre et le suivi ; le nombre de monticules ne fixe pas à lui seul un prix ou un nombre de passages. Les consignes visent à éviter toute manipulation des dispositifs par les occupants."}
-        localContext={{ title: "Quartier de la gare, rotonde SNCF et centre-ville", content: <>
-            <p>{"Chalindrey est un nœud ferroviaire connu pour la gare de Culmont-Chalindrey et son important dépôt. Pour une adresse proche de la gare, des voies ou de la rotonde SNCF, précisez s'il s'agit d'un logement, d'un local professionnel ou d'une dépendance : ces secteurs mêlent souvent habitations, entrepôts et bâtiments techniques aux accès variés."}</p>
-            <p>{"Autour de la mairie, rue de Langres, et dans le centre-bourg, les maisons mitoyennes et les cours intérieures justifient de décrire les accès aux caves, aux greniers et aux espaces partagés avec un voisin."}</p>
-            <p>{"Le bourg s'étend sur le plateau de Langres, dans un environnement plutôt rural autour du noyau urbain lié au rail. Un terrain en lisière du bâti ou proche d'une dépendance agricole peut nécessiter une inspection élargie, sans présumer d'un problème pour l'ensemble du secteur."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun lieu n'est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://ville-chalindrey.fr/" target="_blank" rel="noopener noreferrer">notice de la mairie de Chalindrey</a> et sur la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://fr.wikipedia.org/wiki/Chalindrey" target="_blank" rel="noopener noreferrer">page Wikipédia de Chalindrey</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Chalindrey (52600)", intro: "Chalindrey fait partie de la Communauté de communes des Savoir-Faire. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre-bourg et mairie", "Quartier de la gare de Culmont-Chalindrey", "Secteur de la rotonde SNCF", "Abords de l'avenue Gambetta", "Écarts et hameaux proches du plateau de Langres"] }}
-        extraSections={[
-          { title: "Repérer l'activité sans détruire tous les indices", content: <>
-            <p>{"Avant la visite, notez les zones où des monticules de terre fraîche apparaissent et leur évolution. Une photographie d'ensemble du jardin aide à situer l'activité. Évitez de retourner tout le sol ou de modifier les galeries avant le diagnostic : les indices de circulation deviennent moins lisibles."}</p>
-            <p>{"Ne versez ni carburant ni produit ménager dans les galeries et n'utilisez pas de fumigation improvisée. Si des racines sont consommées ou si les dégâts diffèrent de simples taupinières, signalez-le pour ne pas confondre taupes et rongeurs."}</p>
-          </> },
-          { title: "Organisation du piégeage et suivi du jardin à Chalindrey", content: <>
-            <p>{"Indiquez les zones fréquentées par les enfants et les animaux, les passages de tonte et les équipements enterrés connus. Les dispositifs doivent rester hors de manipulation. Respectez les indications sur les espaces à éviter et ne déplacez pas les pièges pour faciliter une tonte."}</p>
-            <p>{"La réapparition de monticules dans une autre partie du terrain doit être signalée pour orienter le contrôle. Le suivi est adapté à l'activité et aux accès : une capture ne constitue pas une garantie d'absence définitive sur une parcelle ouverte. Les prestations sont précisées dans le devis."}</p>
-          </> },
-          { title: "Votre service à Chalindrey et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Chalindrey, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chateauvillain">Taupier à Châteauvillain</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-bourbonne-les-bains">Taupier à Bourbonne-les-Bains</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Chalindrey", items: [
-          { label: "Taupier à Châteauvillain", to: "/taupes-chateauvillain" },
-          { label: "Taupier à Bourbonne-les-Bains", to: "/taupes-bourbonne-les-bains" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Chalindrey", to: "/deratisation-chalindrey" },
-          { label: "Guêpes et frelons à Chalindrey", to: "/guepes-frelons-chalindrey" },
-          { label: "Dépigeonnisation à Chalindrey", to: "/depigeonnisation-chalindrey" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Chalindrey : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Chalindrey",
+  postalCode: "52600",
+  region: "Haute-Marne",
+  slug: "/taupes-chalindrey",
+  title: "Taupier à Chalindrey (52) : piégeage de taupes",
+  description:
+    "Taupinières à Chalindrey ? Ne perdez plus vos week-ends à les reboucher : un piégeur agréé s'en occupe. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Jardins de la ville et des écarts",
+    text: "Vous rebouchez des taupinières tous les week-ends ? Ça ne sert à rien : la taupe est dessous. Je la piège dans sa galerie, sans produit.",
+    highlight: "Fini les week-ends à ratisser",
+    signsLabel: "Reboucher, aplatir, inonder : pourquoi ça ne marche pas",
+    image: heroImage,
+    imageAlt: "Une rangée de taupinières de terre fraîche sur une pelouse",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["rigny", "muller", "jc"],
+  why: {
+    title: "Pourquoi les taupes s'installent-elles à Chalindrey ?",
+    intro: "Entre les talus du chemin de fer, les jardins de la ville et les prés des écarts, les taupes trouvent à Chalindrey de quoi s'étendre.",
+    items: [
+      { icon: Route, title: "Les talus et les bords de voie", text: "de longues bandes d'herbe où les galeries filent loin." },
+      { icon: Home, title: "Des jardins de maisons", text: "pelouses et potagers derrière les maisons de la ville." },
+      { icon: Sprout, title: "Les prés des écarts", text: "Culmont, Torcenay, Le Pailly : la campagne commence au bout du jardin." },
+      { icon: Worm, title: "Une bonne terre", text: "un sol riche, plein de vers de terre." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Chalindrey ?",
+    intro: "Ratisser ou reboucher efface les traces, mais la taupe reste dans ses galeries. La seule façon d'en finir, c'est de l'attraper.",
+    steps: [
+      { title: "Je laisse parler la terre", text: "Les monticules frais et leur alignement me montrent la galerie active." },
+      { title: "Je pose les pièges", text: "Des pièges mécaniques dans les passages, sans produit, signalés pour la famille." },
+      { title: "Je contrôle jusqu'au bout", text: "Je relève les pièges et je retire tout quand plus aucune terre ne remonte." },
+    ],
+    after: (
+      <>
+        Le détail des saisons et des signes à repérer est sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "De la gare aux écarts, voici où je piège le plus à Chalindrey.",
+    items: [
+      { icon: Train, title: "Le quartier de la gare", text: "jardins de maisons et talus le long des voies." },
+      { icon: Landmark, title: "La mairie et la rue de Langres", text: "jardins clos derrière les maisons du centre." },
+      { icon: Home, title: "L'avenue Gambetta", text: "pavillons, pelouses et potagers." },
+      { icon: Factory, title: "Près de la rotonde", text: "terrains enherbés et talus." },
+      { icon: Fence, title: "Les écarts", text: "fermes, grands terrains et prés." },
+      { icon: Trees, title: "Culmont, Torcenay, Le Pailly", text: "jardins de village et vergers." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du nombre de galeries actives et des contrôles prévus.",
+      "Je viens voir, puis vous recevez le prix exact et le nombre de passages, avant le premier piège.",
+    ],
+    aside: { icon: FileText, title: "Devis gratuit", text: "Le prix est fixé avant. Le déplacement est annoncé dès votre appel." },
+  },
+  local: [
+    {
+      kind: "compare",
+      target: true,
+      title: "Reboucher, aplatir, inonder : pourquoi ça ne marche pas",
+      intro: "Ce qu'on fait souvent, et ce qui se passe vraiment sous la terre.",
+      heads: ["Ce qu'on fait", "Ce qui se passe"],
+      rows: [
+        { label: "Reboucher chaque matin", left: "Les monticules disparaissent un jour.", right: "La taupe recreuse la nuit suivante, parfois ailleurs." },
+        { label: "Passer le rouleau", left: "La pelouse paraît plate.", right: "Les galeries actives sont rouvertes aussitôt." },
+        { label: "Inonder au tuyau", left: "La taupe s'éloigne un temps.", right: "Elle revient quand le sol sèche, le terrain en plus abîmé." },
+        { label: "Piéger dans la galerie", left: "Un passage de pose, puis des contrôles.", right: "La taupe est attrapée : les monticules s'arrêtent." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Le long des voies et des talus",
+      paragraphs: [
+        "À Chalindrey, les talus du chemin de fer et les bords de route forment de longs couloirs d'herbe. Les taupes y circulent et entrent dans les jardins qui les bordent.",
+        "Si votre terrain touche un talus, c'est souvent de ce côté que les taupinières apparaissent en premier. Je pose les pièges près de cette limite, sur votre terrain uniquement.",
+      ],
+      aside: { icon: Route, title: "Le talus ne vous appartient pas ?", text: "Je ne piège que chez vous. Pour le domaine public, voyez avec la mairie." },
+    },
+    {
+      kind: "dos",
+      title: "Avant ma visite",
+      intro: "Quelques gestes simples pour aller plus vite.",
+      yes: [
+        { text: "Arrêtez de reboucher quelques jours avant mon passage." },
+        { text: "Notez d'où arrivent les monticules : talus, pré, voisin." },
+        { text: "Signalez les tuyaux et câbles enterrés." },
+        { text: "Prévenez-moi si un chien circule dans le jardin." },
+      ],
+      no: [
+        { text: "Ratisser toute la pelouse la veille." },
+        { text: "Verser des produits dans les trous." },
+        { text: "Poser vos propres pièges en même temps." },
+        { text: "Toucher aux pièges entre deux contrôles." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Chalindrey ?",
+    text: "Dites-moi la surface du jardin et d'où viennent les monticules : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Chalindrey ?", answer: "Le devis est gratuit. Le prix dépend de la surface, des galeries et des contrôles, et vous le connaissez avant de vous engager." },
+    { question: "Faut-il reboucher les taupinières ?", answer: "Pas avant ma visite : les monticules frais m'indiquent où poser les pièges. Une fois la taupe attrapée, vous pourrez tout aplanir." },
+    { question: "Les taupes viennent-elles des talus ?", answer: "Souvent, oui : les talus enherbés servent de couloirs. C'est pour ça qu'il faut surveiller ce côté du jardin." },
+    { question: "Combien de passages faut-il ?", answer: "Une pose, puis des contrôles réguliers jusqu'à l'arrêt des monticules. Le nombre prévu est écrit dans le devis." },
+    { question: "Intervenez-vous autour de Chalindrey ?", answer: "Oui : Culmont, Torcenay, Le Pailly, Noidant-Chatenoy, Violot, Les Loges, Chaudenay, Saint-Vallier-sur-Marne, Heuilley-le-Grand et tout le secteur. Mon numéro : 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Entre Langres et la Haute-Saône, je piège dans tout le secteur.",
+    links: [
+      { label: "Taupier Langres", to: "/taupes-langres" },
+      { label: "Taupier Bourbonne-les-Bains", to: "/taupes-bourbonne-les-bains" },
+      { label: "Taupier Nogent", to: "/taupes-nogent" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+    ],
+    also: "Aussi à Chalindrey :",
+    note: (
+      <>
+        Des bulbes et des racines mangés ? C'est un campagnol : voyez la{" "}<Link to="/deratisation-chalindrey" className={textLink}>dératisation à Chalindrey</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesChalindrey = () => <RodentTownPage town={town} />;
 
 export default TaupesChalindrey;

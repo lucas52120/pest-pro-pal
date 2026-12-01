@@ -1,106 +1,139 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { CalendarDays, Castle, Droplets, FileText, Home, Hotel, Sprout, Trees, Waves } from "lucide-react";
+import heroImage from "@/assets/taupinieres.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Bourbonne-les-Bains (52) : piégeage de taupes";
-const DESCRIPTION = "Les taupes ont pris votre jardin à Bourbonne-les-Bains ? Un piégeur agréé s'en occupe, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-bourbonne-les-bains";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous comme taupier à Bourbonne-les-Bains ?", answer: "Oui, décrivez la surface, les zones actives et les accès à votre terrain. Le diagnostic prépare le piégeage et le suivi adaptés à votre situation." },
-  { question: "Les taupes mangent-elles les racines ?", answer: "Les taupes sont insectivores. Des racines consommées peuvent orienter vers un autre animal. Le diagnostic distingue les traces et évite de choisir une méthode sur une identification incertaine." },
-  { question: "Combien de taupes correspondent à mes taupinières ?", answer: "On ne peut pas déduire le nombre d'animaux du seul nombre de monticules. L'activité des galeries et l'évolution des traces sont examinées sur le terrain." },
-  { question: "Faut-il aplatir toutes les taupinières avant votre venue ?", answer: "Gardez si possible des repères sur les zones récemment actives et suivez les instructions données avant la visite. Modifier toutes les galeries peut compliquer le repérage." },
-  { question: "Quel est le tarif du piégeage à Bourbonne-les-Bains ?", answer: "Le prix dépend du terrain, de l'activité, des accès et du suivi retenu. Le diagnostic et le devis gratuits précisent le périmètre et les prestations avant votre accord." },
-];
-
-const TaupesBourbonne = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Bourbonne-les-Bains (52400)", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Bourbonne-les-Bains", "containedInPlace": { "@type": "AdministrativeArea", "name": "la Communauté de communes des Savoir-Faire" }, "address": { "@type": "PostalAddress", "postalCode": "52400", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Bourbonne-les-Bains", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Bourbonne-les-Bains"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Bourbonne-les-Bains (52400)"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE TERRAIN À BOURBONNE-LES-BAINS ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre réapparaissent après la tonte ou traversent une pelouse à Bourbonne-les-Bains ? GF Nuisibles propose un service de taupier à Bourbonne-les-Bains (52400), au sein de la Communauté de communes des Savoir-Faire. L'intervention commence par le repérage des galeries actives et l'examen des zones utilisées du terrain. Une succession de taupinières ne permet pas de compter les animaux. La surface, l'activité observée et les contraintes du jardin orientent le piégeage et le suivi, plutôt qu'un traitement uniforme de toute la parcelle."}
-        expertise={"La taupe est insectivore ; elle ne mange pas directement les racines comme peut le faire un rongeur. Ses galeries et monticules peuvent néanmoins gêner la tonte et l'usage d'une pelouse. Une identification est utile lorsque des dégâts concernent aussi les végétaux. Nous examinons les galeries, les zones de passage et l'évolution des traces. Signalez les enfants, les animaux, les installations enterrées et les secteurs à préserver pour préparer un emplacement adapté des dispositifs."}
-        method={"Le diagnostic recherche les galeries fréquentées et distingue les monticules anciens des zones récemment actives. Des pièges professionnels sont placés selon la configuration constatée. Les contrôles et les ajustements sont organisés dans le cadre de la prestation retenue. Le devis précise le périmètre et le suivi ; le nombre de monticules ne fixe pas à lui seul un prix ou un nombre de passages. Les consignes visent à éviter toute manipulation des dispositifs par les occupants."}
-        localContext={{ title: "Centre thermal, Porte-Galon et abords de l'Apance", content: <>
-            <p>{"Autour des Thermes de Bourbonne-les-Bains et du centre-ville, précisez si la demande concerne un hôtel, une résidence de curistes, un commerce ou un logement. L'activité saisonnière liée au thermalisme implique souvent des locaux occupés de façon temporaire, ce qui doit être signalé pour organiser l'accès."}</p>
-            <p>{"La Porte-Galon, vestige des anciens remparts, et le secteur du casino situent le centre historique. Pour une adresse proche de ces repères, décrivez les caves, les dépendances et les éventuels passages communs avec un bâtiment voisin."}</p>
-            <p>{"L'Apance traverse la commune et le ruisseau de Borne arrose aussi le centre. Pour un bien situé près de ces cours d'eau, le diagnostic porte sur vos accès, vos canalisations et les indices observés dans le bâtiment : la présence de l'eau à proximité ne permet pas à elle seule de conclure à une infestation."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun lieu n'est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://bourbonne.com/geographie/" target="_blank" rel="noopener noreferrer">site officiel de la ville thermale de Bourbonne-les-Bains</a> et sur la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://bourbonne.com/les-thermes/" target="_blank" rel="noopener noreferrer">page dédiée aux thermes de Bourbonne-les-Bains</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Bourbonne-les-Bains (52400)", intro: "Bourbonne-les-Bains fait partie de la Communauté de communes des Savoir-Faire. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre-ville et secteur des Thermes", "Abords de la Porte-Galon", "Secteur du casino et du pôle culturel", "Abords de l'Apance", "Abords du ruisseau de Borne", "Hameaux et écarts de la commune"] }}
-        extraSections={[
-          { title: "Repérer l'activité sans détruire tous les indices", content: <>
-            <p>{"Avant la visite, notez les zones où des monticules de terre fraîche apparaissent et leur évolution. Une photographie d'ensemble du jardin aide à situer l'activité. Évitez de retourner tout le sol ou de modifier les galeries avant le diagnostic : les indices de circulation deviennent moins lisibles."}</p>
-            <p>{"Ne versez ni carburant ni produit ménager dans les galeries et n'utilisez pas de fumigation improvisée. Si des racines sont consommées ou si les dégâts diffèrent de simples taupinières, signalez-le pour ne pas confondre taupes et rongeurs."}</p>
-          </> },
-          { title: "Organisation du piégeage et suivi du jardin à Bourbonne-les-Bains", content: <>
-            <p>{"Indiquez les zones fréquentées par les enfants et les animaux, les passages de tonte et les équipements enterrés connus. Les dispositifs doivent rester hors de manipulation. Respectez les indications sur les espaces à éviter et ne déplacez pas les pièges pour faciliter une tonte."}</p>
-            <p>{"La réapparition de monticules dans une autre partie du terrain doit être signalée pour orienter le contrôle. Le suivi est adapté à l'activité et aux accès : une capture ne constitue pas une garantie d'absence définitive sur une parcelle ouverte. Les prestations sont précisées dans le devis."}</p>
-          </> },
-          { title: "Votre service à Bourbonne-les-Bains et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Bourbonne-les-Bains, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chalindrey">Taupier à Chalindrey</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chateauvillain">Taupier à Châteauvillain</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Bourbonne-les-Bains", items: [
-          { label: "Taupier à Chalindrey", to: "/taupes-chalindrey" },
-          { label: "Taupier à Châteauvillain", to: "/taupes-chateauvillain" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Bourbonne-les-Bains", to: "/deratisation-bourbonne-les-bains" },
-          { label: "Guêpes et frelons à Bourbonne-les-Bains", to: "/guepes-frelons-bourbonne-les-bains" },
-          { label: "Dépigeonnisation à Bourbonne-les-Bains", to: "/depigeonnisation-bourbonne-les-bains" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Bourbonne-les-Bains : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Bourbonne-les-Bains",
+  postalCode: "52400",
+  region: "Haute-Marne",
+  slug: "/taupes-bourbonne-les-bains",
+  title: "Taupier à Bourbonne-les-Bains (52) : piégeage de taupes",
+  description:
+    "Les taupes ont pris votre jardin à Bourbonne-les-Bains ? Un piégeur agréé s'en occupe, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Maisons, meublés et hôtels",
+    text: "Le jardin du meublé est plein de taupinières juste avant l'arrivée des curistes ? Je piège la taupe, discrètement et sans produit.",
+    highlight: "Discret, organisé selon vos locations",
+    signsLabel: "Meublés et hôtels : une pelouse nette pour vos curistes",
+    image: heroImage,
+    imageAlt: "Taupinière de terre noire au milieu d'une pelouse couverte de feuilles",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["coustillet", "jc", "muller"],
+  why: {
+    title: "Pourquoi des taupes dans les jardins de Bourbonne ?",
+    intro: "Entre l'Apance, les prés du Bassigny et les jardins peu fréquentés hors saison, la taupe a la vie facile à Bourbonne.",
+    items: [
+      { icon: Droplets, title: "L'Apance et le ruisseau de Borne", text: "des terres humides où les vers abondent." },
+      { icon: Home, title: "Des jardins vides l'hiver", text: "meublés et résidences secondaires : personne ne voit la taupe arriver." },
+      { icon: Sprout, title: "Des pelouses entretenues", text: "un gazon arrosé pour accueillir les clients, c'est un garde-manger." },
+      { icon: Trees, title: "Les prés autour", text: "vers Serqueux et les Coiffy, les taupes arrivent des champs." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Bourbonne-les-Bains ?",
+    intro: "Pour un hébergement, il faut faire vite et sans gêner les clients. Le piégeage mécanique est discret : rien ne se voit, rien ne sent.",
+    steps: [
+      { title: "Je repère les galeries", text: "Quand le jardin est libre, je cherche les passages actifs et la terre fraîche." },
+      { title: "Je pose les pièges discrètement", text: "Dans la galerie, signalés, à l'écart des terrasses et des allées des clients." },
+      { title: "Je contrôle et je reprends tout", text: "Je relève les pièges, puis je retire le matériel avant les arrivées suivantes." },
+    ],
+    after: (
+      <>
+        Pour comprendre le rythme des taupes au fil des saisons, voyez la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Côté thermes ou côté campagne, voici où je piège le plus à Bourbonne.",
+    items: [
+      { icon: Waves, title: "Autour des Thermes", text: "jardins de meublés et de résidences." },
+      { icon: Hotel, title: "Les rues des hôtels", text: "pelouses et parcs d'établissements." },
+      { icon: Castle, title: "La Porte-Galon et le vieux centre", text: "jardins clos derrière les maisons anciennes." },
+      { icon: Droplets, title: "L'Apance et le ruisseau de Borne", text: "jardins humides et prés en bord d'eau." },
+      { icon: Home, title: "Villars-Saint-Marcellin et Genrupt", text: "maisons de village et grands jardins." },
+      { icon: Trees, title: "Vers Serqueux et les Coiffy", text: "vergers, prés et pâtures." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du nombre de galeries actives et du nombre de contrôles. Un petit jardin de meublé se traite plus vite qu'un parc d'hôtel.",
+      "Je viens voir quand c'est possible pour vous, puis vous recevez le prix exact et le calendrier des passages.",
+    ],
+    aside: { icon: FileText, title: "Plusieurs logements ?", text: "Dites-le-moi : on regroupe les visites pour limiter les déplacements." },
+  },
+  local: [
+    {
+      kind: "list",
+      target: true,
+      title: "Meublés et hôtels : une pelouse nette pour vos curistes",
+      intro: "Vos clients voient le jardin avant la chambre. Voici comment j'organise le piégeage autour de vos réservations.",
+      items: [
+        { title: "Avant la saison", text: "un passage au printemps, avant les premières cures, évite les mauvaises surprises." },
+        { title: "Entre deux locations", text: "je pose et je contrôle quand le logement est libre." },
+        { title: "Pendant un séjour", text: "les pièges sont à l'écart des terrasses et des allées, et bien signalés." },
+        { title: "En fin de piégeage", text: "tout le matériel est retiré, la terre est remise en place." },
+      ],
+      aside: { icon: CalendarDays, title: "Donnez-moi vos dates", text: "Je cale les passages sur votre calendrier de location." },
+    },
+    {
+      kind: "text",
+      title: "Jardins au bord de l'Apance : une terre que les taupes adorent",
+      paragraphs: [
+        "Près de l'eau, le sol reste souple et plein de vers même en été. Les taupes y restent actives plus longtemps qu'en haut de la ville.",
+        "Dans ces jardins, mieux vaut agir dès les premiers monticules. Un réseau bien installé au bord de l'eau demande plus de pièges et plus de contrôles.",
+      ],
+    },
+    {
+      kind: "dos",
+      title: "Avant mon passage : les bons gestes",
+      intro: "Que vous soyez sur place ou non, voici ce qui m'aide.",
+      yes: [
+        { text: "Laissez les monticules frais : ils me guident vers les galeries actives." },
+        { text: "Indiquez-moi les arrosages enterrés et les câbles d'éclairage du jardin." },
+        { text: "Prévenez vos clients que des zones sont signalées." },
+        { text: "Donnez-moi un accès au jardin si vous n'êtes pas là." },
+      ],
+      no: [
+        { text: "Faire ratisser tout le jardin par l'entretien juste avant ma visite." },
+        { text: "Verser de l'essence ou des produits dans les trous." },
+        { text: "Laisser les clients déplacer les repères ou les pièges." },
+        { text: "Attendre la fin de saison si les taupinières s'étendent." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Bourbonne ?",
+    text: "Dites-moi le logement concerné et quand le jardin est libre : on s'organise.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Quel est le prix d'un taupier à Bourbonne-les-Bains ?", answer: "C'est sur devis gratuit, selon la surface, les galeries et le nombre de contrôles. Vous connaissez le prix avant le premier piège." },
+    { question: "Peut-on piéger pendant qu'un curiste occupe le logement ?", answer: "Oui, si les zones piégées restent à l'écart des passages. Je les signale et je préviens le loueur." },
+    { question: "Faut-il être présent pendant le piégeage ?", answer: "Non, si j'ai accès au jardin. Je vous dis après chaque contrôle où en est le piégeage." },
+    { question: "Les taupes reviennent-elles chaque année ?", answer: "Elles peuvent revenir depuis les prés voisins. Un passage au printemps, avant la saison, limite les mauvaises surprises." },
+    { question: "Intervenez-vous autour de Bourbonne-les-Bains ?", answer: "Oui : Serqueux, Coiffy-le-Haut, Coiffy-le-Bas, Montcharvot, Laneuvelle, Fresnes-sur-Apance, Damrémont, Melay, Voisey et les autres villages. Téléphone : 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Je couvre Bourbonne et tout l'est de la Haute-Marne.",
+    links: [
+      { label: "Taupier Langres", to: "/taupes-langres" },
+      { label: "Taupier Chalindrey", to: "/taupes-chalindrey" },
+      { label: "Taupier Nogent", to: "/taupes-nogent" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+    ],
+    also: "Aussi à Bourbonne-les-Bains :",
+    note: (
+      <>
+        Des souris dans le meublé plutôt que des taupes au jardin ? Voyez la{" "}<Link to="/deratisation-bourbonne-les-bains" className={textLink}>dératisation à Bourbonne-les-Bains</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesBourbonne = () => <RodentTownPage town={town} />;
 
 export default TaupesBourbonne;

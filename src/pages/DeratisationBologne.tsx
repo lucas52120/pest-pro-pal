@@ -9,7 +9,7 @@ const town: RodentTown = {
   postalCode: "52310",
   region: "Haute-Marne",
   slug: "/deratisation-bologne",
-  title: "Dératisation Bologne 52 - Intervention 24h, Devis Gratuit",
+  title: "Entreprise de dératisation à Bologne (52) | Devis gratuit",
   description:
     "Rats ou souris à Bologne (52310), dans la maison, le jardin ou une dépendance ? Recherche des accès et traitement adapté. Devis gratuit : 07 65 25 67 92.",
   hero: {

@@ -102,7 +102,7 @@ const ZoneIntervention = () => {
     <>
       <SEO
         title="Zone d'intervention : Haute-Marne et alentours | GF Nuisibles"
-        description="GF Nuisibles intervient à Chaumont, Langres, Saint-Dizier, Joinville et partout en Haute-Marne, ainsi que vers Bar-sur-Aube, Troyes et Neufchâteau. Urgence 7j/7."
+        description="GF Nuisibles intervient à Chaumont, Langres, Saint-Dizier, Joinville et partout en Haute-Marne, ainsi que vers Bar-sur-Aube, Troyes et Neufchâteau. 7j/7."
         path="/zone-intervention"
       />
       <Helmet>

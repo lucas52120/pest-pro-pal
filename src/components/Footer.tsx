@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
 
 import { CITIES } from "@/data/cities";
+import { openConsentBanner } from "@/lib/googleAds";
 
 /* Single source of truth: src/data/cities.ts mirrors the manual routes
    declared in App.tsx so no dead links exist. */
@@ -58,13 +59,23 @@ const Footer = () => {
                 <Mail className="h-4 w-4 text-accent" />
                 <a href="mailto:contact@gf-nuisibles.fr" className="hover:text-accent">contact@gf-nuisibles.fr</a>
               </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-accent" />
-                Haute-Marne (52)
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <address className="not-italic">
+                  GF Nuisibles
+                  <br />
+                  27 Rue Principale à Montsaon
+                  <br />
+                  52000 Semoutiers-Montsaon
+                </address>
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-accent" />
                 7j/7, de 7h à 23h, week-ends compris
+              </li>
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-accent" />
+                Certibiocide n° N0857 93
               </li>
             </ul>
           </div>
@@ -105,6 +116,10 @@ const Footer = () => {
           <Link to="/zone-intervention" className="hover:text-accent transition-colors">Zone d'intervention</Link>
           <span>•</span>
           <Link to="/plan-du-site" className="hover:text-accent transition-colors">Plan du site</Link>
+          <span className="mx-2 text-primary-foreground/30">|</span>
+          <button type="button" onClick={openConsentBanner} className="hover:text-accent transition-colors">
+            Gérer les cookies
+          </button>
         </div>
         © {new Date().getFullYear()} GF Nuisibles — Tous droits réservés
       </div>

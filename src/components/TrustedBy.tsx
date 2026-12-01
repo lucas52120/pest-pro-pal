@@ -29,7 +29,7 @@ const TrustedBy = () => {
     <section className="bg-background py-16 md:py-20">
       <div className="container-narrow mb-10 px-4 text-center">
         <h2 className="font-heading text-2xl font-semibold text-primary md:text-3xl">
-          Ils nous ont fait confiance
+          Ils m'ont fait confiance
         </h2>
         <div className="mx-auto mt-3 h-0.5 w-16 bg-accent" />
       </div>
@@ -47,11 +47,13 @@ const TrustedBy = () => {
           {loop.map((logo, i) => (
             <div
               key={`${logo.name}-${i}`}
+              aria-hidden={i >= logos.length ? true : undefined}
               className="flex h-16 w-32 shrink-0 items-center justify-center px-2 md:h-20 md:w-40"
             >
+              {/* The second half only repeats the first for the scrolling loop. */}
               <img
                 src={logo.src}
-                alt={logo.name}
+                alt={i >= logos.length ? "" : logo.name}
                 loading="lazy"
                 className="max-h-full max-w-full object-contain opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
               />

@@ -1,107 +1,139 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Church, Fence, FileText, Home, Route, Sprout, Tractor, Trees, Worm } from "lucide-react";
+import heroImage from "@/assets/taupinieres-ligne.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Semoutiers-Montsaon (52) : piégeage de taupes";
-const DESCRIPTION = "Des taupes à Semoutiers-Montsaon ? Votre taupier est sur place : piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-semoutiers-montsaon";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "GF Nuisibles est-il vraiment basé à Semoutiers-Montsaon ?", answer: "Oui, notre siège est situé à Montsaon, l'un des deux villages de la commune. Précisez l'adresse et la surface du terrain concerné pour préparer l'intervention." },
-  { question: "Utilisez-vous des produits chimiques contre les taupes ?", answer: "Non, nous privilégions le piégeage mécanique, une méthode traditionnelle sans produit toxique, adaptée aux jardins, aux espaces communaux et aux terrains agricoles de ce secteur rural." },
-  { question: "Pouvez-vous intervenir sur un grand terrain agricole ou une prairie ?", answer: "Oui, décrivez la surface, les galeries visibles et l'usage du terrain. Le nombre de pièges posés et le temps d'intervention sont adaptés à l'étendue du terrain concerné." },
-  { question: "Combien de temps faut-il pour éliminer les taupes d'un jardin ?", answer: "Le délai dépend du nombre de galeries actives et de la taille du terrain. Un contrôle régulier des pièges posés permet d'ajuster l'intervention jusqu'à l'arrêt de l'activité observée." },
-  { question: "Quel est le prix d'un piégeage de taupes à Semoutiers-Montsaon ?", answer: "Le prix dépend de la surface du terrain et du nombre de galeries à traiter. Un devis gratuit est établi après évaluation du terrain, avant toute intervention." },
-];
-
-const TaupesSemoutiersMontsaon = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Semoutiers-Montsaon (52000) : piégeage de taupes", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Semoutiers-Montsaon", "containedInPlace": { "@type": "AdministrativeArea", "name": "Haute-Marne" }, "address": { "@type": "PostalAddress", "postalCode": "52000", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Semoutiers-Montsaon", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Semoutiers-Montsaon"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Semoutiers-Montsaon (52000) : piégeage de taupes"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"TAUPINIÈRES DANS VOTRE JARDIN À SEMOUTIERS-MONTSAON ?"}
-        serviceCallSubtitle="GF NUISIBLES — VOTRE VOISIN À MONTSAON"
-        intro={"Des monticules de terre qui se multiplient dans un jardin, une pelouse ou une prairie méritent une évaluation avant de poser des pièges au hasard. GF Nuisibles, dont le siège est installé à Montsaon, propose le piégeage de taupes à Semoutiers-Montsaon (52000), commune rurale née en 1972 de la fusion des villages de Semoutiers et de Montsaon, à quelques kilomètres de Chaumont. L'évaluation du terrain identifie les galeries actives avant de poser les pièges mécaniques, qu'il s'agisse d'un jardin de particulier, d'un espace communal ou d'un terrain agricole."}
-        expertise={"Les taupes creusent des galeries pour chercher leur nourriture, principalement des vers de terre, et leur activité est particulièrement visible dans les terrains humides et meubles de ce secteur traversé par la Suize. Seul un repérage des galeries principales, actives ou non, permet de positionner efficacement les pièges. Aucun produit chimique n'est utilisé : le piégeage mécanique reste la méthode la plus fiable et la plus respectueuse de l'environnement pour un jardin, un terrain agricole ou un espace communal."}
-        method={"L'intervention commence par un sondage du terrain pour repérer les galeries principales et distinguer les circulations actives des anciennes galeries abandonnées. Des pièges mécaniques professionnels sont ensuite positionnés avec précision dans ces galeries. Un contrôle régulier permet de vérifier les captures et de repositionner les pièges si nécessaire. Des conseils sont donnés pour limiter une nouvelle installation, notamment sur les terrains en bordure de prairie ou de culture."}
-        localContext={{ title: "Un territoire rural propice à l'activité des taupes" , content: <>
-            <p>{"Semoutiers-Montsaon est une commune rurale de l'agglomération de Chaumont, née de la fusion administrative de deux villages en 1972. La Suize traverse ce territoire, et les sols humides qui bordent son cours favorisent souvent l'activité des vers de terre, donc des taupes. Selon que votre terrain se trouve à Semoutiers ou à Montsaon, l'étendue et la configuration des galeries peuvent varier : précisez votre village et la surface concernée."}</p>
-            <p>{"Montsaon, où se trouve notre siège rue Principale, et Semoutiers, où se situe la mairie historique rue de Neuilly, sont entourés de prairies, de jardins et de terrains agricoles où les taupinières sont une nuisance fréquente, notamment après une période pluvieuse."}</p>
-            <p>{"Chaumont, préfecture de la Haute-Marne, se trouve à quelques kilomètres. La proximité d'une prairie ou d'un champ ne garantit pas la présence de taupes sur votre parcelle : seul un sondage du terrain permet de confirmer l'activité des galeries."}</p>
-            <p>Les repères ci-dessus situent votre demande ; aucun lieu n'est présenté comme infesté ou client. Retrouvez des informations sur la commune sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.semoutiers.fr/" target="_blank" rel="noopener noreferrer">site officiel de la mairie de Semoutiers-Montsaon</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Semoutiers-Montsaon (52000)", intro: "Semoutiers-Montsaon réunit les villages de Semoutiers et de Montsaon. Les repères suivants aident à situer votre adresse, sans constituer une liste de lieux infestés. Précisez votre village et la surface de votre terrain lors de votre demande.", items: ["Village de Montsaon", "Village de Semoutiers", "Jardins et pelouses de particuliers", "Espaces communaux", "Prairies et terrains agricoles", "Abords de la Suize"] }}
-        extraSections={[
-          { title: "Taupes : les informations utiles avant la visite", content: <>
-            <p>{"Notez la surface approximative concernée, le nombre de monticules visibles et leur répartition dans le jardin ou le terrain. Évitez d'arroser ou de tasser les taupinières avant la visite afin de laisser les galeries actives identifiables."}</p>
-            <p>{"Le piégeage mécanique demande un peu de patience : une absence de nouvelle taupinière pendant quelques jours ne signifie pas toujours que toutes les galeries sont vidées. Un contrôle régulier des pièges reste nécessaire."}</p>
-          </> },
-          { title: "Prévention dans un jardin, une prairie ou un terrain agricole", content: <>
-            <p>{"Un sol bien drainé limite la présence de vers de terre et rend le terrain moins attractif pour les taupes. Sur un grand terrain agricole, une surveillance régulière des bordures de prairie permet de repérer rapidement une nouvelle activité avant qu'elle ne s'étende."}</p>
-            <p>{"Pour un espace communal ou une grande parcelle, précisez la surface et l'usage du terrain. Le devis indique le nombre de pièges posés et le suivi, sans déduire un prix du seul village."}</p>
-          </> },
-          { title: "Votre service à Semoutiers-Montsaon et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Semoutiers-Montsaon, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un devis gratuit</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chaumont">Taupier à Chaumont</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-bologne">Taupier à Bologne</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chateauvillain">Taupier à Châteauvillain</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Semoutiers-Montsaon", items: [
-          { label: "Taupier à Chaumont", to: "/taupes-chaumont" },
-          { label: "Taupier à Bologne", to: "/taupes-bologne" },
-          { label: "Taupier à Châteauvillain", to: "/taupes-chateauvillain" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Semoutiers-Montsaon", to: "/deratisation-semoutiers-montsaon" },
-          { label: "Guêpes et frelons à Semoutiers-Montsaon", to: "/guepes-frelons-semoutiers-montsaon" },
-          { label: "Dépigeonnage en Haute-Marne", to: "/depigeonnage" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupes à Semoutiers-Montsaon : contactez GF Nuisibles au 07 65 25 67 92 pour un piégeage mécanique écologique et un devis gratuit."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Semoutiers-Montsaon",
+  postalCode: "52000",
+  region: "Haute-Marne",
+  slug: "/taupes-semoutiers-montsaon",
+  title: "Taupier à Semoutiers-Montsaon (52) : piégeage de taupes",
+  description:
+    "Des taupes à Semoutiers-Montsaon ? Votre taupier est sur place : piégeur agréé, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Votre taupier du village",
+    text: "Je suis installé à Montsaon : vos taupinières, je les connais. Je piège la taupe dans sa galerie, sans produit, et je repasse facilement contrôler.",
+    highlight: "Installé au village, contrôles faciles",
+    signsLabel: "Votre voisin taupier : ce que ça change",
+    image: heroImage,
+    imageAlt: "Une rangée de taupinières de terre fraîche sur une pelouse",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["soucelier", "coustillet", "bromann"],
+  why: {
+    title: "Pourquoi les taupes aiment Semoutiers-Montsaon ?",
+    intro: "Entre les deux villages, les jardins touchent des prés, des vergers et des champs. Les taupes y vivent à l'aise.",
+    items: [
+      { icon: Sprout, title: "Des prés partout", text: "les champs et pâtures entourent les deux villages." },
+      { icon: Trees, title: "Des vergers", text: "de grands terrains plantés où les galeries s'étendent." },
+      { icon: Home, title: "Des jardins de village", text: "grands, peu clôturés, ouverts sur la campagne." },
+      { icon: Worm, title: "Une terre vivante", text: "un sol riche en vers, garde-manger idéal." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Semoutiers-Montsaon ?",
+    intro: "Être sur place change une chose : je peux contrôler souvent, sans long déplacement. Les pièges restent moins longtemps dans votre jardin.",
+    steps: [
+      { title: "Je viens voir rapidement", text: "Le diagnostic se cale facilement : je suis à quelques minutes." },
+      { title: "Je pose dans les galeries actives", text: "Des pièges mécaniques, sans produit, signalés pour la famille." },
+      { title: "Je contrôle souvent", text: "Des passages rapprochés, puis je retire tout dès que la terre ne bouge plus." },
+    ],
+    after: (
+      <>
+        Les signes à repérer et les erreurs à éviter sont sur la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Montsaon, Semoutiers et leurs abords : voici où je piège le plus.",
+    items: [
+      { icon: Home, title: "Montsaon", text: "maisons de pierre, granges et jardins le long de la rue Principale." },
+      { icon: Church, title: "Semoutiers", text: "jardins de village et vergers autour du bourg." },
+      { icon: Tractor, title: "Les exploitations", text: "prés, abords de bâtiments et chemins." },
+      { icon: Route, title: "Vers Chaumont et Châteauvillain", text: "maisons isolées et terrains en bord de route." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du nombre de galeries actives et des contrôles prévus.",
+      "Je viens voir, puis vous avez le prix exact par écrit avant le premier piège.",
+    ],
+    aside: { icon: FileText, title: "Sur place", text: "Pas de long trajet à vous facturer : vous le voyez sur le devis." },
+  },
+  local: [
+    {
+      kind: "list",
+      target: true,
+      title: "Votre voisin taupier : ce que ça change",
+      intro: "Je ne vous promets pas l'impossible, mais être installé ici a de vrais avantages.",
+      items: [
+        { title: "Un diagnostic facile à caler", text: "je peux passer voir le terrain sans organiser une grande tournée." },
+        { title: "Des contrôles rapprochés", text: "les pièges ne restent pas plus longtemps que nécessaire." },
+        { title: "Je connais le terrain", text: "les prés et les haies d'où arrivent les taupes du village." },
+        { title: "Un suivi simple", text: "une nouvelle taupinière ? Je repasse vérifier." },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "Grands terrains et vergers du village",
+      intro: "Dans un grand jardin, je commence par ce qui compte le plus pour vous.",
+      items: [
+        { icon: Home, title: "Les abords de la maison", text: "pelouse et terrasse, là où les taupinières gênent le plus." },
+        { icon: Sprout, title: "Le potager", text: "pour protéger les semis et les jeunes plants." },
+        { icon: Trees, title: "Le verger", text: "pour que l'herbe reste fauchable sans terre ni cailloux." },
+        { icon: Fence, title: "La limite avec le pré", text: "pour surveiller l'arrivée de nouvelles taupes." },
+      ],
+    },
+    {
+      kind: "dos",
+      title: "Avant ma visite",
+      intro: "Comme je suis à côté, je peux passer vite. Voici comment m'aider.",
+      yes: [
+        { text: "Laissez les monticules de la nuit." },
+        { text: "Montrez-moi d'où ils semblent venir." },
+        { text: "Signalez les tuyaux et câbles enterrés." },
+        { text: "Tenez les animaux à l'écart le jour de la pose." },
+      ],
+      no: [
+        { text: "Aplatir toute la pelouse avant mon passage." },
+        { text: "Verser des produits dans les trous." },
+        { text: "Poser vos propres pièges en même temps." },
+        { text: "Déplacer les repères des pièges." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes au village ?",
+    text: "Appelez-moi : je suis à quelques minutes, on fixe le passage ensemble.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Semoutiers-Montsaon ?", answer: "C'est sur devis gratuit. Le prix dépend de la surface, des galeries et des contrôles, et vous le connaissez avant de commencer." },
+    { question: "Pouvez-vous venir vite ?", answer: "Je suis installé à Montsaon : le diagnostic se cale facilement. Appelez-moi, je vous dis tout de suite quand je peux passer." },
+    { question: "Combien de temps restent les pièges ?", answer: "Le temps qu'il faut pour attraper la taupe, avec des contrôles rapprochés. Je les retire dès que la terre ne bouge plus." },
+    { question: "Piégez-vous aussi dans les prés ?", answer: "Oui, pour les exploitations et les grands terrains. On commence par les zones les plus touchées." },
+    { question: "Intervenez-vous dans les villages voisins ?", answer: "Oui : Chaumont, Villiers-le-Sec, Richebourg, Châteauvillain, Marmesse et tous les alentours. Appelez le 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Depuis Montsaon, je piège dans toute la Haute-Marne.",
+    links: [
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+      { label: "Taupier Châteauvillain", to: "/taupes-chateauvillain" },
+      { label: "Taupier Bologne", to: "/taupes-bologne" },
+      { label: "Taupier Arc-en-Barrois", to: "/taupes-arc-en-barrois" },
+    ],
+    also: "Aussi à Semoutiers-Montsaon :",
+    note: (
+      <>
+        Des rongeurs dans la grange ? Voyez la{" "}<Link to="/deratisation-semoutiers-montsaon" className={textLink}>dératisation à Semoutiers-Montsaon</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesSemoutiersMontsaon = () => <RodentTownPage town={town} />;
 
 export default TaupesSemoutiersMontsaon;

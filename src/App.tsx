@@ -5,6 +5,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import FloatingCallButton from "@/components/FloatingCallButton";
+import CookieConsent from "@/components/CookieConsent";
 import Index from "./pages/Index.tsx";
 import GuepesFrelons from "./pages/GuepesFrelons.tsx";
 import Taupes from "./pages/Taupes.tsx";
@@ -290,6 +291,7 @@ const App = ({ Router = BrowserRouter, routerProps = {} }: AppProps) => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         <FloatingCallButton />
+        <CookieConsent />
       </Router>
     </TooltipProvider>
   </QueryClientProvider>

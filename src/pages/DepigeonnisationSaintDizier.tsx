@@ -1,107 +1,140 @@
-import { Bird } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-depigeonnage.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Building2, Factory, FileText, Home, SprayCan, Train, Trees, Utensils, Waves } from "lucide-react";
+import heroImage from "@/assets/pigeons-toit.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Entreprise de dépigeonnage à Saint-Dizier (52)";
-const DESCRIPTION = "Les pigeons salissent vos fenêtres et vos toits à Saint-Dizier ? On protège votre bâtiment, sans leur faire de mal. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/depigeonnisation-saint-dizier";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Quelle protection choisir pour un balcon au Vert-Bois ?", answer: "Le choix dépend des ouvertures, des appuis et des fixations possibles. Un filet peut fermer un volume ; les picots et fils tendus ciblent certains points de perchage. Le diagnostic permet de préciser le périmètre adapté." },
-  { question: "Faut-il l’accord du syndic pour une protection anti-pigeons ?", answer: "Selon les travaux et les parties concernées, l’accord du syndic, du propriétaire ou de la copropriété peut être nécessaire. Vérifiez ces conditions avant la pose, notamment pour une fixation sur façade ou une partie commune." },
-  { question: "Peut-on protéger un atelier à Marnaval ?", answer: "Oui, une demande pour un atelier ou un volume professionnel à Marnaval peut faire l’objet d’une étude. Les dimensions, les ouvertures, les accès de travail et les contraintes d’activité orientent le choix de la protection." },
-  { question: "Que faire en présence d’un nid occupé ?", answer: "Ne fermez pas les accès et ne déplacez pas le nid de votre propre initiative. Signalez les œufs ou les oisillons avant le diagnostic ; l’espèce et les obligations applicables doivent être vérifiées avant d’agir." },
-  { question: "Le nettoyage des fientes est-il toujours inclus ?", answer: "Non, il ne faut pas le supposer. Les prestations de nettoyage éventuelles et les surfaces concernées sont précisées dans le devis. Le dispositif, les moyens d’accès et l’état du site déterminent le périmètre proposé." },
-];
-
-const DepigeonnisationSaintDizier = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Dépigeonnisation à Saint-Dizier (52100) : balcons et bâtiments", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Saint-Dizier", "address": { "@type": "PostalAddress", "postalCode": "52100", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Dépigeonnisation", "item": "https://gf-nuisibles.fr/depigeonnage" },
-        { "@type": "ListItem", "position": 3, "name": "Saint-Dizier", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Saint-Dizier"
-        department="Haute-Marne (52)"
-        serviceTitle={"Dépigeonnisation à Saint-Dizier (52100) : balcons et bâtiments"}
-        icon={<Bird className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"PIGEONS SUR VOTRE BÂTIMENT À SAINT-DIZIER ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des fientes sur des appuis de fenêtres, des pigeons dans un volume abrité ou des accès répétés à une toiture ? La dépigeonnisation à Saint-Dizier (52100) vise à protéger les zones sensibles avec une solution adaptée à leur configuration. GF Nuisibles étudie les lieux de perchage et les ouvertures avant de proposer des filets, des picots ou des fils tendus. Un dispositif posé sur un seul rebord ne protège pas nécessairement toute la façade."}
-        expertise={"L’entreprise dessert Saint-Dizier depuis Montsaon pour les logements, copropriétés et locaux professionnels. L’état du support, les moyens d’accès et l’entretien sont examinés avec l’usage du bâtiment. Les dispositifs physiques non létaux sont privilégiés selon la configuration. Si un nid, des œufs ou des oisillons sont présents, l’espèce et les obligations applicables doivent être vérifiées avant toute fermeture d’accès."}
-        method={"Le diagnostic repère les zones utilisées par les oiseaux et les possibilités de fixation. Le devis détaille les surfaces protégées, le dispositif et les prestations éventuelles de nettoyage. Après pose, les points de passage sont contrôlés. Les limites de l’installation et les besoins d’entretien sont expliqués : l’objectif est une protection cohérente, pas une promesse de disparition définitive de tous les pigeons du voisinage."}
-        localContext={{ title: "Balcons du Vert-Bois et volumes professionnels de Marnaval", content: <>
-<p>{"Dans une copropriété du Vert-Bois, de La Noue ou de Gigny, distinguez votre balcon privatif des parties communes. L’accord du propriétaire ou du syndic peut être nécessaire avant une fixation sur façade. Dans le centre, près de l’église Notre-Dame ou du château, vérifiez aussi les éventuelles contraintes d’aspect extérieur ou de secteur protégé auprès du service urbanisme."}</p>
-<p>{"À Marnaval, un atelier ou un bâtiment avec charpente ouverte peut demander la protection d’un volume plutôt que de simples rebords. Les accès logistiques et les possibilités de maintenance sont étudiés au cas par cas. Le patrimoine industriel et les monuments servent uniquement de repères : ils ne sont pas présentés comme des sites infestés ou comme des clients de GF Nuisibles."}</p>
-<p>{"Le château et la Tour Miko sont des repères du patrimoine local, pas des chantiers revendiqués. La protection de votre bâtiment se décide après examen de ses propres accès et supports."}</p>
-<p>Pour situer les repères patrimoniaux, consultez le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.lacduder.com/offres/au-fil-des-rues-de-saint-dizier-saint-dizier-fr-5122370/" target="_blank" rel="noopener noreferrer">parcours de Saint-Dizier présenté par l’office de tourisme du lac du Der</a> et les <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://reveler.saint-dizier.fr/les-lieux/" target="_blank" rel="noopener noreferrer">lieux présentés par la Ville de Saint-Dizier</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs desservis à Saint-Dizier (52100)", intro: "Indiquez votre rue, le type de bien et les accès. Bettancourt-la-Ferrée et Chancenay sont des communes voisines, distinctes de Saint-Dizier ; les quartiers cités ne sont pas présentés comme infestés.", items: ["Centre-ville, église Notre-Dame et château", "Vert-Bois", "La Noue", "Gigny", "Marnaval", "Secteur gare, Marne et canal"] }}
-        extraSections={[
-          { title: "Choisir un filet, des picots ou un fil tendu", content: <>
-<p>{"Le filet peut empêcher l’accès à un volume si ses raccords et les ouvertures sont correctement traités. Les picots visent des points de perchage ciblés ; le fil tendu peut convenir à certains appuis. Chaque solution dépend de la largeur des supports, de l’exposition et des possibilités d’entretien."}</p>
-<p>{"Une pose doit tenir compte des autres points accessibles pour éviter de déplacer le perchage vers le rebord voisin. Le diagnostic explique le périmètre protégé et les accès qui resteront à surveiller, sans proposer automatiquement le même équipement pour un balcon et un entrepôt."}</p>
-          </> },
-          { title: "Fientes et accès en hauteur : préparer le diagnostic", content: <>
-<p>{"Ne balayez pas à sec des accumulations de fientes et ne les dispersez pas au jet sans évaluation. Les protections et le procédé de nettoyage dépendent des surfaces et de l’état des dépôts. Les opérations éventuelles de nettoyage ou de décontamination doivent figurer dans le devis pour savoir si elles sont incluses."}</p>
-<p>{"Depuis le sol ou un espace sûr, photographiez les appuis et les ouvertures concernés. Indiquez la hauteur, les contraintes de stationnement et l’accès aux parties communes. Le prix dépend des dimensions, des supports et des moyens d’accès ; il est défini après diagnostic et devis gratuits."}</p>
-          </> },
-          { title: "Votre service à Saint-Dizier et dans le nord de la Haute-Marne", content: <>
-<p>Découvrez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnage">page sur les solutions anti-pigeons en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Saint-Dizier, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez votre diagnostic et votre devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Vous êtes dans une autre commune du secteur ? Retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-wassy">Dépigeonnisation à Wassy</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-joinville">Dépigeonnisation à Joinville</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-montier-en-der">Dépigeonnisation à Montier-en-Der</Link>. Consultez également notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link>.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Saint-Dizier", items: [
-          { label: "Dépigeonnisation à Wassy", to: "/depigeonnisation-wassy" },
-          { label: "Dépigeonnisation à Joinville", to: "/depigeonnisation-joinville" },
-          { label: "Dépigeonnisation à Montier-en-Der", to: "/depigeonnisation-montier-en-der" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Saint-Dizier", to: "/deratisation-saint-dizier" },
-          { label: "Guêpes et frelons à Saint-Dizier", to: "/guepes-frelons-saint-dizier" },
-          { label: "Taupier à Saint-Dizier", to: "/taupes-saint-dizier" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Dépigeonnisation à Saint-Dizier : appelez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "pigeons",
+  city: "Saint-Dizier",
+  postalCode: "52100",
+  region: "Haute-Marne",
+  slug: "/depigeonnisation-saint-dizier",
+  title: "Entreprise de dépigeonnage à Saint-Dizier (52)",
+  description:
+    "Les pigeons salissent vos fenêtres et vos toits à Saint-Dizier ? On protège votre bâtiment, sans leur faire de mal. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Immeubles, maisons et bâtiments d'activité",
+    text: "Des fientes sur le balcon ou des pigeons dans un entrepôt ? À Saint-Dizier, je ferme les accès et je protège les rebords, sans tuer les oiseaux.",
+    highlight: "Particuliers, bailleurs et entreprises",
+    signsLabel: "Balcon ou bâtiment pro : quelle protection ?",
+    image: heroImage,
+    imageAlt: "Pigeons posés sur une lucarne et le bord d'un toit",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["coustillet", "jc", "yerli"],
+  why: {
+    title: "Pourquoi les pigeons se plaisent-ils à Saint-Dizier ?",
+    intro: "Une grande ville, des immeubles, des bâtiments industriels et la Marne à côté : tout ce qu'il faut pour un pigeon.",
+    items: [
+      { icon: Building2, title: "Des balcons en série", text: "dans les grands immeubles, un balcon calme suffit pour nicher." },
+      { icon: Factory, title: "Des bâtiments ouverts", text: "entrepôts et ateliers aux portes souvent ouvertes." },
+      { icon: Waves, title: "La Marne et le canal", text: "de l'eau et des berges tout près." },
+      { icon: Utensils, title: "Des miettes", text: "abords de commerces, cours et poubelles ouvertes." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des pigeons sur un balcon ?",
+    intro: "Sur un balcon, la meilleure solution est souvent la plus simple : empêcher les pigeons d'y entrer.",
+    steps: [
+      { title: "Je regarde le balcon et ses voisins", text: "Si les balcons d'à côté sont libres, les pigeons iront juste un étage plus loin. Je vous le dis franchement." },
+      { title: "Je pose un filet ou des pics", text: "Un filet ferme tout le balcon. Les pics protègent la rambarde et les rebords." },
+      { title: "Je nettoie si c'est prévu", text: "Fientes, plumes et nids vides : j'enlève et je désinfecte si c'est au devis." },
+    ],
+    after: (
+      <>
+        Pour un bâtiment professionnel, voyez aussi la page{" "}<Link to="/deratisation-entreprises" className={textLink}>commerces et entreprises</Link>. Toutes les méthodes sont sur la page{" "}<Link to="/depigeonnage" className={textLink}>dépigeonnage</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Voici les quartiers de Saint-Dizier d'où viennent le plus souvent les appels.",
+    items: [
+      { icon: Building2, title: "Le Vert-Bois", text: "immeubles, balcons et loggias." },
+      { icon: Home, title: "La Noue", text: "maisons, toits et cheminées." },
+      { icon: Trees, title: "Gigny", text: "pavillons, garages et gouttières." },
+      { icon: Factory, title: "Marnaval", text: "ateliers, hangars et charpentes métalliques." },
+      { icon: Train, title: "Le secteur de la gare", text: "toits, auvents et bâtiments autour des voies." },
+      { icon: Waves, title: "Les bords de la Marne et du canal", text: "maisons et bâtiments proches de l'eau." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Un balcon et un entrepôt n'ont rien à voir : le prix dépend de la surface, du dispositif, de la hauteur et de l'accès (échelle, nacelle).",
+      "Le devis est gratuit et détaillé. Pour un bailleur ou une copropriété, je peux chiffrer plusieurs balcons à la fois.",
+    ],
+    aside: { icon: Building2, title: "Plusieurs logements ?", text: "Un devis commun évite que les pigeons passent d'un balcon protégé à celui d'à côté." },
+  },
+  local: [
+    {
+      kind: "compare",
+      target: true,
+      title: "Balcon ou bâtiment pro : quelle protection ?",
+      intro: "Selon le lieu, je ne pose pas la même chose. Aucune de ces solutions ne tue les pigeons.",
+      heads: ["Le lieu", "Ce que je pose"],
+      rows: [
+        { label: "Un balcon d'immeuble", left: "Les pigeons nichent dans un coin, derrière des pots ou un meuble.", right: "Un filet qui ferme le balcon, accroché sans abîmer la façade." },
+        { label: "Une rambarde ou un rebord", left: "Ils se posent pour se reposer et salissent en dessous.", right: "Des pics inox ou des fils tendus." },
+        { label: "Un entrepôt ou un atelier", left: "Ils entrent par les portes et dorment sur les poutres.", right: "Un filet sous la charpente ou devant les ouvertures." },
+        { label: "Un auvent ou un quai", left: "Ils se posent sur les poutres et les gouttières.", right: "Des fils ou des pics sur les zones de pose." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Pigeons dans un local pro : pourquoi agir vite",
+      paragraphs: [
+        "Dans un entrepôt ou un atelier, les fientes tombent sur la marchandise, les machines et le sol. Elles rendent les sols glissants et salissent les produits stockés.",
+        "Plus les pigeons sont installés, plus ils reviennent. Fermer les accès tôt évite d'avoir à tout nettoyer plus tard.",
+      ],
+      aside: { icon: SprayCan, title: "Nettoyage du local", text: "Sur demande, j'enlève les fientes et je désinfecte les zones souillées." },
+    },
+    {
+      kind: "list",
+      title: "Bailleurs et copropriétés : comment s'organiser",
+      intro: "Quand plusieurs logements sont touchés, un peu d'organisation fait gagner du temps.",
+      items: [
+        { title: "Plusieurs balcons touchés", text: "signalez-les tous : je peux les voir lors de la même visite." },
+        { title: "Les parties communes", text: "toit, cage d'escalier, local poubelles : c'est au syndic ou au bailleur de décider." },
+        { title: "Les locataires", text: "ils préviennent le propriétaire avant toute pose." },
+        { title: "Les accès", text: "prévoir les clés des parties communes et du toit le jour de la visite." },
+      ],
+      aside: { icon: Building2, title: "Un syndic ?", text: (
+        <>
+          Voyez la page{" "}<Link to="/deratisation-coproprietes" className={textLink}>copropriétés et syndics</Link>.
+        </>
+      ) },
+    },
+  ],
+  call: {
+    title: "Des pigeons à Saint-Dizier ?",
+    text: "Balcon, toit ou entrepôt : envoyez-moi une photo et je vous dis quelle protection convient.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Quel est le prix d'un dépigeonnage à Saint-Dizier ?", answer: "Il dépend de la surface, du dispositif, de la hauteur et de l'accès. Vous recevez un devis gratuit avec le prix exact avant toute pose." },
+    { question: "Mon voisin nourrit les pigeons, que faire ?", answer: "C'est souvent la cause du problème. Une protection sur votre balcon aide, mais tant qu'il y a à manger, les pigeons restent dans le coin. Parlez-en au voisin ou au syndic." },
+    { question: "Pouvez-vous protéger un entrepôt ou un atelier ?", answer: "Oui. Je pose des filets sous la charpente ou devant les ouvertures, selon la hauteur et l'activité du bâtiment." },
+    { question: "Le filet abîme-t-il la façade ?", answer: "Il est tenu par des fixations discrètes. Dans une copropriété, je vérifie avec vous que la pose est autorisée." },
+    { question: "Faut-il enlever les nids ?", answer: "Pas avant d'avoir vérifié l'espèce et l'absence d'œufs ou de jeunes. Signalez-les dès votre appel." },
+    { question: "Intervenez-vous autour de Saint-Dizier ?", answer: "Oui : Bettancourt-la-Ferrée, Chancenay, Valcourt, Hallignicourt, Perthes, Eurville-Bienville, Chamouilley, Roches-sur-Marne et tout le nord haut-marnais. Joignable 7j/7, de 7h à 23h, au 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Je me déplace à Saint-Dizier et dans tout le nord de la Haute-Marne.",
+    links: [
+      { label: "Dépigeonnage Wassy", to: "/depigeonnisation-wassy" },
+      { label: "Dépigeonnage Joinville", to: "/depigeonnisation-joinville" },
+      { label: "Dépigeonnage Montier-en-Der", to: "/depigeonnisation-montier-en-der" },
+      { label: "Dépigeonnage Vitry-le-François", to: "/depigeonnisation-vitry-le-francois" },
+    ],
+    also: "Un autre nuisible à Saint-Dizier ?",
+    note: (
+      <>
+        Des guêpes plutôt que des pigeons ? Voyez la page{" "}<Link to="/guepes-frelons-saint-dizier" className={textLink}>nid de guêpes à Saint-Dizier</Link>.
+      </>
+    ),
+  },
 };
+
+const DepigeonnisationSaintDizier = () => <RodentTownPage town={town} />;
 
 export default DepigeonnisationSaintDizier;

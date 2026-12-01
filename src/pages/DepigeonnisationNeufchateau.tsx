@@ -1,104 +1,138 @@
-import { Bird } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-depigeonnage.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Building2, Church, FileText, Home, Landmark, SprayCan, Trees, Waves } from "lucide-react";
+import heroImage from "@/assets/pigeon-hero.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Entreprise de dépigeonnage à Neufchâteau (88) | Devis gratuit";
-const DESCRIPTION = "Marre des pigeons sur votre toit à Neufchâteau ? Des protections adaptées à votre bâtiment, sans les tuer. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/depigeonnisation-neufchateau";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Protégez-vous les balcons et corniches à Neufchâteau ?", answer: "Oui, après examen des points de pose, des supports et des accès. La solution retenue dépend du balcon et des éventuelles règles de l’immeuble ou du Site Patrimonial Remarquable." },
-  { question: "Peut-on poser une protection sur une façade du centre historique ?", answer: "L’adresse permet de situer le bien, mais les contraintes doivent être vérifiées pour la façade concernée. Les autorisations applicables au Site Patrimonial Remarquable et l’accord du propriétaire ou du syndic sont à anticiper." },
-  { question: "Les picots suffisent-ils toujours ?", answer: "Non. Ils peuvent convenir à certains supports, mais d’autres points de pose ou volumes ouverts peuvent nécessiter une protection différente. Le diagnostic précise le périmètre utile." },
-  { question: "Faut-il nettoyer les fientes avant votre visite ?", answer: "Évitez le balayage et le grattage à sec. Décrivez les dépôts et les surfaces ; les précautions et le nettoyage éventuel sont définis après évaluation." },
-  { question: "Combien coûte une dépigeonnisation à Neufchâteau ?", answer: "Le prix dépend des surfaces, de la hauteur, des accès et du dispositif. Le diagnostic et le devis gratuits détaillent les prestations proposées avant votre accord." },
-];
-
-const DepigeonnisationNeufchateau = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Dépigeonnisation à Neufchâteau (88300) : protection des bâtiments", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Neufchâteau", "containedInPlace": { "@type": "AdministrativeArea", "name": "Vosges" }, "address": { "@type": "PostalAddress", "postalCode": "88300", "addressRegion": "Vosges", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Dépigeonnisation", "item": "https://gf-nuisibles.fr/depigeonnage" },
-        { "@type": "ListItem", "position": 3, "name": "Neufchâteau", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Neufchâteau"
-        department="Vosges (88)"
-        serviceTitle={"Dépigeonnisation à Neufchâteau (88300) : protection des bâtiments"}
-        icon={<Bird className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"PIGEONS SUR VOTRE BALCON OU VOTRE TOITURE À NEUFCHÂTEAU ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des fientes qui reviennent sur un balcon ou des pigeons installés sous une avancée de toit demandent une protection adaptée aux points de pose. GF Nuisibles propose la dépigeonnisation à Neufchâteau (88300), sous-préfecture des Vosges, pour les particuliers et les professionnels. L’objectif est de limiter l’accès aux zones concernées en tenant compte du bâtiment, des occupants et de l’entretien. Le choix d’un filet, de picots ou de fils tendus repose sur l’inspection, pas sur une solution identique pour toutes les façades, y compris dans le centre ancien classé."}
-        expertise={"Une corniche étroite du centre historique, un balcon ouvert et un volume sous toiture ne présentent pas les mêmes contraintes. Nous examinons les supports, les accès pour la pose et les possibilités d’entretien. Les installations doivent éviter de piéger les oiseaux et respecter les contraintes du bâtiment, en particulier dans le Site Patrimonial Remarquable de Neufchâteau. Avant toute obturation, il faut vérifier la présence éventuelle de nids ou d’autres espèces. Les démarches nécessaires auprès du propriétaire, du syndic ou pour une façade concernée par des règles patrimoniales doivent être anticipées."}
-        method={"Le diagnostic repère les zones de pose, les entrées et les surfaces souillées. Une proposition précise les dispositifs adaptés, le périmètre à protéger et les moyens d’accès. Le nettoyage éventuel et ses précautions sont définis selon l’état du site ; il ne remplace pas la protection des points de retour. La pose et le contrôle des installations cherchent à maintenir les accès nécessaires à l’entretien. Le devis distingue les prestations retenues et les contraintes de hauteur ou de support."}
-        localContext={{ title: "Façades du centre ancien et toitures proches de la Meuse", content: <>
-            <p>{"Autour de la place Jeanne-d’Arc, des églises Saint-Christophe et Saint-Nicolas et de l’hôtel de ville, le Site Patrimonial Remarquable aide à situer une adresse. Pour votre façade, précisez les corniches, les avancées de toit et les accès, ainsi que les éventuelles règles de protection ou autorisations applicables au bien."}</p>
-            <p>{"Dans la ville basse et vers l’ancien quartier des Tanneries, un balcon ou une cour peut se trouver à proximité d’espaces communs. Une protection doit tenir compte des surfaces réellement utilisées par les pigeons et éviter de déplacer simplement les nuisances vers un autre point du même bâtiment."}</p>
-            <p>{"La Meuse et le Mouzon situent certains bâtiments de Neufchâteau, mais leur proximité ne justifie ni un diagnostic ni une pose standard. Les monuments et équipements mentionnés sont des repères géographiques : ils ne sont pas présentés comme infestés ou clients de GF Nuisibles."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun monument n’est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.tourisme.vosges.fr/decouvrir/sites-monuments/984001835-centre-historique-de-neufchateau-neufchateau" target="_blank" rel="noopener noreferrer">site de l’office de tourisme de l’Ouest des Vosges</a> et dans la <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://fr.wikipedia.org/wiki/Neufch%C3%A2teau_(Vosges)" target="_blank" rel="noopener noreferrer">présentation de Neufchâteau</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Neufchâteau (88300)", intro: "Neufchâteau est la sous-préfecture de l’Ouest vosgien. Les repères suivants aident à situer votre adresse, sans constituer une liste de quartiers administratifs ou de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre historique de Neufchâteau", "Secteur de la place Jeanne-d’Arc", "Abords de l’église Saint-Nicolas", "Ancien quartier des Tanneries", "Abords de la Meuse", "Abords du Mouzon"] }}
-        extraSections={[
-          { title: "Filets, picots ou fils tendus : choisir selon le support", content: <>
-            <p>{"Un filet peut protéger un volume ouvert lorsque les fixations et la configuration le permettent. Les picots ou fils tendus concernent plutôt certains points de pose, notamment sur les corniches en pierre de taille du centre ancien. Un dispositif posé sur un seul appui peut être insuffisant si d’autres points restent disponibles tout près."}</p>
-            <p>{"Le diagnostic examine aussi les ouvertures de toiture et les besoins de maintenance. Les protections ne doivent pas bloquer un équipement, un accès technique ou emprisonner des oiseaux. La solution et son entretien sont expliqués avant la prestation."}</p>
-          </> },
-          { title: "Fientes, accès en hauteur et autorisations", content: <>
-            <p>{"Évitez de gratter ou balayer à sec des fientes accumulées : cela remet des poussières en suspension. Le nettoyage doit être organisé avec des protections adaptées, selon l’importance des dépôts et l’usage des lieux. Ne travaillez pas en hauteur sans moyens sécurisés."}</p>
-            <p>{"Dans un immeuble du Site Patrimonial Remarquable ou une façade soumise à des règles particulières, vérifiez l’accord du propriétaire, du syndic et les démarches applicables. Le devis précise les moyens d’accès, les surfaces et les dispositifs, sans annoncer un coût universel au mètre carré."}</p>
-          </> },
-          { title: "Votre service à Neufchâteau et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnage">service dépigeonnisation</Link> pour les méthodes et les prestations. Pour votre adresse à Neufchâteau, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-joinville">Dépigeonnisation à Joinville</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/depigeonnisation-chaumont">Dépigeonnisation à Chaumont</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Neufchâteau", items: [
-          { label: "Dépigeonnisation à Joinville", to: "/depigeonnisation-joinville" },
-          { label: "Dépigeonnisation à Chaumont", to: "/depigeonnisation-chaumont" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Neufchâteau", to: "/deratisation-neufchateau" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Dépigeonnisation à Neufchâteau : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "pigeons",
+  city: "Neufchâteau",
+  postalCode: "88300",
+  region: "Vosges",
+  slug: "/depigeonnisation-neufchateau",
+  title: "Entreprise de dépigeonnage à Neufchâteau (88) | Devis gratuit",
+  description:
+    "Marre des pigeons sur votre toit à Neufchâteau ? Des protections adaptées à votre bâtiment, sans les tuer. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Centre ancien, maisons et bâtiments",
+    text: "Des pigeons sur la corniche ou dans le grenier ? À Neufchâteau, je protège les façades anciennes et les maisons, sans tuer les oiseaux.",
+    highlight: "Des protections discrètes pour le centre ancien",
+    signsLabel: "Centre ancien : comment protéger sans abîmer ?",
+    image: heroImage,
+    imageAlt: "Pigeon posé devant une lucarne, sur un toit de tuiles",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["rigny", "bromann", "jc"],
+  why: {
+    title: "Pourquoi les pigeons s'installent-ils à Neufchâteau ?",
+    intro: "Une ville ancienne entre la Meuse et le Mouzon : de vieilles façades, des clochers et de l'eau.",
+    items: [
+      { icon: Landmark, title: "Les hôtels particuliers", text: "façades sculptées, corniches et balcons en pierre." },
+      { icon: Church, title: "Les églises", text: "Saint-Nicolas et Saint-Christophe, avec leurs clochers." },
+      { icon: Waves, title: "La Meuse et le Mouzon", text: "de l'eau et des berges tranquilles." },
+      { icon: Home, title: "Les maisons anciennes", text: "greniers, lucarnes et tuiles qui bougent." },
+    ],
+  },
+  how: {
+    title: "Comment éloigner les pigeons d'une façade ancienne ?",
+    intro: "Sur une façade sculptée, je pose ce qui protège en se voyant le moins possible.",
+    steps: [
+      { title: "Je repère les perchoirs", text: "Corniches, sculptures, appuis : je regarde où se posent les pigeons." },
+      { title: "Je choisis le plus discret", text: "Fils tendus très fins, pics fins ou filet de couleur proche de la pierre." },
+      { title: "Je fixe sans abîmer", text: "Je choisis les fixations selon la pierre, et je vous préviens si une autorisation est nécessaire." },
+    ],
+    after: (
+      <>
+        Plus d'infos sur les dispositifs : page{" "}<Link to="/depigeonnage" className={textLink}>dépigeonnage</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Voici les secteurs de Neufchâteau où j'interviens le plus.",
+    items: [
+      { icon: Landmark, title: "La place Jeanne-d'Arc", text: "façades, commerces et rebords." },
+      { icon: Church, title: "Autour de l'église Saint-Nicolas", text: "maisons anciennes et corniches." },
+      { icon: Home, title: "Le quartier des Tanneries", text: "maisons et dépendances." },
+      { icon: Waves, title: "Les bords de la Meuse", text: "maisons et bâtiments près de l'eau." },
+      { icon: Trees, title: "Les bords du Mouzon", text: "maisons, jardins et granges." },
+      { icon: Building2, title: "Les quartiers récents", text: "immeubles, balcons et pavillons." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, du dispositif, de la hauteur et de l'accès. Une façade ancienne demande parfois plus de soin pour les fixations.",
+      "Le devis est gratuit et précise le dispositif choisi, pour que vous puissiez le montrer à la mairie si besoin.",
+    ],
+    aside: { icon: FileText, title: "Un devis détaillé", text: "Le dispositif, la couleur et les fixations." },
+  },
+  local: [
+    {
+      kind: "dos",
+      target: true,
+      title: "Centre ancien : comment protéger sans abîmer ?",
+      intro: "Le centre de Neufchâteau a des règles de façade particulières. Quelques principes avant de poser.",
+      yes: [
+        { text: "Vérifier auprès de la mairie si une autorisation est nécessaire." },
+        { text: "Choisir des dispositifs de couleur discrète." },
+        { text: "Fixer dans les joints plutôt que dans la pierre, quand c'est possible." },
+      ],
+      no: [
+        { text: "Percer une pierre sculptée." },
+        { text: "Poser un filet voyant sur une façade protégée sans accord." },
+        { text: "Laisser les fientes s'accumuler sur les sculptures." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Ce que les fientes font à la pierre",
+      paragraphs: [
+        "Les fientes sont acides. Sur la pierre calcaire, elles creusent peu à peu et laissent des taches. Les sculptures et les corniches sont les plus touchées.",
+        "Plus on attend, plus le nettoyage est délicat. Protéger les perchoirs tôt évite que les dégâts s'aggravent.",
+      ],
+      aside: { icon: SprayCan, title: "Nettoyage", text: "Sur demande, prévu au devis." },
+    },
+    {
+      kind: "list",
+      title: "Avant ma visite",
+      intro: "Quelques informations m'aident à préparer le devis.",
+      items: [
+        { title: "Une photo de loin", text: "de la façade et des endroits salis." },
+        { title: "Les nids", text: "signalez-les dès votre appel." },
+        { title: "L'accès", text: "cour, toit, fenêtres : par où passer." },
+        { title: "Le statut du bâtiment", text: "s'il est protégé ou en copropriété." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des pigeons à Neufchâteau ?",
+    text: "Envoyez-moi une photo de la façade : je vous propose une protection discrète, adaptée à la pierre.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Quel est le prix d'un dépigeonnage à Neufchâteau ?", answer: "Il dépend de la surface, du dispositif, de la hauteur et de l'accès. Le devis est gratuit." },
+    { question: "Vous intervenez à Neufchâteau, dans les Vosges ?", answer: "Oui, je me déplace à Neufchâteau et dans les communes autour." },
+    { question: "Faut-il une autorisation pour poser des pics ?", answer: "Dans le centre ancien, ça peut être le cas. Renseignez-vous auprès de la mairie : je vous donne le détail du dispositif pour la demande." },
+    { question: "Les fils tendus se voient-ils ?", answer: "Très peu : ce sont des fils fins tendus au-dessus du rebord. D'en bas, on les remarque à peine." },
+    { question: "Les pigeons sont-ils tués ?", answer: "Non. Je les empêche de se poser ou d'entrer, sans les blesser." },
+    { question: "Intervenez-vous autour de Neufchâteau ?", answer: "Oui : Rouceux, Rebeuville, Frebécourt, Coussey, Pompierre, Rollainville, Mont-lès-Neufchâteau et les autres communes autour. Joignable 7j/7, de 7h à 23h, au 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Je me déplace à Neufchâteau depuis la Haute-Marne voisine.",
+    links: [
+      { label: "Dépigeonnage Chaumont", to: "/depigeonnisation-chaumont" },
+      { label: "Dépigeonnage Bourbonne-les-Bains", to: "/depigeonnisation-bourbonne-les-bains" },
+      { label: "Dépigeonnage Joinville", to: "/depigeonnisation-joinville" },
+      { label: "Dépigeonnage Langres", to: "/depigeonnisation-langres" },
+    ],
+    also: "Un autre nuisible à Neufchâteau ?",
+    note: (
+      <>
+        Des rats plutôt que des pigeons ? Voyez la page{" "}<Link to="/deratisation-neufchateau" className={textLink}>dératisation à Neufchâteau</Link>.
+      </>
+    ),
+  },
 };
+
+const DepigeonnisationNeufchateau = () => <RodentTownPage town={town} />;
 
 export default DepigeonnisationNeufchateau;

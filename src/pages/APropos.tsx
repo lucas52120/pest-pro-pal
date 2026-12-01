@@ -39,7 +39,7 @@ const APropos = () => {
       <Navbar />
       <section className="bg-primary pb-16 pt-32">
         <div className="container-narrow px-4">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="mb-4 font-heading text-4xl font-extrabold text-primary-foreground md:text-5xl">
               À propos de GF Nuisibles
             </h1>
@@ -53,7 +53,7 @@ const APropos = () => {
       <section className="section-padding">
         <div className="container-narrow grid gap-12 lg:grid-cols-2">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
@@ -61,9 +61,10 @@ const APropos = () => {
           >
             <h2 className="font-heading text-2xl font-bold text-primary">Qui se cache derrière GF Nuisibles ?</h2>
             <p className="leading-relaxed text-muted-foreground">
-              L'aventure de <strong>GF Nuisibles</strong> a commencé il y a plusieurs années avec une idée simple :
+              Je m'appelle <strong>Lucas Graja</strong>, et c'est moi qui réponds au téléphone et qui viens chez vous.
+              J'ai lancé <strong>GF Nuisibles</strong> en avril 2022 avec une idée simple :
               mettre une longue expérience du terrain au service des habitants de notre région. Basé à{" "}
-              <strong>Montsaon (52)</strong>, je ne suis pas une franchise nationale anonyme, mais un artisan local qui
+              <strong>Semoutiers-Montsaon (52)</strong>, je ne suis pas une franchise nationale anonyme, mais un artisan local qui
               a fait de la lutte contre les nuisibles son métier et sa passion.
             </p>
 
@@ -76,8 +77,8 @@ const APropos = () => {
             </p>
             <ul className="list-disc space-y-2 pl-6 text-muted-foreground">
               <li>
-                <strong>Titulaire du Certibiocide</strong> : Pour l'utilisation responsable et sécurisée des traitements
-                professionnels.
+                <strong>Titulaire du Certibiocide</strong> (certificat n° N0857 93) : pour l'utilisation responsable et
+                sécurisée des traitements professionnels.
               </li>
               <li>
                 <strong>Piégeur agréé</strong> : Détenteur de l'agrément de piégeur et du certificat de capacité, je
@@ -85,7 +86,7 @@ const APropos = () => {
                 <Link to="/taupes" className="font-semibold text-primary underline underline-offset-4 hover:text-accent">piégeage des taupes</Link>.
               </li>
               <li>
-                <strong>Fauconnier de métier</strong> : Cette spécialité me permet d'avoir une vision unique sur le
+                <strong>Fauconnier</strong> : Cette spécialité me permet d'avoir une vision unique sur le
                 comportement des volatiles et des prédateurs, offrant des solutions alternatives et expertes pour le{" "}
                 <Link to="/depigeonnage" className="font-semibold text-primary underline underline-offset-4 hover:text-accent">dépigeonnage en Haute-Marne</Link>.
               </li>
@@ -96,7 +97,7 @@ const APropos = () => {
             </h3>
             <p className="leading-relaxed text-muted-foreground">
               Parce qu'un problème de nuisibles n'attend pas, j'interviens dans toute la <strong>Haute-Marne</strong> depuis
-              mon siège de <strong>Montsaon</strong>, ainsi que dans les communes proches des départements voisins.
+              mon siège de <strong>Semoutiers-Montsaon</strong>, ainsi que dans les communes proches des départements voisins.
             </p>
             <p className="leading-relaxed text-muted-foreground">
               Que vous soyez à <strong>Chaumont</strong>, <strong>Saint-Dizier</strong> ou <strong>Langres</strong>, ou
@@ -122,7 +123,7 @@ const APropos = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -141,7 +142,7 @@ const APropos = () => {
       <section className="bg-secondary section-padding">
         <div className="container-narrow">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-10 text-center font-heading text-3xl font-bold text-primary"
@@ -163,12 +164,12 @@ const APropos = () => {
               {
                 icon: <Shield className="h-8 w-8" />,
                 title: "Titulaire du Certibiocide",
-                desc: "Nos techniciens sont certifiés et utilisent uniquement des produits professionnels homologués par le ministère. Piégeur agréé et Fauconnier de métier.",
+                desc: "Je suis certifié (n° N0857 93) et j'utilise uniquement des produits professionnels autorisés. Je suis aussi piégeur agréé et fauconnier.",
               },
               {
                 icon: <Users className="h-8 w-8" />,
                 title: "Particuliers & Professionnels",
-                desc: "Nous accompagnons les résidences privées, syndics de copropriété, restaurants, hôtels et collectivités.",
+                desc: "J'accompagne les particuliers, les syndics de copropriété, les restaurants, les hôtels et les collectivités.",
               },
               {
                 icon: <Award className="h-8 w-8" />,
@@ -178,12 +179,12 @@ const APropos = () => {
               {
                 icon: <MapPin className="h-8 w-8" />,
                 title: "Devis gratuit",
-                desc: "Vous connaissez le prix avant toute intervention. Contactez-nous pour une évaluation précise de votre situation.",
+                desc: "Vous connaissez le prix avant toute intervention. Contactez-moi pour une évaluation précise de votre situation.",
               },
             ].map((item, i) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
@@ -200,8 +201,8 @@ const APropos = () => {
 
       <section className="section-padding">
         <div className="container-narrow text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="mb-4 font-heading text-3xl font-bold text-primary">Nos services en Haute-Marne</h2>
+          <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="mb-4 font-heading text-3xl font-bold text-primary">Mes services en Haute-Marne</h2>
             <p className="mx-auto mb-8 max-w-2xl text-muted-foreground">
               Que vous soyez confronté à une invasion de rats à Chaumont, un nid de frelons à Langres ou des pigeons à
               Saint-Dizier, GF Nuisibles dispose de l'expertise et des équipements adaptés pour résoudre votre problème
@@ -211,7 +212,7 @@ const APropos = () => {
               href="tel:0765256792"
               className="inline-flex items-center gap-2 rounded-lg bg-accent px-8 py-4 font-heading font-bold text-accent-foreground transition-colors hover:bg-orange-hover"
             >
-              Appelez-nous : 07 65 25 67 92
+              Appelez-moi : 07 65 25 67 92
             </a>
           </motion.div>
         </div>

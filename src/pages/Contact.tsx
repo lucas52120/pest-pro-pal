@@ -83,7 +83,7 @@ const Contact = () => {
       <section className="bg-primary pb-16 pt-32">
         <div className="container-narrow px-4">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -124,7 +124,7 @@ const Contact = () => {
           ) : (
             <motion.form
               onSubmit={handleSubmit}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -233,7 +233,7 @@ const Contact = () => {
 
           {/* Info */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}

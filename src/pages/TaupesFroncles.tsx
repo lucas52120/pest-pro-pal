@@ -1,107 +1,139 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Factory, FileText, Home, Key, Landmark, Sprout, Train, Trees, Waves } from "lucide-react";
+import heroImage from "@/assets/taupinieres.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier Froncles 52 - Piégeage Taupes, Devis Gratuit";
-const DESCRIPTION = "Des taupes à Froncles, Buxières ou Provenchères ? Un piégeur agréé s'occupe de votre terrain, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-froncles";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Intervenez-vous comme taupier à Froncles et Buxières-lès-Froncles ?", answer: "Oui, décrivez la surface, les zones actives et les accès à votre terrain. Le diagnostic prépare le piégeage et le suivi adaptés à votre situation." },
-  { question: "Les taupes mangent-elles les racines ?", answer: "Les taupes sont insectivores. Des racines consommées peuvent orienter vers un autre animal. Le diagnostic distingue les traces et évite de choisir une méthode sur une identification incertaine." },
-  { question: "Combien de taupes correspondent à mes taupinières ?", answer: "On ne peut pas déduire le nombre d'animaux du seul nombre de monticules. L'activité des galeries et l'évolution des traces sont examinées sur le terrain." },
-  { question: "Faut-il aplatir toutes les taupinières avant votre venue ?", answer: "Gardez si possible des repères sur les zones récemment actives et suivez les instructions données avant la visite. Modifier toutes les galeries peut compliquer le repérage." },
-  { question: "Quel est le tarif du piégeage à Froncles ?", answer: "Le prix dépend du terrain, de l'activité, des accès et du suivi retenu. Le diagnostic et le devis gratuits précisent le périmètre et les prestations avant votre accord." },
-];
-
-const TaupesFroncles = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Froncles (52320) : taupes et galeries actives", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Froncles", "containedInPlace": { "@type": "AdministrativeArea", "name": "Haute-Marne" }, "address": { "@type": "PostalAddress", "postalCode": "52320", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
-      },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Froncles", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Froncles"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Froncles (52320) : taupes et galeries actives"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"DES TAUPINIÈRES SUR VOTRE TERRAIN À FRONCLES ?"}
-        serviceCallSubtitle="GF NUISIBLES — UN DIAGNOSTIC ADAPTÉ À VOTRE SITUATION"
-        intro={"Des monticules de terre réapparaissent après la tonte ou traversent une pelouse à Froncles ? GF Nuisibles propose un service de taupier à Froncles (52320), commune qui regroupe aussi Buxières-lès-Froncles et Provenchères-sur-Marne. L'intervention commence par le repérage des galeries actives et l'examen des zones utilisées du terrain. Une succession de taupinières ne permet pas de compter les animaux. La surface, l'activité observée et les contraintes du jardin orientent le piégeage et le suivi, plutôt qu'un traitement uniforme de toute la parcelle."}
-        expertise={"La taupe est insectivore ; elle ne mange pas directement les racines comme peut le faire un rongeur. Ses galeries et monticules peuvent néanmoins gêner la tonte et l'usage d'une pelouse ou d'un terrain agricole. Une identification est utile lorsque des dégâts concernent aussi les végétaux. Nous examinons les galeries, les zones de passage et l'évolution des traces. Signalez les enfants, les animaux, les installations enterrées et les secteurs à préserver pour préparer un emplacement adapté des dispositifs."}
-        method={"Le diagnostic recherche les galeries fréquentées et distingue les monticules anciens des zones récemment actives. Des pièges professionnels sont placés selon la configuration constatée. Les contrôles et les ajustements sont organisés dans le cadre de la prestation retenue. Le devis précise le périmètre et le suivi ; le nombre de monticules ne fixe pas à lui seul un prix ou un nombre de passages. Les consignes visent à éviter toute manipulation des dispositifs par les occupants."}
-        localContext={{ title: "Jardins de Froncles, Buxières-lès-Froncles et terrains proches de la Marne", content: <>
-            <p>{"Dans le bourg de Froncles et à Buxières-lès-Froncles, les jardins et terrains attenants aux maisons peuvent présenter des accès étroits. Décrivez le passage jusqu'à votre terrain et les zones où la terre fraîche réapparaît, sans présumer que tous les jardins voisins sont touchés."}</p>
-            <p>{"Pour une parcelle proche de la Marne ou du canal entre Champagne et Bourgogne, l'humidité et la praticabilité du sol sont à décrire lors de la demande. La proximité du cours d'eau n'établit pas la présence de taupes : seules les observations et l'inspection permettent d'identifier les galeries utiles au piégeage."}</p>
-            <p>{"À Provenchères-sur-Marne, précisez l'usage de votre terrain : pelouse privée, espace de passage ou parcelle agricole. Ces secteurs sont des repères de la commune de Froncles et ne constituent pas des références clients."}</p>
-            <p>Les noms ci-dessus situent votre demande ; aucun lieu n'est présenté comme infesté ou client. Retrouvez ces repères sur le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.froncles.fr/froncles.html" target="_blank" rel="noopener noreferrer">site de la mairie de Froncles</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs et repères à Froncles (52320)", intro: "Froncles regroupe plusieurs anciens villages. Les repères suivants aident à situer votre adresse, sans constituer une liste de lieux infestés. Précisez votre rue et les accès lors de votre demande.", items: ["Centre de Froncles", "Secteur de Buxières-lès-Froncles", "Secteur de Provenchères-sur-Marne", "Abords de la Marne", "Abords du canal entre Champagne et Bourgogne", "Secteur de la gare"] }}
-        extraSections={[
-          { title: "Repérer l'activité sans détruire tous les indices", content: <>
-            <p>{"Avant la visite, notez les zones où des monticules de terre fraîche apparaissent et leur évolution. Une photographie d'ensemble du jardin aide à situer l'activité. Évitez de retourner tout le sol ou de modifier les galeries avant le diagnostic : les indices de circulation deviennent moins lisibles."}</p>
-            <p>{"Ne versez ni carburant ni produit ménager dans les galeries et n'utilisez pas de fumigation improvisée. Si des racines sont consommées ou si les dégâts diffèrent de simples taupinières, signalez-le pour ne pas confondre taupes et rongeurs."}</p>
-          </> },
-          { title: "Organisation du piégeage et suivi du jardin ou du terrain", content: <>
-            <p>{"Indiquez les zones fréquentées par les enfants et les animaux, les passages de tonte et les équipements enterrés connus. Les dispositifs doivent rester hors de manipulation. Respectez les indications sur les espaces à éviter et ne déplacez pas les pièges pour faciliter une tonte."}</p>
-            <p>{"La réapparition de monticules dans une autre partie du terrain doit être signalée pour orienter le contrôle. Le suivi est adapté à l'activité et aux accès : une capture ne constitue pas une garantie d'absence définitive sur une parcelle ouverte. Les prestations sont précisées dans le devis."}</p>
-          </> },
-          { title: "Votre service à Froncles et dans le secteur", content: <>
-            <p>Consultez notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link> pour les méthodes et les prestations. Pour votre adresse à Froncles, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-            <p>Pour un bien dans une autre ville du secteur, retrouvez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-bologne">Taupier à Bologne</Link>, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-joinville">Taupier à Joinville</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-chaumont">Taupier à Chaumont</Link>. Notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d'intervention</Link> permet aussi de situer votre demande. Le créneau et les prestations sont confirmés selon votre situation.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales autour de Froncles", items: [
-          { label: "Taupier à Bologne", to: "/taupes-bologne" },
-          { label: "Taupier à Joinville", to: "/taupes-joinville" },
-          { label: "Taupier à Chaumont", to: "/taupes-chaumont" },
-        ] }}
-        relatedLinks={[
-          { label: "Dératisation à Froncles", to: "/deratisation-froncles" },
-          { label: "Guêpes et frelons à Froncles", to: "/guepes-frelons-froncles" },
-          { label: "Dépigeonnage en Haute-Marne", to: "/depigeonnage" },
-        ]}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Froncles : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits. Le périmètre, les prestations et le créneau sont confirmés selon votre situation."}
-      />
-    </>
-  );
+const town: RodentTown = {
+  kind: "moles",
+  city: "Froncles",
+  postalCode: "52320",
+  region: "Haute-Marne",
+  slug: "/taupes-froncles",
+  title: "Taupier à Froncles (52) : piégeage de taupes",
+  description:
+    "Des taupes à Froncles, Buxières ou Provenchères ? Un piégeur agréé s'occupe de votre terrain, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Froncles, Buxières, Provenchères",
+    text: "Des taupinières dans la pelouse ou dans le pré au bord du canal ? Je vérifie que c'est bien une taupe, puis je piège, sans aucun produit.",
+    highlight: "Sans produit chimique, près de l'eau comme ailleurs",
+    signsLabel: "Taupe ou campagnol ? Les indices au jardin",
+    image: heroImage,
+    imageAlt: "Taupinière de terre noire au milieu d'une pelouse couverte de feuilles",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["bromann", "soucelier", "coustillet"],
+  why: {
+    title: "Pourquoi des taupes autour de Froncles ?",
+    intro: "Entre la Marne, le canal et les coteaux, Froncles a des sols de vallée frais et riches. Les taupes y vivent bien, du centre aux villages.",
+    items: [
+      { icon: Waves, title: "La Marne et le canal", text: "des terres fraîches et souples tout au long de l'année." },
+      { icon: Sprout, title: "Des prés au bord de l'eau", text: "des galeries qui s'étendent loin, sans obstacle." },
+      { icon: Home, title: "Des maisons avec jardin", text: "pelouses et potagers qui touchent souvent un pré." },
+      { icon: Factory, title: "Des terrains en friche", text: "autour des anciens sites, où personne ne dérange les taupes." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes à Froncles ?",
+    intro: "Avant de piéger, je regarde les monticules de près : près de l'eau, le campagnol fait aussi des dégâts, et il ne se traite pas comme une taupe.",
+    steps: [
+      { title: "Je confirme la taupe", text: "Forme des monticules, trous ouverts ou non, plantes rongées : je vérifie l'animal." },
+      { title: "Je piège les galeries actives", text: "Des pièges mécaniques, sans produit, aux passages les plus fréquentés." },
+      { title: "Je contrôle et je retire", text: "Je relève les pièges à chaque visite, puis je reprends tout le matériel." },
+    ],
+    after: (
+      <>
+        Pour mieux connaître les taupes et leurs habitudes, voyez la page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Du centre de Froncles aux villages voisins, voici où je piège le plus.",
+    items: [
+      { icon: Landmark, title: "Le centre de Froncles", text: "jardins de maisons, pelouses et potagers." },
+      { icon: Train, title: "Le secteur de la gare", text: "talus et jardins le long des voies." },
+      { icon: Factory, title: "Les anciens sites métallurgiques", text: "terrains enherbés et friches." },
+      { icon: Waves, title: "Le canal et la halte fluviale", text: "berges, prés et jardins en bord d'eau." },
+      { icon: Home, title: "Buxières-lès-Froncles", text: "maisons de village et grands terrains." },
+      { icon: Trees, title: "Provenchères-sur-Marne", text: "vergers, prés et jardins en pente." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Le prix dépend de la surface, de l'étendue des galeries et du nombre de contrôles.",
+      "Je viens voir le terrain, puis vous avez le prix exact avant le premier piège.",
+    ],
+    aside: { icon: FileText, title: "Une maison à vendre ?", text: "On peut traiter rapidement la pelouse avant les visites. Dites-le-moi à l'appel." },
+  },
+  local: [
+    {
+      kind: "compare",
+      target: true,
+      title: "Taupe ou campagnol ? Les indices au jardin",
+      intro: "Au bord de l'eau, les deux se rencontrent. Voici comment les distinguer avant de m'appeler.",
+      heads: ["La taupe", "Le campagnol"],
+      rows: [
+        { label: "Les monticules", left: "Hauts, ronds, de terre fine.", right: "Bas et plats, souvent avec un trou ouvert." },
+        { label: "Les plantes", left: "Soulevées, mais pas mangées.", right: "Racines et bulbes rongés, plantes qui fanent d'un coup." },
+        { label: "Les galeries", left: "Profondes, invisibles en surface.", right: "Juste sous l'herbe, parfois des chemins à l'air libre." },
+        { label: "La solution", left: "Le piégeage dans la galerie.", right: "Un traitement de rongeur." },
+      ],
+      after: (
+        <>
+          Des plantes rongées ? Voyez plutôt la{" "}<Link to="/deratisation-froncles" className={textLink}>dératisation à Froncles</Link>.
+        </>
+      ),
+    },
+    {
+      kind: "text",
+      title: "Maison fermée ou à vendre : une pelouse à garder présentable",
+      paragraphs: [
+        "Une maison inoccupée, c'est un jardin où personne ne voit la taupe arriver. En quelques semaines, la pelouse peut être couverte de monticules juste avant une visite.",
+        "Je peux intervenir sans votre présence, avec un accès au jardin, et vous tenir au courant après chaque contrôle.",
+      ],
+      aside: { icon: Key, title: "Vous êtes loin ?", text: "Un voisin ou l'agence peut m'ouvrir : je m'occupe du reste." },
+    },
+    {
+      kind: "levels",
+      title: "Les saisons de la taupe à Froncles",
+      intro: "Elle creuse toute l'année, mais pas avec la même intensité.",
+      items: [
+        { title: "Printemps", text: "naissances et forte activité : les monticules se multiplient." },
+        { title: "Été", text: "les jeunes cherchent un territoire ; par temps sec, l'activité descend." },
+        { title: "Automne", text: "le sol se ramollit : les taupinières reviennent dans les pelouses." },
+        { title: "Hiver", text: "la taupe continue ; près du canal, le sol gèle moins vite." },
+      ],
+    },
+  ],
+  call: {
+    title: "Des taupes à Froncles ?",
+    text: "Dites-moi si c'est une pelouse, un potager ou un pré : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    { question: "Combien coûte un taupier à Froncles ?", answer: "C'est sur devis gratuit : le prix dépend de la surface, des galeries et des contrôles prévus." },
+    { question: "Comment savoir si c'est une taupe ou un campagnol ?", answer: "La taupe fait des monticules hauts et ronds et ne mange pas les plantes. Le campagnol ronge racines et bulbes, et laisse des trous ouverts." },
+    { question: "Pouvez-vous intervenir dans une maison inoccupée ?", answer: "Oui, avec un accès au jardin. Je vous préviens après chaque contrôle." },
+    { question: "Les pièges sont-ils sans danger près du canal ?", answer: "Ce sont des pièges mécaniques, sans produit, posés dans la galerie et signalés. Rien ne part dans l'eau." },
+    { question: "Intervenez-vous autour de Froncles ?", answer: "Oui : Vouécourt, Vignory, Gudmont-Villiers, Donjeux, Rouvroy-sur-Marne, Doulaincourt-Saucourt, Soncourt-sur-Marne et les villages voisins. Un seul numéro : 07 65 25 67 92." },
+  ],
+  nearby: {
+    intro: "Entre Chaumont et Joinville, je piège dans toute la vallée.",
+    links: [
+      { label: "Taupier Bologne", to: "/taupes-bologne" },
+      { label: "Taupier Joinville", to: "/taupes-joinville" },
+      { label: "Taupier Chaumont", to: "/taupes-chaumont" },
+      { label: "Taupier Saint-Dizier", to: "/taupes-saint-dizier" },
+    ],
+    also: "Aussi à Froncles :",
+    note: (
+      <>
+        Tout sur les taupes et les erreurs à éviter : page{" "}<Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesFroncles = () => <RodentTownPage town={town} />;
 
 export default TaupesFroncles;

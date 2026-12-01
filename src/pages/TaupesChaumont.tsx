@@ -1,102 +1,189 @@
-import { Target } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import CityServicePage from "@/components/CityServicePage";
-import type { FaqItem } from "@/components/CityServicePage";
-import heroImage from "@/assets/service-taupes.jpg";
-import { LOCAL_BUSINESS } from "@/data/business";
-import { breadcrumbsFrom } from "@/components/Breadcrumbs";
+import { Building2, Droplets, FileText, Flower2, House, Landmark, Leaf, ShieldCheck, Trees, Trophy, Waves, Worm } from "lucide-react";
+import heroImage from "@/assets/taupe-hero.jpg";
+import RodentTownPage, { RodentTown } from "@/components/RodentTownPage";
+import { textLink } from "@/components/ServiceBlocks";
 
-const TITLE = "Taupier à Chaumont (52) : piégeage de taupes | Devis gratuit";
-const DESCRIPTION = "Les taupes ruinent votre pelouse à Chaumont ou Brottes ? Un piégeur agréé s'en occupe, sans produit chimique. Devis gratuit : 07 65 25 67 92.";
-const URL = "https://gf-nuisibles.fr/taupes-chaumont";
-
-const FAQ_ITEMS: FaqItem[] = [
-  { question: "Une dizaine de taupinières signifie-t-elle dix taupes ?", answer: "Non. Une seule taupe peut produire plusieurs monticules en utilisant son réseau de galeries. Le repérage des passages actifs est plus utile que le simple comptage des taupinières pour préparer le piégeage." },
-  { question: "Intervenez-vous dans les jardins de Brottes et du Cavalier ?", answer: "Oui, GF Nuisibles dessert ces secteurs de Chaumont ainsi que les autres quartiers. Précisez l’adresse du terrain, sa surface approximative et les conditions d’accès pour préparer la visite depuis Montsaon." },
-  { question: "Le piégeage des taupes utilise-t-il des produits chimiques ?", answer: "La méthode proposée repose sur des pièges mécaniques, sans produit chimique. Cela ne dispense pas de précautions : ne manipulez pas les dispositifs et tenez les enfants et animaux éloignés des zones signalées." },
-  { question: "Faut-il aplatir les taupinières avant votre venue ?", answer: "Évitez de remanier tout le terrain avant le diagnostic. Les déblais frais et les traces de circulation aident à repérer l’activité. Demandez les consignes adaptées au jardin lors de la prise de contact." },
-  { question: "Pouvez-vous garantir qu’aucune taupe ne reviendra ?", answer: "Non, une parcelle ouverte peut être recolonisée depuis les environs. Le devis précise le périmètre de l’intervention et le suivi prévu ; une protection définitive de tout le jardin ne doit pas être promise." },
-];
-
-const TaupesChaumont = () => {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      LOCAL_BUSINESS,
-      {
-        "@type": "Service", "url": URL, "name": "Taupier à Chaumont (52000) : taupes dans les jardins et pelouses", "description": DESCRIPTION,
-        "provider": { "@id": "https://gf-nuisibles.fr/#organization" },
-        "areaServed": { "@type": "City", "name": "Chaumont", "address": { "@type": "PostalAddress", "postalCode": "52000", "addressRegion": "Haute-Marne", "addressCountry": "FR" } }
+const town: RodentTown = {
+  kind: "moles",
+  city: "Chaumont",
+  postalCode: "52000",
+  region: "Haute-Marne",
+  slug: "/taupes-chaumont",
+  title: "Taupier à Chaumont (52) : piégeage de taupes | Devis gratuit",
+  description:
+    "Les taupes ruinent votre pelouse à Chaumont ou Brottes ? Un piégeur agréé s'en occupe, sans produit chimique. Devis gratuit : 07 65 25 67 92.",
+  hero: {
+    eyebrow: "Votre taupier à Chaumont",
+    text: "Des taupinières sur la pelouse, le potager soulevé ? Je repère les galeries actives et je piège, sans produit chimique.",
+    highlight: "Piégeur agréé, pièges mécaniques sans produit",
+    signsLabel: "Taupe, campagnol ou rat taupier ? Faire la différence",
+    image: heroImage,
+    imageAlt: "Taupe en gros plan, pelage noir et grandes pattes roses",
+    imageClassName: "max-lg:brightness-75",
+  },
+  reviews: ["bromann", "muller", "jc"],
+  why: {
+    title: "Pourquoi une taupe s'installe-t-elle dans votre jardin ?",
+    intro: "Elle ne s'intéresse ni à vos légumes ni à vos fleurs : elle chasse les vers de terre. Un jardin vivant est pour elle un garde-manger.",
+    items: [
+      { icon: Worm, title: "Des vers de terre", text: "une terre riche et vivante la nourrit toute l'année. C'est plutôt bon signe pour votre sol." },
+      { icon: Droplets, title: "Un sol souple", text: "une pelouse arrosée ou un fond de vallée se creusent sans effort." },
+      { icon: Leaf, title: "Un coin tranquille", text: "un jardin peu piétiné, une lisière, un verger où personne ne passe." },
+      { icon: Trees, title: "Le voisinage", text: "un pré, un bois ou un terrain vague à côté : une galerie vide est vite reprise." },
+    ],
+  },
+  how: {
+    title: "Comment se débarrasser des taupes efficacement ?",
+    intro: "Aplatir les taupinières ou verser un produit dans les trous ne sert à rien : la taupe reste. Ce qui marche, c'est un piège bien placé dans la bonne galerie.",
+    steps: [
+      { title: "Je repère les galeries actives", text: "Toutes ne servent plus. Je cherche la terre fraîche et les passages empruntés chaque jour, souvent le long d'une haie ou d'une allée." },
+      { title: "Je pose des pièges mécaniques", text: "Dans le passage principal, sans odeur ni produit chimique, et signalés pour que personne n'y touche." },
+      { title: "Je contrôle et je retire", text: "Je relève les pièges, je les déplace si besoin, et je retire tout le matériel quand l'activité s'arrête." },
+    ],
+    after: (
+      <>
+        Entre deux passages, gardez les enfants et les animaux loin des zones signalées. Tout savoir sur la page{" "}
+        <Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
+      </>
+    ),
+  },
+  where: {
+    intro: "Pavillons, jardins de ville ou espaces verts : voici où je pose le plus de pièges à Chaumont.",
+    items: [
+      { icon: House, title: "Brottes", text: "pelouses de pavillons, potagers et haies : le terrain idéal pour une taupe." },
+      { icon: Building2, title: "Le Cavalier et La Rochotte", text: "espaces verts au pied des immeubles, que le bailleur fait entretenir." },
+      { icon: Landmark, title: "Centre et quartier Foch", text: "jardins de ville clos et cours plantées, où une seule taupe se remarque vite." },
+      { icon: Waves, title: "Vallée de la Suize", text: "fonds humides et jardins au bord de l'eau : un sol souple, plein de vers." },
+      { icon: Flower2, title: "Chamarandes-Choignes et Brethenay", text: "grands terrains, vergers et prairies en bord de village." },
+      { icon: Trophy, title: "Stades et cimetières", text: "un sol bosselé, avec un vrai risque de chute pour les joueurs et les visiteurs." },
+    ],
+  },
+  price: {
+    paragraphs: [
+      "Il n'y a pas de tarif unique : le prix dépend de la surface, de l'étendue des galeries et du nombre de contrôles. Quelques taupinières groupées sur une pelouse ne demandent pas le même travail qu'un verger entier.",
+      "Je regarde d'abord le terrain, puis vous recevez le prix et le nombre de passages prévus, avant de vous engager.",
+    ],
+    aside: {
+      icon: FileText,
+      title: "Le prix avant le premier piège",
+      text: "Le devis est gratuit et dit ce qu'il comprend. Le déplacement vous est annoncé dès votre appel.",
+    },
+  },
+  local: [
+    {
+      kind: "compare",
+      target: true,
+      title: "Taupe, campagnol ou rat taupier : comment savoir ?",
+      intro: "Les traces se ressemblent, mais ce ne sont pas les mêmes animaux, ni le même traitement.",
+      heads: ["La taupe", "Campagnol ou rat taupier"],
+      rows: [
+        { label: "Les monticules", left: "En dôme, ronds, de terre fine, sans trou visible.", right: "Plus plats et irréguliers, souvent avec un trou ouvert à côté." },
+        { label: "Ce qu'il mange", left: "Des vers et des larves. Elle ne touche pas à vos légumes.", right: "Des racines, des bulbes, des carottes, les racines des arbres fruitiers." },
+        { label: "Les dégâts", left: "Gazon soulevé, semis déchaussés, tonte difficile.", right: "Plantes qui fanent d'un coup, jeunes arbres qui penchent ou se déracinent." },
+        { label: "La solution", left: "Le piégeage dans la galerie.", right: "Un autre traitement : c'est un rongeur." },
+      ],
+      after: (
+        <>
+          Des racines ou des légumes rongés par en dessous ? Ce n'est sans doute pas une taupe : voyez la{" "}
+          <Link to="/deratisation-chaumont" className={textLink}>dératisation à Chaumont</Link>.
+        </>
+      ),
+    },
+    {
+      kind: "dos",
+      title: "Avant ma visite : les bons gestes",
+      intro: "Ce que vous faites avant mon passage m'aide à trouver plus vite les bonnes galeries.",
+      yes: [
+        { text: "Laissez les taupinières fraîches telles quelles : ce sont elles qui me guident." },
+        { text: "Notez où la terre remonte, et depuis quand." },
+        { text: "Signalez les tuyaux d'arrosage, les câbles enterrés et le robot de tonte." },
+        { text: "Prévenez-moi si un chien ou un chat circule dans le jardin." },
+      ],
+      no: [
+        { text: "Aplatir et ratisser tout le terrain : les traces fraîches disparaissent." },
+        { text: "Verser de l'essence, de la javel ou des produits dans les trous : ils polluent le sol." },
+        { text: "Compter sur les appareils à ultrasons : la taupe s'y habitue ou creuse un peu plus loin." },
+        { text: "Toucher ou déplacer les pièges entre deux passages." },
+      ],
+    },
+    {
+      kind: "levels",
+      title: "À quelle saison les taupes sont-elles le plus visibles ?",
+      intro: "La taupe n'hiberne pas : elle creuse toute l'année. Mais ses taupinières ne se voient pas autant selon la saison.",
+      items: [
+        { title: "Printemps", text: "Les mâles cherchent les femelles et creusent beaucoup. Les petits naissent au nid." },
+        { title: "Été", text: "Quand le sol sèche, la taupe descend plus profond : on la voit moins, mais elle est toujours là." },
+        { title: "Automne", text: "Avec les pluies, la terre redevient souple et les taupinières réapparaissent partout." },
+        { title: "Hiver", text: "Elle continue à creuser, même sous la neige. Les monticules frais se repèrent bien." },
+      ],
+    },
+    {
+      kind: "text",
+      title: "Communes, clubs, campings : on s'organise",
+      paragraphs: [
+        "Un terrain de football bosselé, des allées de cimetière soulevées, une pelouse de camping trouée : les taupes posent aussi un problème de sécurité pour le public.",
+        <>
+          Je pose les pièges aux heures creuses et je signale chaque zone. Pour une commune, je fournis un devis pour engager la dépense et je facture par Chorus Pro.{" "}
+          <Link to="/deratisation-collectivites" className={textLink}>Voir l'offre pour les communes</Link>.
+        </>,
+      ],
+      aside: {
+        icon: ShieldCheck,
+        title: "Piégeur agréé",
+        text: "Je suis piégeur agréé et titulaire du Certibiocide (n° N0857 93).",
       },
-      { "@type": "BreadcrumbList", "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://gf-nuisibles.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Taupier", "item": "https://gf-nuisibles.fr/taupes" },
-        { "@type": "ListItem", "position": 3, "name": "Chaumont", "item": URL }
-      ] },
-      { "@type": "FAQPage", "mainEntity": FAQ_ITEMS.map((item) => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) }
-    ]
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={URL} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
-      <CityServicePage
-        breadcrumbs={breadcrumbsFrom(jsonLd)}
-        city="Chaumont"
-        department="Haute-Marne (52)"
-        serviceTitle={"Taupier à Chaumont (52000) : taupes dans les jardins et pelouses"}
-        icon={<Target className="h-8 w-8" />}
-        heroImage={heroImage}
-        metaDescription={DESCRIPTION}
-        serviceCallTitle={"TAUPINIÈRES DANS VOTRE JARDIN À CHAUMONT ?"}
-        serviceCallSubtitle={"REPÉRER LES GALERIES ACTIVES AVANT DE PIÉGER"}
-        intro={"Des monticules de terre réapparaissent sur votre pelouse à Chaumont ou Brottes ? GF Nuisibles propose un service de taupier à Chaumont (52000), en Haute-Marne, fondé sur le repérage des galeries et le piégeage mécanique. Le nombre de taupinières ne correspond pas au nombre de taupes : un même animal peut circuler dans un réseau étendu. Avant de choisir une action, il faut distinguer une galerie active d’une ancienne trace et vérifier l’animal concerné."}
-        expertise={"Basée à Montsaon, l’entreprise dessert les jardins de particuliers et les terrains professionnels du secteur chaumontais. Le repérage tient compte de la surface, des zones récemment remuées et des usages du terrain. Le piégeage mécanique ne nécessite pas de produit chimique, mais les pièges restent des dispositifs à ne pas manipuler. Les enfants et les animaux doivent être tenus à l’écart des zones indiquées."}
-        method={"L’examen du terrain recherche les galeries fréquentées et les points adaptés à la pose. Les pièges mécaniques sont installés dans le réseau identifié, puis contrôlés selon le protocole convenu. Les conditions d’accès au jardin et le suivi sont définis dans le devis. Nous expliquons les précautions et les signes à surveiller après le passage : le terrain reste ouvert à une éventuelle recolonisation."}
-        localContext={{ title: "Des jardins de Brottes aux parcelles des quartiers chaumontais", content: <>
-<p>{"À Brottes, au Cavalier ou à Foch, précisez si les taupinières concernent une pelouse, un potager ou un verger. Les limites du terrain, les plantations et les zones de passage déterminent où rechercher les galeries. La présence de taupes se constate sur la parcelle : elle ne se déduit pas du seul nom du quartier ou de la proximité d’un espace vert."}</p>
-<p>{"Le jardin Agathe Roullot et le viaduc de Chaumont, au-dessus de la vallée de la Suize, sont des repères du cadre paysager local, pas des références clients. Pour votre terrain à Chaumont, en direction de Chamarandes-Choignes ou des communes voisines, indiquez les accès et les zones utilisées par le public. Un jardin privé et un espace partagé ne s’organisent pas de la même manière."}</p>
-<p>Pour situer ces lieux, consultez le <a className="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="https://www.ville-chaumont.fr/decouvrir-chaumont/tourisme-et-patrimoine/" target="_blank" rel="noopener noreferrer">patrimoine présenté par la Ville de Chaumont</a>.</p>
-        </> }}
-        neighborhoods={{ title: "Secteurs desservis à Chaumont (52000)", intro: "Ces repères permettent de situer votre demande, sans présumer de la présence de nuisibles dans un quartier. Chamarandes-Choignes et Treix sont des communes voisines, distinctes de Chaumont.", items: ["Centre historique, basilique Saint-Jean-Baptiste et donjon", "Cavalier", "Foch", "La Rochotte", "Brottes", "Secteur gare et viaduc", "La Vendue et la Dame Huguenotte"] }}
-        extraSections={[
-          { title: "Taupes ou campagnols : ne pas se fier seulement aux monticules", content: <>
-<p>{"La taupe se nourrit notamment de vers de terre et d’invertébrés ; des racines rongées peuvent orienter vers un autre animal, comme un campagnol. La forme des déblais et l’organisation des galeries apportent des indices, mais ne remplacent pas le repérage. Décrivez les dégâts, leur localisation et leur évolution avant de demander un traitement."}</p>
-<p>{"Ne versez pas de carburant, de produits ménagers ou de substances improvisées dans les galeries. Ces pratiques peuvent contaminer le sol et exposer les personnes ou les animaux, sans résoudre la cause du problème. Évitez aussi de bouleverser tout le réseau avant la visite, ce qui rend le repérage plus difficile."}</p>
-          </> },
-          { title: "Préparer la visite du taupier et le suivi du terrain", content: <>
-<p>{"Indiquez la surface approximative, les premières dates d’apparition et les endroits où de la terre fraîche est visible. Des photos prises depuis le jardin peuvent aider. Signalez les arrosages enterrés, les câbles connus, les zones fréquentées par les enfants et la présence d’animaux avant la pose des pièges."}</p>
-<p>{"Le coût dépend de la surface, de la dispersion des galeries, de l’accès et des contrôles nécessaires. Le diagnostic et le devis sont gratuits. Demandez comment se déroule le suivi et quelles zones ne pas toucher pendant l’intervention. Aucune méthode ne peut garantir qu’une taupe ne reviendra jamais depuis un terrain voisin."}</p>
-          </> },
-          { title: "Votre demande à Chaumont et les communes voisines", content: <>
-<p>Découvrez les méthodes de notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes">service taupier en Haute-Marne</Link>. Pour votre adresse à Chaumont, <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/contact">demandez un diagnostic et un devis gratuits</Link> ou appelez le 07 65 25 67 92.</p>
-<p>Vous résidez plus au nord ou au sud de Chaumont ? Consultez nos pages <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-bologne">Taupier à Bologne</Link> et <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/taupes-nogent">Taupier à Nogent</Link>. Retrouvez également notre <Link className="font-semibold text-primary underline underline-offset-4 hover:text-accent" to="/zone-intervention">zone d’intervention</Link>.</p>
-          </> },
-        ]}
-        nearbyCities={{ title: "Nos pages locales près de Chaumont", items: [
-          { label: "Taupier à Bologne", to: "/taupes-bologne" },
-          { label: "Taupier à Nogent", to: "/taupes-nogent" },
-          { label: "Taupier à Châteauvillain", to: "/taupes-chateauvillain" },
-          { label: "Taupier à Semoutiers-Montsaon", to: "/taupes-semoutiers-montsaon" },
-        ] }}
-        faqItems={FAQ_ITEMS}
-        cta={"Taupier à Chaumont : contactez GF Nuisibles au 07 65 25 67 92 pour un diagnostic et un devis gratuits adaptés à votre situation."}
-      />
-    </>
-  );
+    },
+  ],
+  call: {
+    title: "Des taupes à Chaumont ?",
+    text: "Dites-moi la surface du terrain et depuis quand les taupinières apparaissent : je vous propose une date.",
+    contactLabel: "Devis gratuit",
+  },
+  faq: [
+    {
+      question: "Quel est le prix d'un taupier à Chaumont ?",
+      answer: "Il dépend de la surface, de l'étendue des galeries et du nombre de contrôles. Je regarde le terrain, puis vous recevez un devis gratuit avec le prix exact, avant le premier piège.",
+    },
+    {
+      question: "Dix taupinières, est-ce dix taupes ?",
+      answer: "Non. Une seule taupe peut faire de nombreux monticules dans son réseau de galeries. Ce qui compte, c'est de trouver les passages qu'elle utilise chaque jour.",
+    },
+    {
+      question: "Le piégeage utilise-t-il des produits chimiques ?",
+      answer: "Non. Je pose des pièges mécaniques, sans aucun produit. Il faut seulement tenir les enfants et les animaux à l'écart des zones signalées.",
+    },
+    {
+      question: "Combien de temps dure le piégeage ?",
+      answer: "Cela dépend du terrain et du nombre de taupes : de quelques jours à quelques semaines, avec des contrôles réguliers. Le nombre de passages prévus est indiqué dans le devis.",
+    },
+    {
+      question: "Une taupe peut-elle revenir ?",
+      answer: "Oui, depuis un terrain voisin : une galerie libre est vite reprise. Surveillez la terre fraîche : les premières taupinières se traitent plus vite qu'un réseau installé.",
+    },
+    {
+      question: "Intervenez-vous autour de Chaumont ?",
+      answer: "Oui : Chamarandes-Choignes, Brethenay, Condes, Riaucourt, Treix, Jonchery, Euffigneix, Verbiesles, Luzy-sur-Marne, Semoutiers-Montsaon et les autres communes du secteur. Joignable 7j/7, de 7h à 23h, au 07 65 25 67 92.",
+    },
+  ],
+  nearby: {
+    intro: "Basé aux portes de Chaumont, je pose mes pièges partout en Haute-Marne.",
+    links: [
+      { label: "Taupier Langres", to: "/taupes-langres" },
+      { label: "Taupier Saint-Dizier", to: "/taupes-saint-dizier" },
+      { label: "Taupier Bologne", to: "/taupes-bologne" },
+      { label: "Taupier Nogent", to: "/taupes-nogent" },
+    ],
+    also: "Un autre nuisible à Chaumont ?",
+    note: (
+      <>
+        Des carottes mangées par en dessous ? Pensez au campagnol, un rongeur : voyez la{" "}
+        <Link to="/deratisation-chaumont" className={textLink}>dératisation à Chaumont</Link>.
+      </>
+    ),
+  },
 };
+
+const TaupesChaumont = () => <RodentTownPage town={town} />;
 
 export default TaupesChaumont;

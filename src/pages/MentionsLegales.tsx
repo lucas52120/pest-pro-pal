@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import SEO from "@/components/SEO";
+import { openConsentBanner } from "@/lib/googleAds";
 import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
 
 const MentionsLegales = () => {
@@ -17,7 +18,7 @@ const MentionsLegales = () => {
       <Navbar />
       <section className="bg-primary pb-16 pt-32">
         <div className="container-narrow px-4">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="mb-4 font-heading text-4xl font-extrabold text-primary-foreground md:text-5xl">
               Mentions Légales
             </h1>
@@ -30,10 +31,11 @@ const MentionsLegales = () => {
           <div>
             <h2 className="font-heading text-2xl font-bold text-primary">Éditeur du site</h2>
             <p className="text-muted-foreground">
-              <strong>GF Nuisibles</strong> — Micro-entreprise<br />
+              <strong>Lucas Graja EI</strong> (entrepreneur individuel, micro-entreprise), nom commercial <strong>GF Nuisibles</strong><br />
               SIRET : 91180982000010<br />
-              Siège social : 27 rue Principale, 52000 Semoutiers-Montsaon<br />
-              Directeur de la publication : <strong>Graja Lucas</strong>
+              TVA non applicable, article 293 B du CGI<br />
+              Siège : 27 Rue Principale à Montsaon, 52000 Semoutiers-Montsaon<br />
+              Directeur de la publication : <strong>Lucas Graja</strong>
             </p>
           </div>
 
@@ -65,7 +67,7 @@ const MentionsLegales = () => {
           <div id="donnees-personnelles" className="scroll-mt-28">
             <h2 className="font-heading text-2xl font-bold text-primary">Données personnelles</h2>
             <p className="text-muted-foreground">
-              <strong>Responsable du traitement :</strong> GF Nuisibles, Lucas Graja, 27 rue Principale, 52000 Semoutiers-Montsaon, <a href="mailto:contact@gf-nuisibles.fr" className="text-accent hover:underline">contact@gf-nuisibles.fr</a>.
+              <strong>Responsable du traitement :</strong> GF Nuisibles, Lucas Graja, 27 Rue Principale à Montsaon, 52000 Semoutiers-Montsaon, <a href="mailto:contact@gf-nuisibles.fr" className="text-accent hover:underline">contact@gf-nuisibles.fr</a>.
             </p>
             <p className="text-muted-foreground">
               <strong>Données collectées :</strong> nom, téléphone, e-mail (facultatif), type de nuisible et message saisis dans le formulaire de contact.
@@ -90,10 +92,20 @@ const MentionsLegales = () => {
             </p>
           </div>
 
-          <div>
+          <div id="cookies" className="scroll-mt-28">
             <h2 className="font-heading text-2xl font-bold text-primary">Cookies</h2>
             <p className="text-muted-foreground">
-              Le site gf-nuisibles.fr n'utilise pas de cookies publicitaires ni de mesure d'audience. Seuls des éléments techniques nécessaires au bon fonctionnement du site peuvent être déposés ; ils ne nécessitent pas de consentement. Si un outil de mesure d'audience était ajouté, cette page serait mise à jour et votre accord serait demandé si nécessaire.
+              <strong>Google Ads, seulement avec votre accord.</strong> Si vous cliquez sur « Tout accepter » dans le bandeau, le site charge la balise Google Ads (Google Ireland Ltd). Elle dépose un cookie (_gcl_au, conservé 90 jours) qui permet de savoir si un appel ou une demande de devis vient d'une annonce. Si vous refusez, aucun cookie publicitaire n'est déposé et la balise n'est pas chargée.
+            </p>
+            <p className="text-muted-foreground">
+              <strong>Votre choix</strong> est enregistré dans votre navigateur pendant 6 mois, puis le bandeau vous est proposé de nouveau. Vous pouvez le modifier à tout moment :{" "}
+              <button type="button" onClick={openConsentBanner} className="font-semibold text-accent hover:underline">
+                modifier mon choix
+              </button>
+              , ou avec le lien « Gérer les cookies » en bas de chaque page.
+            </p>
+            <p className="text-muted-foreground">
+              Aucun outil de mesure d'audience n'est utilisé sur le site.
             </p>
           </div>
         </div>

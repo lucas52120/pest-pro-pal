@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Bug, CircleCheck, CircleX, LucideIcon, Rat, Zap } from "lucide-react";
+import { Bird, Bug, CircleCheck, CircleX, LucideIcon, Rat, Shovel, Zap } from "lucide-react";
 import openStation from "@/assets/poste-appat-ouvert.jpg";
 import gnawedBait from "@/assets/appat-entame.jpg";
 import facadeStation from "@/assets/poste-appat-facade.jpg";
@@ -14,6 +14,14 @@ import RodentSteps from "@/components/RodentSteps";
 import CockroachSteps from "@/components/CockroachSteps";
 import WaspSteps from "@/components/WaspSteps";
 import BedbugSteps from "@/components/BedbugSteps";
+import MoleSteps from "@/components/MoleSteps";
+import PigeonSteps from "@/components/PigeonSteps";
+import pigeonsRoof from "@/assets/pigeons-toit.jpg";
+import pigeonsLedge from "@/assets/pigeons-rebord.jpg";
+import pigeonTiles from "@/assets/service-depigeonnage.jpg";
+import moleHillsRow from "@/assets/taupinieres-ligne.jpg";
+import moleHill from "@/assets/taupinieres.jpg";
+import moleOut from "@/assets/taupe-sortie.jpg";
 import bugTraces from "@/assets/punaise-traces.jpg";
 import bugBackpack from "@/assets/punaise-bagage.jpg";
 import bugNymph from "@/assets/punaise-larve.jpg";
@@ -110,6 +118,48 @@ const KINDS = {
       { src: nestEntrance, alt: "Nid de guêpes en papier gris avec son trou d'entrée" },
       { src: nestTreated, alt: "Nid de frelons sous une toiture, traité avec une perche", className: "object-[50%_35%]" },
       { src: nestTree, alt: "Gros nid de frelons accroché dans un arbre sans feuilles" },
+    ] as KindPhoto[] | null,
+    howFirst: true,
+  },
+  moles: {
+    service: "Piégeage des taupes",
+    serviceType: "Piégeage de taupes",
+    parent: { name: "Taupes", url: "https://gf-nuisibles.fr/taupes" },
+    h1: (city: string, cp: string) => `Taupier à ${city} (${cp})\u00a0: piégeage des taupes`,
+    pests: "les taupes",
+    whereTitle: (city: string) => `Où les taupes font-elles le plus de dégâts à ${city} ?`,
+    faqTitle: (city: string) => `Vos questions sur les taupes à ${city}`,
+    priceTitle: (city: string) => `Quel est le prix d'un taupier à ${city} ?`,
+    expert: "Un taupier",
+    price: "Devis gratuit, prix annoncé avant le piégeage" as string | undefined,
+    minPrice: undefined as number | undefined,
+    icon: Shovel,
+    Steps: MoleSteps,
+    photos: [
+      { src: moleHillsRow, alt: "Une rangée de taupinières de terre fraîche sur une pelouse" },
+      { src: moleHill, alt: "Taupinière de terre noire au milieu d'une pelouse couverte de feuilles" },
+      { src: moleOut, alt: "Taupe sortant de terre, ses grandes pattes avant bien visibles" },
+    ] as KindPhoto[] | null,
+    howFirst: true,
+  },
+  pigeons: {
+    service: "Dépigeonnage",
+    serviceType: "Dépigeonnage : protection anti-pigeons",
+    parent: { name: "Dépigeonnage", url: "https://gf-nuisibles.fr/depigeonnage" },
+    h1: (city: string, cp: string) => `Dépigeonnage à ${city} (${cp})\u00a0: protection anti-pigeons`,
+    pests: "les pigeons",
+    whereTitle: (city: string) => `Où les pigeons s'installent-ils à ${city} ?`,
+    faqTitle: (city: string) => `Vos questions sur les pigeons à ${city}`,
+    priceTitle: (city: string) => `Quel est le prix d'un dépigeonnage à ${city} ?`,
+    expert: "Un spécialiste anti-pigeons",
+    price: "Devis gratuit, prix annoncé avant la pose" as string | undefined,
+    minPrice: undefined as number | undefined,
+    icon: Bird,
+    Steps: PigeonSteps,
+    photos: [
+      { src: pigeonsRoof, alt: "Pigeons posés sur une lucarne et le bord d'un toit" },
+      { src: pigeonsLedge, alt: "Deux pigeons posés sur le rebord d'une fenêtre ancienne" },
+      { src: pigeonTiles, alt: "Pigeon posé sur des tuiles rouges, immeubles en arrière-plan" },
     ] as KindPhoto[] | null,
     howFirst: true,
   },

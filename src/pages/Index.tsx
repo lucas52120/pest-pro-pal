@@ -26,13 +26,13 @@ import Reassurance from "@/components/Reassurance";
 import GoogleReviews from "@/components/GoogleReviews";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { Callout, FaqList, PlaceGrid, Section, ServiceStep, StepRow, textLink } from "@/components/ServiceBlocks";
+import { Callout, CityPills, FaqList, PlaceGrid, Section, ServiceStep, StepRow, textLink } from "@/components/ServiceBlocks";
 import { LOCAL_BUSINESS } from "@/data/business";
 import { CITIES } from "@/data/cities";
 import { seasonContent, useSeason } from "@/data/seasons";
 import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
 
-const TITLE = "Anti-nuisibles Chaumont et Haute-Marne (52) | GF Nuisibles";
+const TITLE = "Dératisation, anti-nuisibles Haute-Marne (52) | GF Nuisibles";
 const DESCRIPTION =
   "Rats, guêpes, cafards, punaises de lit, taupes ou pigeons ? Un artisan local intervient partout en Haute-Marne, 7j/7. Devis gratuit : 07 65 25 67 92.";
 const SITE_URL = "https://gf-nuisibles.fr";
@@ -62,6 +62,15 @@ const CLIENTS = [
 ];
 
 const MAIN_CITIES = ["Chaumont", "Langres", "Saint-Dizier", "Joinville", "Nogent", "Bourbonne-les-Bains"];
+
+/** Every town rat page, so Google reaches them from the home page too. */
+const RAT_TOWNS = [
+  ["Chaumont", "chaumont"], ["Langres", "langres"], ["Saint-Dizier", "saint-dizier"], ["Joinville", "joinville"],
+  ["Nogent", "nogent"], ["Bourbonne-les-Bains", "bourbonne-les-bains"], ["Wassy", "wassy"], ["Bologne", "bologne"],
+  ["Montier-en-Der", "montier-en-der"], ["Chalindrey", "chalindrey"], ["Froncles", "froncles"], ["Châteauvillain", "chateauvillain"],
+  ["Arc-en-Barrois", "arc-en-barrois"], ["Semoutiers-Montsaon", "semoutiers-montsaon"], ["Bar-sur-Aube", "bar-sur-aube"],
+  ["Troyes", "troyes"], ["Neufchâteau", "neufchateau"],
+].map(([name, slug]) => ({ label: `Dératisation ${name}`, to: `/deratisation-${slug}` }));
 
 const FAQ_ITEMS = [
   {
@@ -211,6 +220,8 @@ const Index = () => {
                 </div>
               ))}
           </div>
+          <h3 className="mb-4 mt-10 font-heading text-lg font-bold text-primary">La dératisation dans votre ville</h3>
+          <CityPills links={RAT_TOWNS} />
           <p className="mt-8 leading-relaxed text-muted-foreground">
             Votre commune n'est pas dans la liste ? Votre{" "}
             <Link to="/deratisation" className={textLink}>dératiseur en Haute-Marne</Link> se déplace aussi dans les villages :{" "}
