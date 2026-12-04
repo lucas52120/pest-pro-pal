@@ -11,6 +11,7 @@ export const CITIES: CityEntry[] = [
     { label: "Cafards & Blattes", to: "/cafards-blattes-chaumont" },
     { label: "Punaises de lit", to: "/punaises-de-lit-chaumont" },
     { label: "Désinsectisation", to: "/desinsectisation-chaumont" },
+    { label: "Chenilles processionnaires", to: "/chenilles-processionnaires-chaumont" },
   ]},
   { name: "Langres", links: [
     { label: "Dératisation", to: "/deratisation-langres" },
@@ -20,6 +21,7 @@ export const CITIES: CityEntry[] = [
     { label: "Cafards & Blattes", to: "/cafards-blattes-langres" },
     { label: "Punaises de lit", to: "/punaises-de-lit-langres" },
     { label: "Désinsectisation", to: "/desinsectisation-langres" },
+    { label: "Chenilles processionnaires", to: "/chenilles-processionnaires-langres" },
   ]},
   { name: "Nogent", links: [
     { label: "Dératisation", to: "/deratisation-nogent" },
@@ -36,6 +38,7 @@ export const CITIES: CityEntry[] = [
     { label: "Cafards & Blattes", to: "/cafards-blattes-saint-dizier" },
     { label: "Punaises de lit", to: "/punaises-de-lit-saint-dizier" },
     { label: "Désinsectisation", to: "/desinsectisation-saint-dizier" },
+    { label: "Chenilles processionnaires", to: "/chenilles-processionnaires-saint-dizier" },
   ]},
   { name: "Joinville", links: [
     { label: "Dératisation", to: "/deratisation-joinville" },

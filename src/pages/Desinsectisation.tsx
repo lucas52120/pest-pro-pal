@@ -415,7 +415,8 @@ const Desinsectisation = () => (
         <p className="mt-8 leading-relaxed text-muted-foreground">
           <strong className="text-primary">Un autre nuisible ?</strong> Voyez aussi la{" "}
           <Link to="/deratisation" className={textLink}>dératisation en Haute-Marne</Link>, le{" "}
-          <Link to="/depigeonnage" className={textLink}>dépigeonnage</Link> ou le{" "}
+          <Link to="/depigeonnage" className={textLink}>dépigeonnage</Link>, les{" "}
+          <Link to="/chenilles-processionnaires" className={textLink}>chenilles processionnaires</Link> ou le{" "}
           <Link to="/taupes" className={textLink}>piégeage des taupes</Link>.
         </p>
         <Link to="/zone-intervention" className={`mt-6 inline-flex items-center gap-2 ${textLink}`}>

@@ -454,7 +454,8 @@ const GuepesFrelons = () => (
           <Link to="/deratisation" className={textLink}>dératiseur en Haute-Marne</Link>, le{" "}
           <Link to="/cafards-blattes" className={textLink}>traitement des cafards et blattes</Link>, les{" "}
           <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, la{" "}
-          <Link to="/desinsectisation" className={textLink}>désinsectisation</Link>, le{" "}
+          <Link to="/desinsectisation" className={textLink}>désinsectisation</Link>, les{" "}
+          <Link to="/chenilles-processionnaires" className={textLink}>chenilles processionnaires</Link>, le{" "}
           <Link to="/depigeonnage" className={textLink}>dépigeonnage</Link> ou le{" "}
           <Link to="/taupes" className={textLink}>piégeage des taupes</Link>.
         </p>

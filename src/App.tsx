@@ -11,6 +11,10 @@ import GuepesFrelons from "./pages/GuepesFrelons.tsx";
 import Taupes from "./pages/Taupes.tsx";
 import CafardsBlattes from "./pages/CafardsBlattes.tsx";
 import Desinsectisation from "./pages/Desinsectisation.tsx";
+import ChenillesProcessionnaires from "./pages/ChenillesProcessionnaires.tsx";
+import ChenillesProcessionnairesChaumont from "./pages/ChenillesProcessionnairesChaumont.tsx";
+import ChenillesProcessionnairesLangres from "./pages/ChenillesProcessionnairesLangres.tsx";
+import ChenillesProcessionnairesSaintDizier from "./pages/ChenillesProcessionnairesSaintDizier.tsx";
 import DesinsectisationChaumont from "./pages/DesinsectisationChaumont.tsx";
 import DesinsectisationLangres from "./pages/DesinsectisationLangres.tsx";
 import DesinsectisationSaintDizier from "./pages/DesinsectisationSaintDizier.tsx";
@@ -155,6 +159,10 @@ const App = ({ Router = BrowserRouter, routerProps = {} }: AppProps) => (
           <Route path="/taupes" element={<Taupes />} />
           <Route path="/cafards-blattes" element={<CafardsBlattes />} />
           <Route path="/desinsectisation" element={<Desinsectisation />} />
+          <Route path="/chenilles-processionnaires" element={<ChenillesProcessionnaires />} />
+          <Route path="/chenilles-processionnaires-chaumont" element={<ChenillesProcessionnairesChaumont />} />
+          <Route path="/chenilles-processionnaires-langres" element={<ChenillesProcessionnairesLangres />} />
+          <Route path="/chenilles-processionnaires-saint-dizier" element={<ChenillesProcessionnairesSaintDizier />} />
           <Route path="/desinsectisation-chaumont" element={<DesinsectisationChaumont />} />
           <Route path="/desinsectisation-langres" element={<DesinsectisationLangres />} />
           <Route path="/desinsectisation-saint-dizier" element={<DesinsectisationSaintDizier />} />

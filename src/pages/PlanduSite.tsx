@@ -16,6 +16,7 @@ const GLOBAL_SERVICES: CityLink[] = [
   { label: "Dératisation", to: "/deratisation" },
   { label: "Guêpes & Frelons", to: "/guepes-frelons" },
   { label: "Dépigeonnage (B2B)", to: "/depigeonnage" },
+  { label: "Chenilles processionnaires", to: "/chenilles-processionnaires" },
   { label: "Taupes", to: "/taupes" },
   { label: "Régulation ESOD", to: "/regulation-esod" },
 ];

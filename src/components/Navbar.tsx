@@ -9,6 +9,7 @@ const serviceItems = [
   { label: "Cafards & Blattes", path: "/cafards-blattes" },
   { label: "Désinsectisation", path: "/desinsectisation" },
   { label: "Punaises de lit", path: "/punaises-de-lit" },
+  { label: "Chenilles processionnaires", path: "/chenilles-processionnaires" },
   { label: "Taupes", path: "/taupes" },
   { label: "Dépigeonnage", path: "/depigeonnage" },
 ];

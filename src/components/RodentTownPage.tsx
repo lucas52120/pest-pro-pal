@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Bird, Bug, CircleCheck, CircleX, LucideIcon, Rat, Shovel, Zap } from "lucide-react";
+import { Bird, Bug, CircleCheck, CircleX, LucideIcon, Rat, Shovel, TreePine, Zap } from "lucide-react";
 import openStation from "@/assets/poste-appat-ouvert.jpg";
 import gnawedBait from "@/assets/appat-entame.jpg";
 import facadeStation from "@/assets/poste-appat-facade.jpg";
@@ -17,6 +17,10 @@ import BedbugSteps from "@/components/BedbugSteps";
 import MoleSteps from "@/components/MoleSteps";
 import PigeonSteps from "@/components/PigeonSteps";
 import InsectSteps from "@/components/InsectSteps";
+import CaterpillarSteps from "@/components/CaterpillarSteps";
+import caterpillarPineNest from "@/assets/processionnaire-pin-nid.jpg";
+import caterpillarOakNest from "@/assets/processionnaire-chene-nid.jpg";
+import caterpillarProcession from "@/assets/processionnaire-hero.jpg";
 import triboliumPhoto from "@/assets/tribolium.jpg";
 import antsPhoto from "@/assets/fourmis-colonie.jpg";
 import pigeonsRoof from "@/assets/pigeons-toit.jpg";
@@ -184,6 +188,27 @@ const KINDS = {
       { src: triboliumPhoto, alt: "Tribolium, petit coléoptère brun-rouge qui vit dans la farine" },
       { src: antsPhoto, alt: "Colonie de fourmis rassemblée sur une dalle en béton" },
       { src: roachCrack, alt: "Blatte brune au bord d'une fissure dans le béton" },
+    ] as KindPhoto[] | null,
+    howFirst: true,
+  },
+  caterpillars: {
+    service: "Destruction de nids de chenilles processionnaires",
+    serviceType: "Lutte contre les chenilles processionnaires",
+    parent: { name: "Chenilles processionnaires", url: "https://gf-nuisibles.fr/chenilles-processionnaires" },
+    h1: (city: string, cp: string) => `Chenilles processionnaires à ${city} (${cp})\u00a0: retrait des nids`,
+    pests: "les chenilles processionnaires",
+    whereTitle: (city: string) => `Où trouve-t-on des chenilles processionnaires à ${city} ?`,
+    faqTitle: (city: string) => `Vos questions sur les chenilles processionnaires à ${city}`,
+    priceTitle: (city: string) => `Quel est le prix pour enlever un nid de chenilles processionnaires à ${city} ?`,
+    expert: "Un spécialiste des chenilles processionnaires",
+    price: "Devis gratuit, prix annoncé avant l'intervention" as string | undefined,
+    minPrice: undefined as number | undefined,
+    icon: TreePine,
+    Steps: CaterpillarSteps,
+    photos: [
+      { src: caterpillarPineNest, alt: "Nid soyeux de chenilles processionnaires au bout d'une branche de pin" },
+      { src: caterpillarOakNest, alt: "Nid de chenilles processionnaires du chêne collé contre le tronc d'un chêne" },
+      { src: caterpillarProcession, alt: "Chenilles processionnaires en file indienne sur un rocher" },
     ] as KindPhoto[] | null,
     howFirst: true,
   },

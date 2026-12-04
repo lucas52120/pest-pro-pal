@@ -43,6 +43,7 @@ const Footer = () => {
               <li><Link to="/cafards-blattes" className="hover:text-accent">Cafards &amp; Blattes</Link></li>
               <li><Link to="/desinsectisation" className="hover:text-accent">Désinsectisation</Link></li>
               <li><Link to="/punaises-de-lit" className="hover:text-accent">Punaises de lit</Link></li>
+              <li><Link to="/chenilles-processionnaires" className="hover:text-accent">Chenilles processionnaires</Link></li>
               <li><Link to="/taupes" className="hover:text-accent">Taupes</Link></li>
               <li><Link to="/depigeonnage" className="hover:text-accent">Dépigeonnage</Link></li>
               <li><Link to="/deratisation" className="hover:text-accent">Dératisation</Link></li>

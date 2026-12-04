@@ -10,6 +10,7 @@ const SERVICES = [
   { label: "Dératisation", to: "/deratisation" },
   { label: "Cafards & Blattes", to: "/cafards-blattes" },
   { label: "Désinsectisation", to: "/desinsectisation" },
+  { label: "Chenilles processionnaires", to: "/chenilles-processionnaires" },
   { label: "Taupes", to: "/taupes" },
   { label: "Dépigeonnage", to: "/depigeonnage" },
   { label: "Régulation ESOD", to: "/regulation-esod" },

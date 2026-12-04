@@ -131,6 +131,7 @@ const ZoneIntervention = () => {
               <Link to="/guepes-frelons" className="underline underline-offset-4 hover:text-accent">guêpes et frelons</Link>,{" "}
               <Link to="/cafards-blattes" className="underline underline-offset-4 hover:text-accent">cafards et blattes</Link>,{" "}
               <Link to="/desinsectisation" className="underline underline-offset-4 hover:text-accent">désinsectisation</Link>,{" "}
+              <Link to="/chenilles-processionnaires" className="underline underline-offset-4 hover:text-accent">chenilles processionnaires</Link>,{" "}
               <Link to="/taupes" className="underline underline-offset-4 hover:text-accent">taupes</Link> et{" "}
               <Link to="/depigeonnage" className="underline underline-offset-4 hover:text-accent">dépigeonnage</Link>, 7j/7, week-ends et jours fériés compris.
             </p>

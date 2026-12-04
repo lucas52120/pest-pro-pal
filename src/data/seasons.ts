@@ -8,6 +8,7 @@ import carteCafards from "@/assets/carte-cafards.jpg";
 import cartePunaises from "@/assets/carte-punaises.jpg";
 import carteDesinsectisation from "@/assets/carte-desinsectisation.jpg";
 import carteTaupes from "@/assets/carte-taupes.jpg";
+import carteChenilles from "@/assets/carte-chenilles.jpg";
 import cartePigeons from "@/assets/carte-pigeons.jpg";
 import carteRagondin from "@/assets/carte-ragondin.jpg";
 
@@ -61,6 +62,14 @@ const SERVICES = {
     image: carteDesinsectisation,
     alt: "Tribolium, petit coléoptère brun-rouge qui vit dans la farine",
   },
+  chenilles: {
+    title: "Chenilles processionnaires",
+    text: "Un nid blanc dans un pin, des chenilles en file dans le jardin ? Retrait des nids et écopièges, avant les processions.",
+    link: "Destruction de nids de chenilles processionnaires",
+    path: "/chenilles-processionnaires",
+    image: carteChenilles,
+    alt: "Nid soyeux de chenilles processionnaires au bout d'une branche de pin",
+  },
   taupes: {
     title: "Taupes",
     text: "De nouvelles taupinières chaque matin ? Un piégeur agréé s'en occupe, sans produit chimique.",
@@ -98,7 +107,7 @@ interface SeasonContent {
 
 const SEASONS: Record<Season, SeasonContent> = {
   hiver: {
-    order: ["rats", "cafards", "punaises", "desinsectisation", "pigeons", "taupes", "guepes", "esod"],
+    order: ["rats", "cafards", "punaises", "chenilles", "desinsectisation", "pigeons", "taupes", "guepes", "esod"],
     current: 3,
     hero: {
       image: heroHiver,
@@ -109,7 +118,7 @@ const SEASONS: Record<Season, SeasonContent> = {
     },
   },
   printemps: {
-    order: ["taupes", "rats", "guepes", "desinsectisation", "pigeons", "cafards", "punaises", "esod"],
+    order: ["taupes", "rats", "guepes", "chenilles", "desinsectisation", "pigeons", "cafards", "punaises", "esod"],
     current: 3,
     hero: {
       image: heroPrintemps,
@@ -120,7 +129,7 @@ const SEASONS: Record<Season, SeasonContent> = {
     },
   },
   ete: {
-    order: ["guepes", "rats", "taupes", "desinsectisation", "punaises", "cafards", "pigeons", "esod"],
+    order: ["guepes", "rats", "taupes", "desinsectisation", "chenilles", "punaises", "cafards", "pigeons", "esod"],
     current: 3,
     hero: {
       image: heroEte,
