@@ -16,6 +16,9 @@ import WaspSteps from "@/components/WaspSteps";
 import BedbugSteps from "@/components/BedbugSteps";
 import MoleSteps from "@/components/MoleSteps";
 import PigeonSteps from "@/components/PigeonSteps";
+import InsectSteps from "@/components/InsectSteps";
+import triboliumPhoto from "@/assets/tribolium.jpg";
+import antsPhoto from "@/assets/fourmis-colonie.jpg";
 import pigeonsRoof from "@/assets/pigeons-toit.jpg";
 import pigeonsLedge from "@/assets/pigeons-rebord.jpg";
 import pigeonTiles from "@/assets/service-depigeonnage.jpg";
@@ -160,6 +163,27 @@ const KINDS = {
       { src: pigeonsRoof, alt: "Pigeons posés sur une lucarne et le bord d'un toit" },
       { src: pigeonsLedge, alt: "Deux pigeons posés sur le rebord d'une fenêtre ancienne" },
       { src: pigeonTiles, alt: "Pigeon posé sur des tuiles rouges, immeubles en arrière-plan" },
+    ] as KindPhoto[] | null,
+    howFirst: true,
+  },
+  insects: {
+    service: "Désinsectisation",
+    serviceType: "Désinsectisation",
+    parent: { name: "Désinsectisation", url: "https://gf-nuisibles.fr/desinsectisation" },
+    h1: (city: string, cp: string) => `Désinsectisation à ${city} (${cp})\u00a0: traitement contre les insectes`,
+    pests: "les insectes",
+    whereTitle: (city: string) => `Où les insectes s'installent-ils à ${city} ?`,
+    faqTitle: (city: string) => `Vos questions sur la désinsectisation à ${city}`,
+    priceTitle: (city: string) => `Quel est le prix d'une désinsectisation à ${city} ?`,
+    expert: "Un désinsectiseur",
+    price: "Devis gratuit, prix annoncé avant le traitement" as string | undefined,
+    minPrice: undefined as number | undefined,
+    icon: Bug,
+    Steps: InsectSteps,
+    photos: [
+      { src: triboliumPhoto, alt: "Tribolium, petit coléoptère brun-rouge qui vit dans la farine" },
+      { src: antsPhoto, alt: "Colonie de fourmis rassemblée sur une dalle en béton" },
+      { src: roachCrack, alt: "Blatte brune au bord d'une fissure dans le béton" },
     ] as KindPhoto[] | null,
     howFirst: true,
   },

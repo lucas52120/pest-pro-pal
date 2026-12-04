@@ -10,6 +10,10 @@ import Index from "./pages/Index.tsx";
 import GuepesFrelons from "./pages/GuepesFrelons.tsx";
 import Taupes from "./pages/Taupes.tsx";
 import CafardsBlattes from "./pages/CafardsBlattes.tsx";
+import Desinsectisation from "./pages/Desinsectisation.tsx";
+import DesinsectisationChaumont from "./pages/DesinsectisationChaumont.tsx";
+import DesinsectisationLangres from "./pages/DesinsectisationLangres.tsx";
+import DesinsectisationSaintDizier from "./pages/DesinsectisationSaintDizier.tsx";
 import PunaisesDeLit from "./pages/PunaisesDeLit.tsx";
 import DeratisationProfessionnels from "./pages/DeratisationProfessionnels.tsx";
 import DeratisationRestaurants from "./pages/DeratisationRestaurants.tsx";
@@ -150,6 +154,10 @@ const App = ({ Router = BrowserRouter, routerProps = {} }: AppProps) => (
 
           <Route path="/taupes" element={<Taupes />} />
           <Route path="/cafards-blattes" element={<CafardsBlattes />} />
+          <Route path="/desinsectisation" element={<Desinsectisation />} />
+          <Route path="/desinsectisation-chaumont" element={<DesinsectisationChaumont />} />
+          <Route path="/desinsectisation-langres" element={<DesinsectisationLangres />} />
+          <Route path="/desinsectisation-saint-dizier" element={<DesinsectisationSaintDizier />} />
           <Route path="/punaises-de-lit" element={<PunaisesDeLit />} />
           <Route path="/deratisation-professionnels" element={<DeratisationProfessionnels />} />
           <Route path="/deratisation-restaurants" element={<DeratisationRestaurants />} />

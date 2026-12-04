@@ -385,7 +385,8 @@ const Taupes = () => (
           <Link to="/deratisation" className={textLink}>dératiseur en Haute-Marne</Link>, les{" "}
           <Link to="/guepes-frelons" className={textLink}>nids de guêpes et frelons</Link>, le{" "}
           <Link to="/cafards-blattes" className={textLink}>traitement des cafards et blattes</Link>, les{" "}
-          <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, le{" "}
+          <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, la{" "}
+          <Link to="/desinsectisation" className={textLink}>désinsectisation</Link>, le{" "}
           <Link to="/depigeonnage" className={textLink}>dépigeonnage</Link> ou la{" "}
           <Link to="/regulation-esod" className={textLink}>régulation des espèces ESOD</Link>.
         </p>

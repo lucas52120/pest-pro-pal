@@ -578,7 +578,8 @@ const Deratisation = () => (
         <p className="mt-8 leading-relaxed text-muted-foreground">
           <strong className="text-primary">Un autre nuisible chez vous ?</strong> Voyez aussi le{" "}
           <Link to="/cafards-blattes" className={textLink}>traitement des cafards et blattes</Link>, les{" "}
-          <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, les{" "}
+          <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, la{" "}
+          <Link to="/desinsectisation" className={textLink}>désinsectisation</Link>, les{" "}
           <Link to="/guepes-frelons" className={textLink}>nids de guêpes et frelons</Link> ou le{" "}
           <Link to="/taupes" className={textLink}>piégeage des taupes</Link>. Des oiseaux sous le toit ? Voyez le{" "}
           <Link to="/depigeonnage" className={textLink}>dépigeonnage</Link>.

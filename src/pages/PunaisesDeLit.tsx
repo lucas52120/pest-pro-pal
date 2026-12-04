@@ -479,6 +479,10 @@ const PunaisesDeLit = () => (
           <Link to="/cafards-blattes" className="font-semibold text-primary underline underline-offset-4 hover:text-accent">
             cafards ou des blattes
           </Link>
+          . Des piqûres aux chevilles plutôt qu'au réveil ? Ce sont souvent des puces : voyez la{" "}
+          <Link to="/desinsectisation" className="font-semibold text-primary underline underline-offset-4 hover:text-accent">
+            désinsectisation
+          </Link>
           .
         </p>
       </Section>

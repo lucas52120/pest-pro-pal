@@ -415,7 +415,8 @@ const CafardsBlattes = () => (
         <CityPills links={CITY_LINKS} />
         <p className="mt-8 leading-relaxed text-muted-foreground">
           <strong className="text-primary">Un autre nuisible chez vous ?</strong> Voyez aussi la{" "}
-          <Link to="/deratisation" className={textLink}>dératisation en Haute-Marne</Link>, les{" "}
+          <Link to="/deratisation" className={textLink}>dératisation en Haute-Marne</Link>, la{" "}
+          <Link to="/desinsectisation" className={textLink}>désinsectisation (fourmis, mouches, puces…)</Link>, les{" "}
           <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, les{" "}
           <Link to="/guepes-frelons" className={textLink}>nids de guêpes et frelons</Link>, le{" "}
           <Link to="/depigeonnage" className={textLink}>dépigeonnage</Link> ou le{" "}

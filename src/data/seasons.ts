@@ -6,6 +6,7 @@ import carteRats from "@/assets/carte-rats.jpg";
 import carteGuepes from "@/assets/carte-guepes.jpg";
 import carteCafards from "@/assets/carte-cafards.jpg";
 import cartePunaises from "@/assets/carte-punaises.jpg";
+import carteDesinsectisation from "@/assets/carte-desinsectisation.jpg";
 import carteTaupes from "@/assets/carte-taupes.jpg";
 import cartePigeons from "@/assets/carte-pigeons.jpg";
 import carteRagondin from "@/assets/carte-ragondin.jpg";
@@ -52,6 +53,14 @@ const SERVICES = {
     image: cartePunaises,
     alt: "Punaise de lit adulte, brun-rouge, sur la peau",
   },
+  desinsectisation: {
+    title: "Désinsectisation",
+    text: "Fourmis, puces, mouches, petites bêtes dans la farine ? Tous les insectes, chez vous ou au travail.",
+    link: "Désinsectisation en Haute-Marne",
+    path: "/desinsectisation",
+    image: carteDesinsectisation,
+    alt: "Tribolium, petit coléoptère brun-rouge qui vit dans la farine",
+  },
   taupes: {
     title: "Taupes",
     text: "De nouvelles taupinières chaque matin ? Un piégeur agréé s'en occupe, sans produit chimique.",
@@ -89,7 +98,7 @@ interface SeasonContent {
 
 const SEASONS: Record<Season, SeasonContent> = {
   hiver: {
-    order: ["rats", "cafards", "punaises", "pigeons", "taupes", "guepes", "esod"],
+    order: ["rats", "cafards", "punaises", "desinsectisation", "pigeons", "taupes", "guepes", "esod"],
     current: 3,
     hero: {
       image: heroHiver,
@@ -100,7 +109,7 @@ const SEASONS: Record<Season, SeasonContent> = {
     },
   },
   printemps: {
-    order: ["taupes", "rats", "guepes", "pigeons", "cafards", "punaises", "esod"],
+    order: ["taupes", "rats", "guepes", "desinsectisation", "pigeons", "cafards", "punaises", "esod"],
     current: 3,
     hero: {
       image: heroPrintemps,
@@ -111,7 +120,7 @@ const SEASONS: Record<Season, SeasonContent> = {
     },
   },
   ete: {
-    order: ["guepes", "rats", "taupes", "punaises", "cafards", "pigeons", "esod"],
+    order: ["guepes", "rats", "taupes", "desinsectisation", "punaises", "cafards", "pigeons", "esod"],
     current: 3,
     hero: {
       image: heroEte,

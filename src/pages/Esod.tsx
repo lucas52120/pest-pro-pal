@@ -10,6 +10,7 @@ const OTHER_SERVICES = [
   { label: "Dératisation", to: "/deratisation" },
   { label: "Guêpes & Frelons", to: "/guepes-frelons" },
   { label: "Cafards & Blattes", to: "/cafards-blattes" },
+  { label: "Désinsectisation", to: "/desinsectisation" },
   { label: "Taupes", to: "/taupes" },
   { label: "Dépigeonnage", to: "/depigeonnage" },
 ];

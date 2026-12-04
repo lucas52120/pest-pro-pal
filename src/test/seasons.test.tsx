@@ -12,9 +12,9 @@ describe("seasons", () => {
     ]);
   });
 
-  it("shows the seven services in every season, with a different lead", () => {
+  it("shows the eight services in every season, with a different lead", () => {
     const lists = (["hiver", "printemps", "ete"] as const).map((season) => seasonContent(season).services.map((s) => s.path));
-    for (const paths of lists) expect(new Set(paths).size).toBe(7);
+    for (const paths of lists) expect(new Set(paths).size).toBe(8);
     expect(lists.map((paths) => paths[0])).toEqual(["/deratisation", "/taupes", "/guepes-frelons"]);
   });
 

@@ -400,7 +400,8 @@ const Depigeonnage = () => (
           <Link to="/deratisation" className={textLink}>dératisation en Haute-Marne</Link>. Voyez aussi les{" "}
           <Link to="/guepes-frelons" className={textLink}>nids de guêpes et frelons</Link>, le{" "}
           <Link to="/cafards-blattes" className={textLink}>traitement des cafards et blattes</Link>, les{" "}
-          <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link> ou votre{" "}
+          <Link to="/punaises-de-lit" className={textLink}>punaises de lit</Link>, la{" "}
+          <Link to="/desinsectisation" className={textLink}>désinsectisation</Link> ou votre{" "}
           <Link to="/taupes" className={textLink}>taupier en Haute-Marne</Link>.
         </p>
       </Section>

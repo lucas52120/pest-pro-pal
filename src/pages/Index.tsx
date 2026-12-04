@@ -86,7 +86,7 @@ const FAQ_ITEMS = [
   {
     question: "Faites-vous la désinsectisation ?",
     answer:
-      "Oui : cafards et blattes, punaises de lit, guêpes et frelons. La méthode dépend de l'insecte et du lieu : gel, traitement en plusieurs passages ou destruction de nid.",
+      "Oui, pour tous les insectes : fourmis, mouches, puces, tribolium et autres insectes des farines, mites, punaises des champs, cafards et blattes, punaises de lit, guêpes et frelons. La méthode dépend de l'insecte et du lieu : appât, gel, traitement en plusieurs passages ou destruction de nid.",
   },
   {
     question: "Quand pouvez-vous venir ?",

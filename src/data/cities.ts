@@ -10,6 +10,7 @@ export const CITIES: CityEntry[] = [
     { label: "Taupes", to: "/taupes-chaumont" },
     { label: "Cafards & Blattes", to: "/cafards-blattes-chaumont" },
     { label: "Punaises de lit", to: "/punaises-de-lit-chaumont" },
+    { label: "Désinsectisation", to: "/desinsectisation-chaumont" },
   ]},
   { name: "Langres", links: [
     { label: "Dératisation", to: "/deratisation-langres" },
@@ -18,6 +19,7 @@ export const CITIES: CityEntry[] = [
     { label: "Taupes", to: "/taupes-langres" },
     { label: "Cafards & Blattes", to: "/cafards-blattes-langres" },
     { label: "Punaises de lit", to: "/punaises-de-lit-langres" },
+    { label: "Désinsectisation", to: "/desinsectisation-langres" },
   ]},
   { name: "Nogent", links: [
     { label: "Dératisation", to: "/deratisation-nogent" },
@@ -33,6 +35,7 @@ export const CITIES: CityEntry[] = [
     { label: "Taupes", to: "/taupes-saint-dizier" },
     { label: "Cafards & Blattes", to: "/cafards-blattes-saint-dizier" },
     { label: "Punaises de lit", to: "/punaises-de-lit-saint-dizier" },
+    { label: "Désinsectisation", to: "/desinsectisation-saint-dizier" },
   ]},
   { name: "Joinville", links: [
     { label: "Dératisation", to: "/deratisation-joinville" },
