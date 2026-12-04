@@ -18,7 +18,34 @@ export const LOCAL_BUSINESS = {
   image: `${SITE_URL}/og-image.png`,
   priceRange: "€€",
   description:
-    "Expert local en Haute-Marne pour le traitement des cafards, des blattes et des punaises de lit, la dératisation et le dépigeonnage. Intervention rapide 7j/7.",
+    "Entreprise de lutte contre les nuisibles en Haute-Marne, basée près de Chaumont : dératisation, nids de guêpes et frelons, cafards et blattes, punaises de lit, désinsectisation, chenilles processionnaires, taupes, dépigeonnage et régulation des ESOD. Particuliers et professionnels, 7j/7 de 7h à 23h.",
+  foundingDate: "2022-04",
+  knowsAbout: [
+    "Dératisation",
+    "Rats et souris",
+    "Nids de guêpes et frelons",
+    "Frelon asiatique",
+    "Cafards et blattes",
+    "Punaises de lit",
+    "Désinsectisation",
+    "Chenilles processionnaires",
+    "Taupes",
+    "Dépigeonnage",
+    "Régulation des ESOD",
+  ],
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Certibiocide",
+      identifier: "N0857 93",
+      credentialCategory: "Certificat professionnel",
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Piégeur agréé",
+      credentialCategory: "Agrément",
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: "27 Rue Principale à Montsaon",
